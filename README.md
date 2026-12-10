@@ -1,6 +1,6 @@
 # Chicago deal check
 
-**Yana: start with [HOMEWORK.md](HOMEWORK.md).** Worked example on a real listing: [examples/3527-w-jackson](examples/3527-w-jackson/README.md).
+**Yana: start with [HOMEWORK.md](HOMEWORK.md).** First pass on Arpan's building, 3527 W Jackson Blvd: [examples/3527-w-jackson](examples/3527-w-jackson/README.md).
 
 A Claude skill, a command-line tool and a web calculator that answer two questions about any 2-4 unit building in Chicago:
 

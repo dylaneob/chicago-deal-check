@@ -65,7 +65,7 @@ Lead with the two numbers in one sentence each. Then: how the worth number was b
 - `references/chicago-playbook.md`: how buying, rehabbing, renting and refinancing works in Chicago: tax sales, foreclosures, Section 8, lenders, taxes, permits, tenant rules, due-diligence lookups. Read when the question goes beyond the two numbers.
 - `references/sources.md`: every number, where it came from, and its date.
 - `references/deliverable.md`: how to lay out the answer for a boss or investor.
-- `examples/`: finished reports. `3527-w-jackson/` is a full write-up on a live listing; `4330-w-wilcox-st.md` is a finished flip with the tool's miss shown.
+- `examples/`: finished reports. `3527-w-jackson/` is the write-up on the homework building, 3527 W Jackson Blvd; `4330-w-wilcox-st.md` is a finished flip with the tool's miss shown.
 - `HOMEWORK.md`: the trial-run task this repo was built for, with the steps and the questions to ask.
 
 Web version of the calculator: https://dylaneob.github.io/chicago-deal-check/

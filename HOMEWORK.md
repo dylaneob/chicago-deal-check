@@ -4,7 +4,7 @@ This repo is built for your acquisitions trial run with Arpan. It will be delete
 
 ## What Arpan asked for
 
-He picked a Chicago multifamily on Redfin, roughly $200,000 to $300,000, and texted you the address. For that building, say:
+He picked a Chicago multifamily on Redfin: **3527 W Jackson Blvd, 60624, listed at $270,000** ([Redfin](https://www.redfin.com/IL/Chicago/3527-W-Jackson-Blvd-60624/home/13257457)). For that building, say:
 
 1. **What it is worth after renovation.**
 2. **How much we keep each month after renting it.**
@@ -19,7 +19,7 @@ Anyone on his team will talk to you. They just cannot give you the answer.
 
 **2. Give Claude the building.** Paste this, with your details filled in:
 
-> Use the Chicago deal check skill on [ADDRESS, ZIP]. Redfin link: [LINK]. List price $[PRICE]. The listing says: [units, bedrooms per unit, condition, heat, anything about tenants or violations]. Tell me what it is worth after rehab and what we keep each month. Show me the closest renovated sales, what worries you about this building, and what I should ask the team.
+> Use the Chicago deal check skill on 3527 W Jackson Blvd, 60624. Redfin link: https://www.redfin.com/IL/Chicago/3527-W-Jackson-Blvd-60624/home/13257457. List price $270,000. The listing says: 3 units (3, 3 and 2 bedrooms), 5 baths, electric heat, full unfinished basement, a court order for code violations, last used as transitional housing. Tell me what it is worth after rehab and what we keep each month. Compare with examples/3527-w-jackson in the skill. Show me the closest renovated sales, what worries you about this building, and what I should ask the team.
 
 **3. Fix the inputs that move the answer.** The first run uses defaults. Get real ones:
 
@@ -34,7 +34,12 @@ Then tell Claude the answers and have it run again.
 
 **4. Check the sales yourself.** The report lists the closest renovated buildings that resold. Open three to five on Redfin. Are they really renovated? Same size? Same kind of block? If yours is smaller or rougher, pull the worth number down and say why.
 
-**5. Write one page.** Layout is in [`references/deliverable.md`](references/deliverable.md). Answer first, then why, then what could be wrong, then what you would check next. A full worked example on a real listing is in [`examples/3527-w-jackson`](examples/3527-w-jackson/README.md). Copy its shape.
+**5. Write one page.** Layout is in [`references/deliverable.md`](references/deliverable.md). Answer first, then why, then what could be wrong, then what you would check next. A first pass on Arpan's building is already done in [`examples/3527-w-jackson`](examples/3527-w-jackson/README.md): read it, check it, change what you learn, and make it yours.
+
+## The two things that decide this building
+
+- **Its real size.** The county says 2,462 sq ft, but the listing and the city's 2024 permit say 3 floors plus a basement, likely about 3,600 sq ft. Renovated 3-flats nearby sold for about $150-160 a sq ft, so this alone moves the worth from about $390,000 to about $585,000.
+- **The rehab cost.** At $270,000 all our cash comes back only if the rehab is under about $90,000-$100,000. At $250,000 of rehab about $175,000 stays in the deal, while the building still keeps about $920 a month.
 
 ## What Arpan will probably push on
 
