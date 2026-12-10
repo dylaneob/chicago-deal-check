@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How good is the worth-after-rehab number? Python 3.8+, standard library only.
+"""How good is the worth-after-rehab number? Python 3.9+, standard library only.
 
 For every renovated flip in data/comps.json, hide that building, predict its resale price from the
 other sales with the same rule deal.py uses, and compare with what it really sold for.
@@ -11,6 +11,26 @@ import json, statistics as st, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import deal
+
+
+def bands(method='blend'):
+    """The lean by resale-price quarter: does the method run low on expensive buildings?"""
+    C = deal.load('comps.json')
+    rows = []
+    for f in C['flips']:
+        if not f.get('reno', True):
+            continue
+        e = deal.estimate_arv(f['units'], f['lat'], f['lon'], f['ca'], excl_pin=f['pin'], method=method)
+        if e['arv']:
+            rows.append((f['price'], (e['arv'] - f['price']) / f['price']))
+    rows.sort()
+    q = len(rows) // 4
+    out = []
+    for i, name in enumerate(('cheapest quarter', 'second quarter', 'third quarter', 'most expensive quarter')):
+        part = rows[i * q:(i + 1) * q] if i < 3 else rows[3 * q:]
+        out.append(dict(band=name, lo=part[0][0], hi=part[-1][0], n=len(part),
+                        med_abs=round(st.median(abs(x) for _, x in part) * 100, 1), bias=round(st.median(x for _, x in part) * 100, 1)))
+    return out
 
 
 def run(method):
@@ -34,9 +54,13 @@ if __name__ == '__main__':
     for m, r in res.items():
         print(f"{m:8s} {r['n']:7d} {r['med_abs']:12.1f}% {r['in15']:10d}% {r['in25']:10d}% {r['bias']:+6.1f}%")
     print('lean: + means the method guessed high, - means low (middle flip)')
+    print('\nblend, by what the building really resold for:')
+    for b in bands():
+        print(f"  {b['band']:24s} ${b['lo']:>9,.0f} to ${b['hi']:>9,.0f}  {b['n']:4d} flips  typical miss {b['med_abs']:5.1f}%  lean {b['bias']:+6.1f}%")
     if '--write' in sys.argv:
         p = deal.DATA / 'comps.json'
         C = json.loads(p.read_text())
         C['meta']['backtest'] = res
+        C['meta']['backtest_bands'] = bands()
         p.write_text(json.dumps(C, separators=(',', ':')))
         print('stored in data/comps.json')

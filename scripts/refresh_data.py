@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild data/comps.json from Cook County open data. Python 3.8+, standard library only, no API key.
+"""Rebuild data/comps.json from Cook County open data. Python 3.9+, standard library only, no API key.
 Takes about 5 minutes. Run it every month or two so the sales stay current.
 
   python3 scripts/refresh_data.py                 # last 24 months of sales, flips bought up to 30 months before that

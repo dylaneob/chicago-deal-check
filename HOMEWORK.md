@@ -15,7 +15,7 @@ Anyone on his team will talk to you. They just cannot give you the answer.
 
 ## The five steps
 
-**1. Get the tool.** Fastest: open the calculator at https://dylaneob.github.io/chicago-deal-check/ . Better: give the skill to your Claude (three clicks, steps in the [README](README.md)), so Claude runs the numbers and looks up the county and city records for you.
+**1. Get the tool.** Fastest: open the calculator at https://dylaneob.github.io/chicago-deal-check/ . Better: give the skill to your Claude (a few clicks, steps in the [README](README.md)), so Claude runs the numbers and looks up the county and city records for you.
 
 **2. Give Claude the building.** Paste this, with your details filled in:
 
@@ -46,7 +46,7 @@ Then tell Claude the answers and have it run again.
 
 ## Things worth knowing going in
 
-- The Instagram post Arpan sent (https://www.instagram.com/p/Dfn3rSFkbWB/) says to buy at county tax-deed auctions for about $18,000. That barely exists in Chicago: Cook County sells tax liens, the owner gets 3 years to pay, and of about 21,400 recorded sales of Chicago 2-6 flats since mid-2022 only 3 are coded as tax deeds. The real cheap buildings come from banks (1,720 sales) and foreclosure auctions (253). The calculator page has a section on this with the real list of 146 such buys that were renovated and resold. Saying this to Arpan shows you checked his source.
+- The Instagram post Arpan sent (https://www.instagram.com/p/Dfn3rSFkbWB/) says to buy at county tax-deed auctions for about $18,000. That barely exists in Chicago: Cook County sells tax liens, the owner gets 3 years to pay, and of about 21,400 recorded sales of Chicago 2-6 flats since mid-2022 only 3 are coded as tax deeds. The real cheap buildings come from special warranty deeds (1,720 sales, mostly bank or corporate sellers) and foreclosure auctions (253). The calculator page has a section on this with the real list of 146 such buys that were resold for at least 35% more (138 of them renovated). Saying this to Arpan shows you checked his source.
 - Arpan said he pays a private lender 9 to 10% while rehabbing. The tool uses 10%.
 - The three things that kill these deals: rehab costs more than planned, the unit count is not legal, and cash stays stuck after the refinance. Look for all three.
 - Section 8 rent is not automatic. The Chicago Housing Authority must find the rent reasonable against nearby units, and tenant-paid heat lowers what they approve.

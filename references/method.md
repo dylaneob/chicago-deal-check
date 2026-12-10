@@ -27,7 +27,7 @@ Read this before defending a number. Everything here is what `scripts/deal.py` d
 | 1 mile only | 468 | 13.0% | 57% | 78% |
 | Community area only (used by `run`, `comps` and the web page) | 468 | 11.8% | 60% | 78% |
 
-So about 6 in 10 real resales land inside the range shown, and 1 in 5 misses by more than 25%. The method has no overall lean, but it runs low on the most expensive buildings (large, high-finish, or on the best blocks) and high on the cheapest. Rerun the test after refreshing the data: `python3 scripts/backtest.py`.
+So about 6 in 10 real resales land inside the range shown, and 1 in 5 misses by more than 25%. The method has almost no overall lean (0.9% low). By what the building really resold for: it ran about 16% high on the cheapest quarter (resold under $375,000) and about 12% low on the most expensive quarter (resold above $580,000), and within about 9% on the middle half. So trust it least at the two ends: a rough block where renovated buildings still sell cheap, and a large or high-finish building on the best block. `backtest.py` prints this table. Rerun the test after refreshing the data: `python3 scripts/backtest.py`.
 
 **What the number cannot see.** Finish level, layout, block-by-block differences, basement or attic units, garages, and whether the unit count is legal. The Assessor's building size is often wrong for old buildings. Always open the 3 to 5 closest sales in the output and compare them by eye.
 

@@ -60,7 +60,7 @@
     "[[n_taxdeed]]"
    ],
    [
-    "bank-owned sales (special warranty deeds)",
+    "special warranty deeds (mostly bank or corporate sellers)",
     "[[n_bank]]"
    ],
    [
@@ -96,10 +96,10 @@
  },
  "how": [
   "Cook County's tax sales sell a <b>lien</b>, not the house. The owner then has <b>3 years</b> to pay it off on a 1–6 unit building (for certificates from the Dec 15–18, 2026 sale on; 2.5 years before that). Only if they never pay can the lien buyer ask for a deed. <a href=\"https://ilga.gov/ftp/ILCS/Ch%200035/Act%200200/003502000K21-350.html\">35 ILCS 200/21-350</a>",
-  "So tax-deed sales are rare in the county sales file: [[n_taxdeed]] of about [[n_sales_all]] recorded sales of Chicago 2–6 flats since [[history_label]] are coded that way, and none is a confirmed tax-deed buy of a rentable building. The cheap buildings come from banks ([[n_bank]] bank-owned sales) and foreclosure auctions ([[n_auction]]).",
+  "So tax-deed sales are rare in the county sales file: [[n_taxdeed]] of about [[n_sales_all]] recorded sales of Chicago 2–6 flats since [[history_label]] are coded that way, and none is a confirmed tax-deed buy of a rentable building. The cheap buildings come from special warranty deeds ([[n_bank]], mostly bank or corporate sellers) and foreclosure auctions ([[n_auction]]).",
   "The numbers are bigger here. The middle Chicago flip was bought for [[flip_buy]] and resold for [[flip_sell]] about [[flip_months]] months later, and a full gut runs $100–200 per sq ft in Chicago, so a 2,400 sq ft 2-flat gut is $240K or more, not $12K.",
   "Section 8 is real money here: HUD's 2027 rent for a 3-bed is $2,586 a month, and CHA pays 90–110% of it. On the West and South sides that is well above what Zillow shows renters paying, which is why the voucher rent and CHA's reasonableness check matter so much.",
-  "The refinance is tighter than the post's 75% on day one. Published DSCR-loan guidelines for an Illinois 2–4 unit cash-out run 70–75% of value, and lenders use the new appraised value only after you have owned the building 6 months; before that the loan is tied to what you paid plus documented rehab. Advertised rates start around 6.4–7.1%, and a 2–4 unit cash-out prices above that.",
+  "The refinance is tighter than the post's 75% on day one. Published DSCR-loan guidelines for an Illinois 2–4 unit cash-out run 70–75% of value, and lenders use the new appraised value only after you have owned the building 6 months. Before that, one lender checked makes no cash-out loan at all and the others cap it at what you paid plus documented rehab. Advertised rates start around 6.4–7.1%, and a 2–4 unit cash-out prices above that.",
   "Coming change: the same 2026 law adds county tax-deed auctions that pay any extra money back to the former owner, so the post's model may matter more in a few years."
  ],
  "live": [
@@ -146,12 +146,12 @@
   [
    "Property tax",
    "2.08% of value a year",
-   "10% assessment level for class 2 × 3.0300 equalizer (<a href=\"https://tax.illinois.gov/research/news/2025-cook-multiplier-news.html\">IDOR, tax year 2025</a>) × 6.853% Chicago composite rate (<a href=\"https://www.cookcountyclerkil.gov/news/2025-cook-county-tax-rates-released\">Cook County Clerk, Sep 2026</a>) = 2.08%. No homeowner exemption for investors. Applied to the after-rehab value on purpose; a single building's rate can differ a little by tax code"
+   "10% assessment level for class 2 × 3.0300 equalizer (<a href=\"https://tax.illinois.gov/research/news/2025-cook-multiplier-news.html\">IDOR, tax year 2025</a>) × 6.853% Chicago composite rate (<a href=\"https://www.cookcountyclerkil.gov/sites/default/files/pdfs/2025-tax-rate-report_2.pdf\">Cook County Clerk 2025 tax rate report</a>) = 2.08%. No homeowner exemption for investors. Applied to the after-rehab value on purpose; a single building's rate can differ a little by tax code"
   ],
   [
    "Water and sewer",
    "$12.47 per 1,000 gallons + $9.50 garbage per unit a month; 4,000 gal per unit assumed",
-   "<a href=\"https://www.chicago.gov/city/en/depts/fin/supp_info/utility-billing/water-and-sewer-rates.html\">City of Chicago rates</a> (from June 1, 2026), <a href=\"https://www.chicago.gov/city/en/depts/fin/provdrs/city-of-chicago-garbage-fee-webpage.html\">garbage fee</a> (buildings of 4 units or fewer). Owner pays. Gallons are an assumption: use the seller's real bill"
+   "$4.98 water + $4.98 sewer (<a href=\"https://www.chicago.gov/city/en/depts/fin/supp_info/utility-billing/water-and-sewer-rates.html\">City of Chicago rates</a>, from June 1, 2026) + $2.51 water-sewer tax (<a href=\"https://civicfed.org/sites/default/files/2026-05/ChicagoConsumerTaxReport2026_0.pdf\">Civic Federation, May 2026</a>) = $12.47; <a href=\"https://www.chicago.gov/city/en/depts/fin/provdrs/city-of-chicago-garbage-fee-webpage.html\">garbage fee</a> (buildings of 4 units or fewer). Owner pays. Gallons are an assumption: use the seller's real bill"
   ],
   [
    "Insurance",

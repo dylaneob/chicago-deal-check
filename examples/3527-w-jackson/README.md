@@ -54,7 +54,7 @@ At market rents instead of Section 8 (Zillow area rent, about $2,950 for a 3-bed
 | Worth 10% less | $1,310 | $330,506 |
 | All three bad | $526 | $330,506 |
 | Rehab is "full" at $90/sq ft, 9 months | $923 | $167,770 |
-| Same, bought for $120,000 | $923 | $0 (all cash back) |
+| Same, bought for $120,000 | $923 | About break-even ($320 comes back out) |
 
 The monthly number is fine in every case. **The problem is the cash stuck in the deal, and that is set by price and rehab cost.** Rehab cost is the input I trust least.
 

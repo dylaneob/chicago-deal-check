@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Chicago 2-4 flat deal check. Python 3.8+, standard library only.
+"""Chicago 2-4 flat deal check. Python 3.9+, standard library only.
 
 Answers two questions for a Chicago 2-4 unit building:
   1. What is it worth after the rehab?   (from recorded Cook County sales and real flips nearby)
@@ -223,6 +223,31 @@ def defaults():
     for k in ('ca', 'arvo', 'basis', 'tier', 'units', 'sf', 'price'):
         d.pop(k, None)
     return d
+
+
+def check_inputs(a, units, sf):
+    """Stop on inputs that cannot be a real deal, with a plain message."""
+    bad = []
+    if a.price is None or a.price <= 0:
+        bad.append('--price must be more than 0')
+    if not 2 <= units <= 6:
+        bad.append('--units must be 2 to 6 (this tool is built for 2-4 flats; 5-6 units borrow 4-unit sales)')
+    if sf < 400:
+        bad.append('--sf (building square feet) looks too small')
+    lim = dict(ltv=(1, 100, '--ltv is a percent from 1 to 100'), hold=(1, 60, '--hold is months from 1 to 60'),
+               rate=(0.1, 25, '--rate is a percent from 0.1 to 25'), term=(1, 40, '--term is years from 1 to 40'),
+               vac=(0, 60, '--vac is a percent from 0 to 60'), cont=(0, 100, '--cont is a percent from 0 to 100'),
+               dmin=(0, 3, '--dmin is a ratio from 0 to 3'))
+    for k, (lo, hi, msg) in lim.items():
+        v = getattr(a, k, None)
+        if v is not None and not lo <= v <= hi:
+            bad.append(msg)
+    for k in ('arv', 'rehab_psf', 'rehab_total'):
+        v = getattr(a, k, None)
+        if v is not None and v < 0:
+            bad.append('--' + k.replace('_', '-') + ' cannot be negative')
+    if bad:
+        raise SystemExit('Check the inputs:\n  ' + '\n  '.join(bad))
 
 
 def build_inputs(a, units, sf, area, arv):
@@ -607,6 +632,7 @@ def cmd_check(a):
         raise SystemExit('The county record has no unit count or building size for this parcel. Add --units N --sf N.\n' + json.dumps(sub, indent=1))
     if a.price is None:
         raise SystemExit('Add --price N (the purchase or list price).')
+    check_inputs(a, units, sf)
     if a.units and sub['units'] and a.units != sub['units']:
         sub['notes'].append(f"You entered {a.units} units but the county records {sub['units']}. Confirm the legal unit count "
                             '(zoning certificate, city building records) before counting on every rent. The county square footage '
@@ -633,6 +659,7 @@ def cmd_run(a):
     if not a.area:
         notes.append(f'ZIP {a.zip} can span several community areas; used {title(area)}, where most of its sales are. '
                      'Pass --area to change it (see: deal.py areas).')
+    check_inputs(a, a.units, a.sf)
     if a.units > 4:
         notes.append('The sales data covers 2-4 unit buildings, so 4-unit sales were used for the worth number.')
     e = estimate_arv(a.units, area=area, method='area')
@@ -640,6 +667,7 @@ def cmd_run(a):
 
 
 def finish(a, units, sf, area, e, sub, notes=None):
+    check_inputs(a, units, sf)
     arv = a.arv or e['arv']
     if not arv:
         raise SystemExit('Not enough nearby sales to estimate worth after rehab. Pass --arv N from your own comps.')
@@ -661,8 +689,12 @@ def finish(a, units, sf, area, e, sub, notes=None):
 def cmd_comps(a):
     C = load('comps.json')
     area = a.area or C['zip'].get(a.zip or '')
+    if not area and a.zip:
+        raise SystemExit(f'No sales on file for ZIP {a.zip}. Is it a City of Chicago ZIP? Try --area (see: deal.py areas).')
     if not area:
         raise SystemExit('comps needs --area or --zip (see: deal.py areas).')
+    if not 2 <= a.units <= 6:
+        raise SystemExit('--units must be 2 to 6.')
     e = estimate_arv(a.units, area=area, method='area')
     d = e['area']
     pr = [r['price'] for r in d['sales']]

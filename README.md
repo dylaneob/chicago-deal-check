@@ -31,7 +31,7 @@ git clone https://github.com/dylaneob/chicago-deal-check ~/.claude/skills/chicag
 Then ask Claude Code about any Chicago 2-4 flat, or paste a Redfin link with the price.
 
 ## Use it without Claude
-Python 3.8 or newer. Nothing to install.
+Python 3.9 or newer. Nothing to install.
 ```bash
 git clone https://github.com/dylaneob/chicago-deal-check
 cd chicago-deal-check
@@ -68,7 +68,7 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 | `docs/index.html` | The web calculator, one self-contained file |
 
 ## How accurate is it?
-The worth-after-rehab method was tested on 468 real renovated flips by hiding each one and predicting its resale price from the others. The typical miss was 12%. About 6 in 10 landed within 15% and about 8 in 10 within 25%. It runs low on the most expensive buildings. It is a starting point: the closest 3 to 5 sales and a contractor's price for the rehab decide the rest. Details in [`references/method.md`](references/method.md). Run the test yourself with `python3 scripts/backtest.py`.
+The worth-after-rehab method was tested on 468 real renovated flips by hiding each one and predicting its resale price from the others. The typical miss was 12%. About 6 in 10 landed within 15% and about 8 in 10 within 25%. It ran about 12% low on the most expensive quarter of resales and about 16% high on the cheapest quarter. It is a starting point: the closest 3 to 5 sales and a contractor's price for the rehab decide the rest. Details in [`references/method.md`](references/method.md). Run the test yourself with `python3 scripts/backtest.py`.
 
 ## Keep the data fresh
 ```bash
