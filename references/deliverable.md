@@ -28,6 +28,6 @@ The reader is a busy investor. They want the answer, then proof you thought abou
 Say "worth after rehab", "kept each month", "all in", "cash left in the deal". If you use ARV, NOI, DSCR or cap rate, say what it means the first time:
 - ARV: what the building is worth after the rehab.
 - NOI: rent collected minus all running costs, before the mortgage.
-- DSCR: rent divided by the loan payment plus taxes and insurance. Lenders want 1.0 to 1.25 or more.
+- DSCR: rent divided by the loan payment plus taxes and insurance. Lenders want 1.0 or more; 1.25 is comfortable.
 - Cap rate: NOI divided by the building's value.
 - BRRRR: buy, rehab, rent, refinance, repeat.

@@ -9,7 +9,7 @@ A Claude skill, a command-line tool and a web calculator that answer two questio
 
 It also shows the sales behind the worth number, a what-if table, the most you could pay and still get all your cash back at the refinance, and what the county and city have on file for the building (sale history, assessed value, open code violations, permits).
 
-Built for people learning acquisitions on buy, rehab, rent, refinance deals. Free. No sign-up, no API key.
+Built for people learning acquisitions on buy, rehab, rent, refinance deals. No sign-up, no API key.
 
 **Web calculator: https://dylaneob.github.io/chicago-deal-check/**
 
