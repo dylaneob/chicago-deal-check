@@ -18,7 +18,7 @@ Income cross-check: yearly income after costs $31,636 at a 7.5% cap rate = $421,
 - Sold 2026-09-21 for $565,000 (regular sale)
 - Sold 2025-09-24 for $140,000 (regular sale)
 - Sold 2016-09-27 for $73,000 (regular sale)
-- Sold 2014-05-22 for $33,000 (bank sale)
+- Sold 2014-05-22 for $33,000 (special warranty deed)
 - City building violations on record: 0 (0 open)
 - City permits on record: 1
     - 2016-10-03 PERMIT – EXPRESS PERMIT PROGRAM: 200 AMPS ELECTRIC SERVICE
@@ -74,10 +74,10 @@ Rents come from: HUD Fair Market Rent for the Chicago metro (what a CHA voucher 
 
 ## Sales behind the worth number
 Renovated and resold nearby (same unit count):
-  - 4317 W Wilcox St (0.05 mi): bought 2025-06 for $166,000 (bank sale), resold 2025-10 for $255,000, 2,630 sq ft
+  - 4317 W Wilcox St (0.05 mi): bought 2025-06 for $166,000 (special warranty deed), resold 2025-10 for $255,000, 2,630 sq ft
   - 4415 W Monroe St (0.10 mi): bought 2025-06 for $108,000 (foreclosure auction), resold 2026-04 for $185,000, 2,336 sq ft
   - 4322 W Jackson Blvd (0.12 mi): bought 2024-08 for $121,000 (regular sale), resold 2025-09 for $450,000, 2,504 sq ft
-  - 4440 W Wilcox St (0.15 mi): bought 2024-01 for $94,700 (bank sale), resold 2025-01 for $305,000, 2,712 sq ft
+  - 4440 W Wilcox St (0.15 mi): bought 2024-01 for $94,700 (special warranty deed), resold 2025-01 for $305,000, 2,712 sq ft
   - 4209 W Wilcox St (0.17 mi): bought 2025-10 for $297,000 (regular sale), resold 2026-03 for $575,000, 2,880 sq ft
   - 4241 W Jackson Blvd (0.19 mi): bought 2024-01 for $140,000 (regular sale), resold 2025-02 for $425,000, 2,444 sq ft
 Top-quarter sales nearby ($425,000 and up; most likely renovated):

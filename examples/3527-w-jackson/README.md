@@ -15,7 +15,7 @@ This is the skill run on a real listing, written up the way `references/delivera
 
 Eight renovated 3-flats within a mile resold for a middle price of $570,000. The three in East Garfield Park itself: $600,000. The tool averages the two.
 
-| Nearby renovated 3-flat | Distance | Bought | Resold | Size |
+| Nearby renovated 3-flat (closest 6 of the 8) | Distance | Bought | Resold | Size |
 |---|---|---|---|---|
 | 3628 W Lexington St | 0.36 mi | $234,000 (May 2024) | $560,000 (Oct 2025) | 3,694 sq ft |
 | 3630 W Lexington St | 0.36 mi | $234,000 (Jun 2024) | $599,900 (Jun 2025) | 3,694 sq ft |

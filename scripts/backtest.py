@@ -54,13 +54,15 @@ if __name__ == '__main__':
     for m, r in res.items():
         print(f"{m:8s} {r['n']:7d} {r['med_abs']:12.1f}% {r['in15']:10d}% {r['in25']:10d}% {r['bias']:+6.1f}%")
     print('lean: + means the method guessed high, - means low (middle flip)')
-    print('\nblend, by what the building really resold for:')
-    for b in bands():
-        print(f"  {b['band']:24s} ${b['lo']:>9,.0f} to ${b['hi']:>9,.0f}  {b['n']:4d} flips  typical miss {b['med_abs']:5.1f}%  lean {b['bias']:+6.1f}%")
+    by_band = {m: bands(m) for m in ('blend', 'area')}
+    for m, rows in by_band.items():
+        print(f'\n{m}, by what the building really resold for:')
+        for b in rows:
+            print(f"  {b['band']:24s} ${b['lo']:>9,.0f} to ${b['hi']:>9,.0f}  {b['n']:4d} flips  typical miss {b['med_abs']:5.1f}%  lean {b['bias']:+6.1f}%")
     if '--write' in sys.argv:
         p = deal.DATA / 'comps.json'
         C = json.loads(p.read_text())
         C['meta']['backtest'] = res
-        C['meta']['backtest_bands'] = bands()
+        C['meta']['backtest_bands'] = by_band
         p.write_text(json.dumps(C, separators=(',', ':')))
         print('stored in data/comps.json')

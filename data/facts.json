@@ -60,7 +60,7 @@
     "[[n_taxdeed]]"
    ],
    [
-    "special warranty deeds (mostly bank or corporate sellers)",
+    "special warranty deeds (often a bank, fund or developer selling; the county file does not name the seller)",
     "[[n_bank]]"
    ],
    [
@@ -68,7 +68,7 @@
     "[[n_auction]]"
    ],
    [
-    "of the [[n_flips]] flips started as a bank or auction buy",
+    "of the [[n_flips]] flips started on a special warranty deed or at a foreclosure auction",
     "[[n_flip_distressed]]"
    ]
   ],
@@ -96,7 +96,7 @@
  },
  "how": [
   "Cook County's tax sales sell a <b>lien</b>, not the house. The owner then has <b>3 years</b> to pay it off on a 1–6 unit building (for certificates from the Dec 15–18, 2026 sale on; 2.5 years before that). Only if they never pay can the lien buyer ask for a deed. <a href=\"https://ilga.gov/ftp/ILCS/Ch%200035/Act%200200/003502000K21-350.html\">35 ILCS 200/21-350</a>",
-  "So tax-deed sales are rare in the county sales file: [[n_taxdeed]] of about [[n_sales_all]] recorded sales of Chicago 2–6 flats since [[history_label]] are coded that way, and none is a confirmed tax-deed buy of a rentable building. The cheap buildings come from special warranty deeds ([[n_bank]], mostly bank or corporate sellers) and foreclosure auctions ([[n_auction]]).",
+  "So tax-deed sales are rare in the county sales file: [[n_taxdeed]] of about [[n_sales_all]] recorded sales of Chicago 2–6 flats since [[history_label]] are coded that way, and none is a confirmed tax-deed buy of a rentable building. What the file does show: [[n_flip_distressed]] of the [[n_flips]] flips started on a special warranty deed (often a bank, fund or developer selling) or at a foreclosure auction, at a middle buy price of [[dist_buy]] against [[other_buy]] for the rest. Cheaper, but most flips still start as an ordinary purchase.",
   "The numbers are bigger here. The middle Chicago flip was bought for [[flip_buy]] and resold for [[flip_sell]] about [[flip_months]] months later, and a full gut runs $100–200 per sq ft in Chicago, so a 2,400 sq ft 2-flat gut is $240K or more, not $12K.",
   "Section 8 is real money here: HUD's 2027 rent for a 3-bed is $2,586 a month, and CHA pays 90–110% of it. On the West and South sides that is well above what Zillow shows renters paying, which is why the voucher rent and CHA's reasonableness check matter so much.",
   "The refinance is tighter than the post's 75% on day one. Published DSCR-loan guidelines for an Illinois 2–4 unit cash-out run 70–75% of value, and lenders use the new appraised value only after you have owned the building 6 months. Before that, one lender checked makes no cash-out loan at all and the others cap it at what you paid plus documented rehab. Advertised rates start around 6.4–7.1%, and a 2–4 unit cash-out prices above that.",

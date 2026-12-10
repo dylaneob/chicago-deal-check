@@ -73,10 +73,10 @@ Rents come from: HUD Fair Market Rent for the Chicago metro (what a CHA voucher 
 Renovated and resold nearby (same unit count):
   - 3516 W Polk St (0.40 mi): bought 2025-07 for $180,000 (regular sale), resold 2026-06 for $499,000, 2,052 sq ft
   - 3445 W Walnut St (0.58 mi): bought 2025-04 for $135,000 (regular sale), resold 2026-02 for $527,000, 1,440 sq ft
-  - 3107 W Flournoy St (0.63 mi): bought 2025-04 for $180,000 (bank sale), resold 2026-03 for $575,000, 2,360 sq ft
-  - 25 S Albany Ave (0.65 mi): bought 2023-05 for $122,500 (bank sale), resold 2025-05 for $435,000, 1,624 sq ft
+  - 3107 W Flournoy St (0.63 mi): bought 2025-04 for $180,000 (special warranty deed), resold 2026-03 for $575,000, 2,360 sq ft
+  - 25 S Albany Ave (0.65 mi): bought 2023-05 for $122,500 (special warranty deed), resold 2025-05 for $435,000, 1,624 sq ft
   - 4047 W Adams St (0.66 mi): bought 2024-02 for $138,000 (quit claim), resold 2025-09 for $410,000, 2,320 sq ft
-  - 1141 S Saint Louis Ave (0.70 mi): bought 2026-01 for $202,000 (bank sale), resold 2026-06 for $430,000, 2,222 sq ft
+  - 1141 S Saint Louis Ave (0.70 mi): bought 2026-01 for $202,000 (special warranty deed), resold 2026-06 for $430,000, 2,222 sq ft
 Top-quarter sales nearby ($440,000 and up; most likely renovated):
   - 3530 W Van Buren St (0.09 mi): sold 2026-05 for $610,000, 1,952 sq ft
   - 3516 W Polk St (0.40 mi): sold 2026-06 for $499,000, 2,052 sq ft

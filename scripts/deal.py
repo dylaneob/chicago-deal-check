@@ -438,7 +438,7 @@ def city_records(addr):
 
 # ---------------------------------------------------------------- output
 
-DEEDS = {'Special Warranty Deed': 'bank sale', 'Judicial Sale': 'foreclosure auction', "Sheriff's Deed": 'sheriff sale',
+DEEDS = {'Special Warranty Deed': 'special warranty deed', 'Judicial Sale': 'foreclosure auction', "Sheriff's Deed": 'sheriff sale',
          'Tax Deed': 'tax deed', 'Warranty Deed': 'regular sale', 'Warranty': 'regular sale', 'Trustee Deed': 'trust sale',
          'Trustee': 'trust sale', "Administrator's Deed": 'estate sale', 'Executor Deed': 'estate sale',
          'Quit Claim Deed': 'quit claim', 'Deed in lieu of Foreclosure': 'deed in lieu of foreclosure'}
@@ -655,6 +655,8 @@ def cmd_run(a):
             raise SystemExit(f'No sales on file for ZIP {a.zip}. Pass --area (see: deal.py areas).')
     if not area or not a.units or not a.sf or a.price is None:
         raise SystemExit('run needs --area or --zip, --units, --sf and --price.')
+    if a.area and a.area.upper() not in {r['ca'] for r in load('comps.json')['market']}:
+        raise SystemExit(f'No community area called "{a.area}" in the sales file. See the names with: deal.py areas')
     notes = []
     if not a.area:
         notes.append(f'ZIP {a.zip} can span several community areas; used {title(area)}, where most of its sales are. '
@@ -689,6 +691,8 @@ def finish(a, units, sf, area, e, sub, notes=None):
 def cmd_comps(a):
     C = load('comps.json')
     area = a.area or C['zip'].get(a.zip or '')
+    if a.area and a.area.upper() not in {r['ca'] for r in C['market']}:
+        raise SystemExit(f'No community area called "{a.area}" in the sales file. See the names with: deal.py areas')
     if not area and a.zip:
         raise SystemExit(f'No sales on file for ZIP {a.zip}. Is it a City of Chicago ZIP? Try --area (see: deal.py areas).')
     if not area:

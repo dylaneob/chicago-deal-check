@@ -10,7 +10,7 @@ What it does
      townships (codes 70-77) from the Assessor's parcel sales file. Buyer and seller names are NOT downloaded.
   2. Adds unit count and building size (Assessor residential characteristics) and community area, ZIP,
      latitude and longitude (Assessor parcel universe).
-  3. Keeps "market" sales: warranty or trustee deeds, not bank-owned, not flagged by the Assessor, one parcel,
+  3. Keeps "market" sales: warranty or trustee deeds, no special warranty deeds, not flagged by the Assessor, one parcel,
      $50,000 and up, 2-4 units, sold on or after --cut.
   4. Finds flips: the same parcel bought and then resold 90-730 days later for at least 1.35x and $60,000 more,
      where the resale is a market sale. A flip that resold in the bottom quarter of its area's prices is

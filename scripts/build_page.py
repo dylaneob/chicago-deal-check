@@ -67,7 +67,12 @@ def bundle():
 def tokens(B):
     m = B['meta']
     k = lambda n: '$' + f'{round(n / 1000):,}K'
+    import statistics as st
+    fl = deal.load('comps.json')['flips']
+    dist = [f['buy_price'] for f in fl if f['buy_deed'] in ('Special Warranty Deed', 'Judicial Sale')]
+    rest = [f['buy_price'] for f in fl if f['buy_deed'] not in ('Special Warranty Deed', 'Judicial Sale')]
     return {
+        'dist_buy': '$' + f'{round(st.median(dist), -2):,.0f}', 'other_buy': '$' + f'{round(st.median(rest), -2):,.0f}',
         'n_flips': f"{m['n_flips']:,}", 'n_market': f"{m['n_market']:,}", 'n_sales_all': f"{round(m['n_sales_all'], -2):,}",
         'history_label': m['history_label'], 'n_bank': f"{m['n_bank']:,}", 'n_auction': f"{m['n_auction']:,}",
         'n_taxdeed': str(m['n_taxdeed']), 'n_flip_distressed': str(m['n_flip_distressed']),
