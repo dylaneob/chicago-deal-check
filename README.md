@@ -1,5 +1,7 @@
 # Chicago deal check
 
+**Yana: start with [HOMEWORK.md](HOMEWORK.md).** Worked example on a real listing: [examples/3527-w-jackson](examples/3527-w-jackson/README.md).
+
 A Claude skill, a command-line tool and a web calculator that answer two questions about any 2-4 unit building in Chicago:
 
 1. **What is it worth after the rehab?** From recorded Cook County sales and real flips near the building.
@@ -51,6 +53,7 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 ## What is inside
 | | |
 |---|---|
+| `HOMEWORK.md` | The trial-run task, the five steps, what to ask and what to expect |
 | `SKILL.md` | Instructions Claude follows |
 | `scripts/deal.py` | The tool: `check`, `lookup`, `run`, `comps`, `areas` |
 | `scripts/refresh_data.py` | Rebuilds the sales data from Cook County open data (about 5 minutes) |

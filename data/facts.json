@@ -52,7 +52,7 @@
   "garb": 9.5,
   "s8note": "Section 8 rent = HUD's FY2027 Fair Market Rent for the Chicago metro (in effect since Oct 1, 2026). The Chicago Housing Authority sets its payment standards at 90–110% of it and may go up to 150% in its Mobility Areas. Every rent must also pass CHA's rent-reasonableness study against similar unsubsidized units. The voucher covers rent plus any utilities the tenant pays, so if tenants pay heat or electric, the rent to the owner is lower.",
   "mktnote": "Zillow has no bedroom split, so this treats the area figure as a 2-bed and scales it by HUD's bedroom ratios. Check 3–5 live listings.",
-  "sample": "Sample building: a West Garfield Park 2-flat bought for $160,000, about the middle purchase price of a Chicago flip. Change anything.",
+  "sample": "Sample building, not Arpan's listing: a West Garfield Park 2-flat bought for $160,000, about the middle purchase price of a Chicago flip. Change anything, or load the test listing above.",
   "lbnote": "The Land Bank's own free spreadsheet (Nov 6, 2026) lists 217 residential buildings in Chicago. These [[n_lb]] are recorded by the Assessor as 2–6 unit buildings. The list has no prices, and the Land Bank says new applications are paused until about January 2027.",
   "pstats": [
    [
@@ -72,14 +72,34 @@
     "[[n_flip_distressed]]"
    ]
   ],
-  "presets": []
+  "presets": [
+   {
+    "name": "Test listing: 3527 W Jackson Blvd",
+    "S": {
+     "ca": "East Garfield Park",
+     "units": "3",
+     "sf": 2462,
+     "price": 270000,
+     "arvo": 585000,
+     "tier": "gut",
+     "psf": 130,
+     "hold": 10
+    },
+    "beds": {
+     "0": 3,
+     "1": 3,
+     "2": 2
+    },
+    "note": "3527 W Jackson Blvd, East Garfield Park, listed at $270,000 as a 3-flat (3, 3 and 2 bedrooms). The county records 2 units and 2,462 sq ft, built 1889, with 4 open code violations (foundation, chimney, porch). Loaded as a gut rehab over 10 months. Worth after rehab $585K = average of 8 renovated 3-flat resales within 1 mile ($570K) and 3 in East Garfield Park ($600K). Full write-up: examples/3527-w-jackson in the repo."
+   }
+  ]
  },
  "how": [
   "Cook County's tax sales sell a <b>lien</b>, not the house. The owner then has <b>3 years</b> to pay it off on a 1–6 unit building (for certificates from the Dec 15–18, 2026 sale on; 2.5 years before that). Only if they never pay can the lien buyer ask for a deed. <a href=\"https://ilga.gov/ftp/ILCS/Ch%200035/Act%200200/003502000K21-350.html\">35 ILCS 200/21-350</a>",
   "So tax-deed sales are rare in the county sales file: [[n_taxdeed]] of about [[n_sales_all]] recorded sales of Chicago 2–6 flats since [[history_label]] are coded that way, and none is a confirmed tax-deed buy of a rentable building. The cheap buildings come from banks ([[n_bank]] bank-owned sales) and foreclosure auctions ([[n_auction]]).",
   "The numbers are bigger here. The middle Chicago flip was bought for [[flip_buy]] and resold for [[flip_sell]] about [[flip_months]] months later, and a full gut runs $100–200 per sq ft in Chicago, so a 2,400 sq ft 2-flat gut is $240K or more, not $12K.",
   "Section 8 is real money here: HUD's 2027 rent for a 3-bed is $2,586 a month, and CHA pays 90–110% of it. On the West and South sides that is well above what Zillow shows renters paying, which is why the voucher rent and CHA's reasonableness check matter so much.",
-  "The refinance is tighter than the pitch's 75% on day one. Published DSCR-loan guidelines for an Illinois 2–4 unit cash-out run 70–75% of value, and lenders use the new appraised value only after you have owned the building 6 months; before that the loan is tied to what you paid plus documented rehab. Advertised rates start around 6.4–7.1%, and a 2–4 unit cash-out prices above that.",
+  "The refinance is tighter than the post's 75% on day one. Published DSCR-loan guidelines for an Illinois 2–4 unit cash-out run 70–75% of value, and lenders use the new appraised value only after you have owned the building 6 months; before that the loan is tied to what you paid plus documented rehab. Advertised rates start around 6.4–7.1%, and a 2–4 unit cash-out prices above that.",
   "Coming change: the same 2026 law adds county tax-deed auctions that pay any extra money back to the former owner, so the post's model may matter more in a few years."
  ],
  "live": [
@@ -151,12 +171,12 @@
   [
    "Management",
    "8% of collected rent",
-   "<a href=\"https://www.home365.co/growth-markets/chicago/property-management-companies-chicago/\">7–10% in Chicago</a> plus leasing fees. If you manage in-house, use your real cost"
+   "<a href=\"https://www.home365.co/growth-markets/chicago/property-management-companies-chicago/\">7–10% in Chicago</a> plus leasing fees; Arpan manages at cost, so ask what that comes to"
   ],
   [
    "Repairs, big-ticket reserve",
    "8% and 5% of rent",
-   "Rules of thumb, not sourced: use what your team budgets"
+   "Rules of thumb, not sourced: ask the team what they budget"
   ],
   [
    "Months to rehab and rent",
@@ -166,7 +186,7 @@
   [
    "Short-term loan while rehabbing",
    "10%",
-   "Placeholder for private or hard-money rehab loans; not sourced. Use your lender's rate"
+   "Arpan's own example on the call (paying a private lender 9–10%)"
   ],
   [
    "Closing and refi costs",
