@@ -12,7 +12,7 @@ Reports behind it:
 - [Only 2 legal units, at the county's size](as-2-flat-2462sf-170k-rehab.md)
 - [Only 2 legal units, at 3,600 sq ft](as-2-flat-3600sf-250k-rehab.md)
 
-The tool's worth number comes from nearby sales of the same unit count and does not change with the square feet you enter. So in the small-building reports the worth was set by hand to $390,000 (about $155 a sq ft × 2,462), and the rehab scaled down to $170,000.
+The tool's worth number comes from nearby sales of the same unit count and does not change with the square feet you enter. So in the small-building reports the worth was set by hand to $390,000 (about $158 a sq ft × 2,462), and the rehab scaled down to $170,000.
 
 ## The answer
 
@@ -124,7 +124,7 @@ As a legal 3-flat, every case still makes money each month (as a 2-flat it barel
 
 ## What to check before presenting
 
-1. **Real square footage and the third floor.** Ask the listing agent for floor plans or measure on a walkthrough. Redfin shows the next tour slot as Thursday, December 10.
+1. **Real square footage and the third floor.** Ask the listing agent for floor plans or measure on a walkthrough. Redfin showed the next tour slot as Thursday, December 10 (as of December 9).
 2. **The court order.** The listing says the building "has been permanently injuncted due to building code violations". Get the case number from the agent and find out what the order requires and when.
 3. **Open violations from June 26, 2023:** defective foundation (the rear retaining wall: "fractures, loose and bulging"), chimneys (loose, eroded mortar, missing caps), rear porch (posts shifted, missing footings), flaking paint. The 2024 permit covers the porch and retaining wall. Was the work done?
 4. **Heat.** The listing says electric heat; the county says hot water steam. If tenants pay for electric heat, CHA approves a lower rent. If it needs new heat, that is rehab cost.
