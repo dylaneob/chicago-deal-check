@@ -1,21 +1,25 @@
 # 3527 W Jackson Blvd: Arpan's homework building
 
+Words like ARV, DSCR, CHA (the Chicago Housing Authority, which runs Section 8 vouchers) and PIN (the county's parcel number) are explained in [HOMEWORK.md](../../HOMEWORK.md#words-you-will-hear).
+
 Listing: https://www.redfin.com/IL/Chicago/3527-W-Jackson-Blvd-60624/home/13257457 · MLS 12806535 · listed Nov 29, 2026 at **$270,000** · records pulled Dec 9, 2026.
 
 This is the building Arpan picked. Below is a full first pass with the skill, laid out the way `references/deliverable.md` says. Use it as your starting point, not your final answer: change any input you get a better number for (rehab bids, the team's lender terms, a walkthrough) and rerun.
 
 Reports behind it:
 - [3-flat at the likely real size (3,600 sq ft), $250,000 rehab, 9 months](as-3-flat-3600sf-250k-rehab.md). The main case.
-- [3-flat at the county's size (2,462 sq ft), gut at $130/sq ft, 10 months](as-3-flat-gut.md)
-- [3-flat at county size, full rehab at $90/sq ft, 9 months](as-3-flat-full.md)
-- [2-flat at county size, gut](as-2-flat-gut.md)
+- [3-flat at the county's size (2,462 sq ft), worth $390,000, $170,000 rehab](as-3-flat-2462sf-170k-rehab.md)
+- [Only 2 legal units, at the county's size](as-2-flat-2462sf-170k-rehab.md)
+- [Only 2 legal units, at 3,600 sq ft](as-2-flat-3600sf-250k-rehab.md)
+
+The tool's worth number comes from nearby sales of the same unit count and does not change with the square feet you enter. So in the small-building reports the worth was set by hand to $390,000 (about $155 a sq ft × 2,462), and the rehab scaled down to $170,000.
 
 ## The answer
 
 - **Worth after rehab: about $585,000** as a renovated 3-flat (likely range $497,000 to $673,000). This assumes the building is about 3,600 sq ft. If it is really only 2,462 sq ft, it is closer to $375,000 to $400,000 (see "The swing factor").
 - **Kept each month: about $920** after the new mortgage, all running costs and reserves, at Section 8 rents (two 3-beds and a 2-bed).
 - **At $270,000 the monthly cash works, but a lot of our cash stays stuck.** With a $250,000 rehab and 9 months to the refinance we are all in at about $576,000. The new loan is $409,500 (70% of $585,000), so **about $175,000 stays in the deal**, earning about 6% a year.
-- **All of our cash comes back only if the rehab stays under about $90,000 to $100,000.** That is not realistic for this building, so the honest pitch is "good long-term hold, not a cash-back deal" unless the price comes down to about $115,000 to $160,000.
+- **All of our cash comes back only if the rehab stays under about $90,000 to $100,000.** That is not realistic for this building, so the honest pitch is "good long-term hold, not a cash-back deal". With a $250,000 rehab, the most we could pay and still get all our cash back is about $114,000; the 70% rule (70% of worth minus rehab) says about $160,000.
 
 ## The swing factor: how big is the building?
 
@@ -32,6 +36,19 @@ So the county most likely left the third floor out. A third floor about the size
 | 3,600 sq ft (likely) | about $547,000 to $583,000 |
 
 The $585,000 tool estimate matches the bigger size. **The first thing to confirm is the real square footage**, from the listing agent, a walkthrough or the floor plans.
+
+### If the size or the unit count is wrong
+
+| Case | Worth | Rehab | Kept a month | Cash left in |
+|---|---:|---:|---:|---:|
+| 3 units, 3,600 sq ft (main case) | $585,000 | $250,000 | $923 | $174,502 |
+| 3 units, 2,462 sq ft | $390,000 | $170,000 | $2,215 * | $222,272 |
+| Only 2 legal units, 3,600 sq ft (4 and 4 bedrooms) | $585,000 | $250,000 | $45 | $174,502 |
+| Only 2 legal units, 2,462 sq ft (3 and 2 bedrooms) | $390,000 | $170,000 | $374 | $222,272 |
+
+\* Do not quote this one. It is higher only because a lower worth means a smaller loan and lower property tax, while it still counts three full Section 8 rents. Three units with 8 bedrooms in 2,462 sq ft would be small, and CHA may not approve full rents for them.
+
+The pattern: a smaller building leaves more cash stuck ($222,000 vs $175,000), and losing the third legal unit nearly wipes out the monthly cash.
 
 ## Why $585,000
 
@@ -101,9 +118,9 @@ From the main case:
 | Market rents instead of Section 8 (about $2,950 a 3-bed) | $1,652 | $174,502 |
 | Basement duplexed: 4, 4 and 2 bedrooms (extra rehab not priced) | $1,463 | $174,502 |
 
-Why does "worth 10% less" raise the monthly number? A lower worth means a smaller loan, so a smaller mortgage payment. But more of our cash stays stuck ($214,633). It is not good news.
+Why does "worth 10% less" raise the monthly number? A lower worth means a smaller loan, so a smaller mortgage payment (about $290 a month less), and the property tax, which is figured on the worth, falls too (about $100 a month less). But more of our cash stays stuck ($214,633). It is not good news.
 
-Every case still makes money each month. The risk in this deal is the cash left in, and that is set by the rehab cost and the real size.
+As a legal 3-flat, every case still makes money each month (as a 2-flat it barely breaks even, see the size table). The risk in this deal is the cash left in, and that is set by the rehab cost and the real size.
 
 ## What to check before presenting
 
@@ -111,7 +128,7 @@ Every case still makes money each month. The risk in this deal is the cash left 
 2. **The court order.** The listing says the building "has been permanently injuncted due to building code violations". Get the case number from the agent and find out what the order requires and when.
 3. **Open violations from June 26, 2023:** defective foundation (the rear retaining wall: "fractures, loose and bulging"), chimneys (loose, eroded mortar, missing caps), rear porch (posts shifted, missing footings), flaking paint. The 2024 permit covers the porch and retaining wall. Was the work done?
 4. **Heat.** The listing says electric heat; the county says hot water steam. If tenants pay for electric heat, CHA approves a lower rent. If it needs new heat, that is rehab cost.
-5. **Legal unit count.** The county lists 2 units, but the permit, the injunction and the RM-5 zoning (a multi-unit residential district) all point to a legal 3-flat. Confirm in the city building records: webapps1.chicago.gov/buildingrecords.
+5. **Legal unit count.** The county lists 2 units, but the permit, the injunction and the RM-5 zoning (a multi-unit residential district) all point to a legal 3-flat. Confirm in the city building records: webapps1.chicago.gov/buildingrecords. If it is only a legal 2-flat, it keeps about $45 to $375 a month instead of $923.
 6. **Unpaid taxes and liens** by PIN 16-14-214-008-0000 at the Cook County Treasurer and Clerk. The last transfer was for $1 in 2018, so the county has no market price for it.
 7. **The building next door.** The listing pitches 3527 with its neighbor 3525 W Jackson Blvd (PIN 16-14-214-009-0000). It came to the same owner the same day in 2018 for $1, and it has open city violations including a 2018 stop-work order and life-safety items (exit signs, stair doors, heating-plant enclosure). Arpan may ask about buying both.
 8. **Our lender's terms:** loan to value, rate, minimum coverage, and how many months we must own it first.

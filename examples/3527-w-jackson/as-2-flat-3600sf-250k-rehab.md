@@ -1,11 +1,11 @@
 # Deal check: 3527 W Jackson Blvd, East Garfield Park
 
-**Worth after rehab: about $488,000** (likely range $415,000 to $561,000)
-**Kept each month after the mortgage: -$275** ($356,917 of our cash stays in the deal)
+**Worth after rehab: about $585,000** (likely range $497,000 to $673,000)
+**Kept each month after the mortgage: $45** ($174,502 of our cash stays in the deal)
 
-How the worth number was built: Average of: $470,000 = middle resale price of 23 renovated-and-resold buildings within 1 mile; and $507,000 = middle resale price of 10 renovated-and-resold buildings in the community area.
+Worth after rehab was entered by hand.
 Accuracy of this method, tested on 468 real Chicago flips: typical miss 12.1%, 59% landed within 15%, 79% within 25%. Treat it as a starting point and check the closest sales.
-Income cross-check: yearly income after costs $25,359 at a 7.5% cap rate = $338,120.
+Income cross-check: yearly income after costs $34,901 at a 7.5% cap rate = $465,350.
 
 ## The building
 - 3527 W Jackson Blvd, 60624 · East Garfield Park · PIN 16142140080000
@@ -26,48 +26,49 @@ Income cross-check: yearly income after costs $25,359 at a 7.5% cap rate = $338,
 |---|---:|
 | Purchase price | $270,000 |
 | Buy closing costs (3%) | $8,100 |
-| Rehab (gut: $130/sq ft × 2,462 sq ft + 10% cushion) | $352,066 |
-| Holding costs (10 months: 10% short-term loan, taxes, insurance, utilities) | $61,519 |
-| **All in** | **$691,685** |
+| Rehab (entered) | $250,000 |
+| Holding costs (9 months: 10% short-term loan, taxes, insurance, utilities) | $47,712 |
+| **All in** | **$575,812** |
 
 ## Refinance
 | | |
 |---|---:|
-| New loan (70% of worth) | $341,600 |
-| Refinance costs (2%) | $6,832 |
-| Cash left in the deal | $356,917 |
-| Lender coverage ratio (rent ÷ loan payment + taxes + insurance; lender wants 1+) | 1.32 |
+| New loan (70% of worth) | $409,500 |
+| Refinance costs (2%) | $8,190 |
+| Cash left in the deal | $174,502 |
+| Lender coverage ratio (rent ÷ loan payment + taxes + insurance; lender wants 1+) | 1.43 |
 
 ## Each month, once rented
 | | |
 |---|---:|
-| Rent (3-bed $2,586, 2-bed $2,011) | $4,597 |
-| Empty units (6%) | -$276 |
-| Management (8%) | -$346 |
-| Repairs (8%) + big-ticket reserve (5%) | -$598 |
-| Property tax (2.08% of worth a year) | -$846 |
+| Rent (4-bed $2,954, 4-bed $2,954) | $5,908 |
+| Empty units (6%) | -$354 |
+| Management (8%) | -$444 |
+| Repairs (8%) + big-ticket reserve (5%) | -$768 |
+| Property tax (2.08% of worth a year) | -$1,014 |
 | Insurance | -$250 |
 | Water, sewer, garbage (owner pays) | -$119 |
 | Common electric and other | -$50 |
-| **Income after costs** | **$2,113** |
-| Mortgage (7.5%, 30 years) | -$2,389 |
-| **Kept each month** | **-$275** |
+| **Income after costs** | **$2,908** |
+| Mortgage (7.5%, 30 years) | -$2,863 |
+| **Kept each month** | **$45** |
 
 Rents come from: HUD Fair Market Rent for the Chicago metro (what a CHA voucher is built on).
 
 ## What if we are wrong?
 | Case | Kept / month | Cash at refinance |
 |---|---:|---:|
-| As entered | -$275 | $356,917 left in |
-| Rents 10% lower | -$613 | $356,917 left in |
-| Rate 1 point higher | -$513 | $356,917 left in |
-| Worth 10% less | $48 | $390,394 left in |
-| Vacancy 10% | -$444 | $356,917 left in |
-| All three bad | -$504 | $390,394 left in |
+| As entered | $45 | $174,502 left in |
+| Rents 10% lower | -$389 | $174,502 left in |
+| Rate 1 point higher | -$240 | $174,502 left in |
+| Worth 10% less | $433 | $214,633 left in |
+| Vacancy 10% | -$172 | $174,502 left in |
+| All three bad | -$258 | $214,633 left in |
 
 ## Price guides
-- Most we could pay and still get every dollar back at the refinance: $0
-- 70% rule (70% of worth minus rehab): $0
+- Most we could pay and still get every dollar back at the refinance: $114,278
+- 70% rule (70% of worth minus rehab): $159,500
+- Return on the cash left in: 0.3% a year
 
 ## Sales behind the worth number
 Renovated and resold nearby (same unit count):
@@ -87,7 +88,7 @@ Top-quarter sales nearby ($440,000 and up; most likely renovated):
 
 ## Before trusting this
 - The worth number assumes the rehab matches the renovated buildings nearby. Open the 3 to 5 closest ones and compare finish and size.
-- Rehab cost is the least certain input: $130/sq ft is a placeholder until a contractor walks it.
+- Rehab cost is the least certain input: $60/sq ft is a placeholder until a contractor walks it.
 - Section 8 rent must pass the housing authority's "reasonable rent" test and drops if tenants pay utilities.
 - Property tax here is figured on the after-rehab worth. Check the real bill and unpaid taxes by PIN.
 - Sales data: Cook County Assessor, Dec 1 2024 to Oct 28 2026. Every default and its source: references/sources.md.

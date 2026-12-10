@@ -38,7 +38,7 @@ Then tell Claude the answers and have it run again.
 
 ## The two things that decide this building
 
-- **Its real size.** The county says 2,462 sq ft, but the listing and the city's 2024 permit say 3 floors plus a basement, likely about 3,600 sq ft. Renovated 3-flats nearby sold for about $150-160 a sq ft, so this alone moves the worth from about $390,000 to about $585,000.
+- **Its real size.** The county says 2,462 sq ft, but the listing and the city's 2024 permit say 3 floors plus a basement, likely about 3,600 sq ft. Renovated 3-flats nearby sold for about $150-160 a sq ft, so this alone moves the worth from about $390,000 to about $585,000. If it is only a legal 2-flat, the monthly cash nearly disappears.
 - **The rehab cost.** At $270,000 all our cash comes back only if the rehab is under about $90,000-$100,000. At $250,000 of rehab about $175,000 stays in the deal, while the building still keeps about $920 a month.
 
 ## What Arpan will probably push on
@@ -61,6 +61,8 @@ Then tell Claude the answers and have it run again.
 - **ARV**: after-repair value. What the building is worth once renovated. The first answer.
 - **GC**: general contractor. The company that runs the rehab.
 - **CHA**: Chicago Housing Authority. It runs Section 8 vouchers in the city and decides the rent it will pay.
+- **Section 8**: the federal Housing Choice Voucher program. The tenant pays about 30% of income and CHA pays the rest of the rent to the owner.
+- **PIN**: the county's 14-digit parcel number. Use it to look up taxes, sales and liens.
 - **DSCR**: debt service coverage ratio. Rent divided by the monthly mortgage payment with taxes and insurance. Lenders want 1.0 or more; 1.25 is comfortable. The report calls it the lender coverage ratio.
 - **LTV**: loan to value. The loan as a percent of what the building is worth. 70% of $500,000 is a $350,000 loan.
 - **Refinance (cash-out)**: after the rehab, a new long-term loan on the higher value pays back the cash put in.
