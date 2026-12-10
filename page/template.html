@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicago Deal Check</title>
+<meta name="claude:search" content="A deal calculator for Chicago two- to four-unit buildings: enter the price, rehab and rents and it shows what the building should be worth after renovation and the monthly cash flow after a refinance. Built on recorded Cook County sales and real neighborhood flips, with a comps table, sensitivity checks and a list of distressed purchases that were renovated and resold. Similar to a BRRRR or rental property analyzer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a money tool held to a newspaper graphics desk: plain, exact, every number sourced.
+   IDEA: the investor's deal sheet for a Chicago 2-flat.
+   PICTURE: the building itself, one floor per unit carrying its rent, beside the two answers in big type.
+   COLOUR and TYPE: Chicago flag light blue field, star red accent, white; Big Shoulders Display + Public Sans.
+   LAYOUT: tool first (inputs left, answers right), then comps, the post in Chicago, questions, sources. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c161d);--ink:light-dark(#11171c,#e8eef2);--mut:light-dark(#4f5d67,#9db0bd);--sky:light-dark(#41b6e6,#14384c);--skyi:light-dark(#08202c,#e8f6fd);--red:light-dark(#d4002a,#ff5a72);--grn:light-dark(#0f7b45,#4fd394);--line:light-dark(#d6dfe5,#243541);--card:light-dark(#f3f8fb,#112029);--stone:light-dark(#c9cfcc,#39434a);--win:light-dark(#2d4250,#0a1218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,58px)}h2{font-size:clamp(30px,4vw,42px);margin-bottom:10px}h3{font-size:17px;margin:22px 0 8px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--sky);color:var(--skyi);padding-bottom:22px}header p{max-width:62ch;font-size:17px;margin:12px 0 18px}
+.star{color:var(--red)}nav.scroll{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+nav a{flex:none;color:inherit;font-weight:600;text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:8px 14px;font-size:14px}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+@media(min-width:901px){.res{position:sticky;top:12px}}
+fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 18px;padding:10px 0 0}legend{font-weight:700;font-size:15px;padding:0 0 6px}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+input,select{font:16px "Public Sans",sans-serif;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.units{display:grid;gap:8px}.urow{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}.urow b{font-size:14px;padding-bottom:12px}
+.res{background:var(--card);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ans .lab{font-size:13px;font-weight:700;color:var(--mut)}.big{font-size:clamp(40px,6vw,56px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{font-size:13px;color:var(--mut)}.neg{color:var(--red)}.pos{color:var(--grn)}
+.pic{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;margin:18px 0;align-items:end}
+.bldg{background:var(--stone);border-radius:4px 4px 0 0;padding:0 10px;box-shadow:inset -10px 0 0 rgba(0,0,0,.07)}
+.corn{height:16px;margin:0 -14px 6px;background:var(--ink);border-radius:2px;opacity:.85}
+.fl{display:grid;gap:4px;padding:8px 0;border-bottom:3px solid rgba(0,0,0,.12)}.fl.two{grid-template-columns:1fr 1fr;gap:8px}
+.ws{display:flex;gap:6px;justify-content:center}.ws i{display:block;width:22px;height:34px;background:var(--win);border-radius:11px 11px 2px 2px;border:3px solid light-dark(#f2f2ee,#55606a)}
+.fl.two .ws i{width:14px}.fl span{font-size:12px;font-weight:700;text-align:center;color:#11171c;line-height:1.25;font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .fl span{color:#e8eef2}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fl span{color:#e8eef2}}
+.stoop{height:12px;background:var(--ink);opacity:.5;margin:0 22%}
+.wf{display:grid;gap:6px;font-size:13px}.wr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}.wr>div{grid-column:1/-1;order:3}
+.wr .bar{height:8px;border-radius:3px;background:var(--mut);opacity:.55}.wr.in .bar{background:var(--sky);opacity:1}.wr.sum .bar{background:var(--grn);opacity:1}.wr.neg .bar{background:var(--red);opacity:1}
+.wr .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.wr.sum{font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv td:first-child{color:var(--mut)}.line{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 4px}.stats div{font-size:13px;color:var(--mut)}.stats b{display:block;font:800 30px "Big Shoulders Display",sans-serif;color:var(--ink)}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}@media(max-width:700px){.two-col{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--red);padding:4px 0 4px 14px;max-width:75ch}
+.alt{background:var(--card)}ol li,ul li{margin-bottom:6px}.mx{max-width:75ch}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.ans{grid-template-columns:minmax(0,1fr)}.pic{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.wr .bar{transition:width .35s ease}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Chicago 2-flat deal check <span class="star">✶</span></h1>
+<p>Two answers for any 2–4 unit building in Chicago: what it should be worth after the rehab, and how much we keep each month after the mortgage. Built on __NMARKET__ recorded Cook County sales and __NFLIPS__ real flips.</p>
+<nav class="scroll" aria-label="Sections"><a href="#check">Deal check</a><a href="#comps">Comps</a><a href="#post">The tax-deed pitch</a><a href="#ask">Questions to ask</a><a href="#src">Sources</a></nav>
+</div></header>
+
+<section class="band" id="check"><div class="wrap grid">
+<form id="f" autocomplete="off">
+<div id="pre" style="display:none;margin-bottom:16px"></div>
+<fieldset><legend>The building</legend><div class="f">
+<label>ZIP (fills the area)<input id="zip" inputmode="numeric" maxlength="5" placeholder="60624"></label>
+<label>Community area<select id="ca"></select></label>
+<label>Units<select id="units"><option value="2">2-flat</option><option value="3">3-flat</option><option value="4">4-flat</option></select></label>
+<label>Building sq ft<input id="sf" type="number" min="400" step="10"></label>
+</div></fieldset>
+<fieldset><legend>Buy and rehab</legend><div class="f">
+<label>Purchase price<input id="price" type="number" min="0" step="1000"></label>
+<label>Buy closing costs %<input id="close" type="number" min="0" step="0.5"></label>
+<label>Rehab level<select id="tier"><option value="light">Light cosmetic</option><option value="medium">Medium (kitchens, baths)</option><option value="full">Full (new systems)</option><option value="gut">Gut to the studs</option></select></label>
+<label>Rehab $ per sq ft<input id="psf" type="number" min="0" step="1"></label>
+<label>Contingency %<input id="cont" type="number" min="0" step="1"></label>
+<label>Months to rehab and rent<input id="hold" type="number" min="0" step="1"></label>
+<label>Short-term loan rate %<input id="hm" type="number" min="0" step="0.25"></label>
+<label>Worth after rehab (blank = comps)<input id="arvo" type="number" min="0" step="1000" placeholder="auto"></label>
+<label>Area cap rate % (income check)<input id="capr" type="number" min="1" step="0.25"></label>
+</div></fieldset>
+<fieldset><legend>Rents</legend><div class="f" style="margin-bottom:10px">
+<label>Rent basis<select id="basis"><option value="s8">Section 8 (CHA voucher)</option><option value="mkt">Market</option></select></label>
+<label>Vacancy %<input id="vac" type="number" min="0" step="1"></label>
+</div><div class="units" id="ul"></div><p class="hint" id="rhint"></p></fieldset>
+<fieldset><legend>Monthly running costs</legend><div class="f">
+<label>Management % of rent<input id="mgmt" type="number" min="0" step="1"></label>
+<label>Repairs % of rent<input id="mnt" type="number" min="0" step="1"></label>
+<label>Big-ticket reserve % of rent<input id="capex" type="number" min="0" step="1"></label>
+<label>Property tax % of value / yr<input id="tax" type="number" min="0" step="0.05"></label>
+<label>Insurance $ / yr<input id="ins" type="number" min="0" step="50"></label>
+<label>Water use, gallons / unit / mo<input id="gal" type="number" min="0" step="250"></label>
+<label>Common electric and other $ / mo<input id="other" type="number" min="0" step="10"></label>
+</div></fieldset>
+<fieldset><legend>Refinance (pull the cash back out)</legend><div class="f">
+<label>Loan % of worth<input id="ltv" type="number" min="0" max="90" step="1"></label>
+<label>Rate %<input id="rate" type="number" min="0" step="0.125"></label>
+<label>Years<input id="term" type="number" min="5" max="40" step="5"></label>
+<label>Refi costs % of loan<input id="rc" type="number" min="0" step="0.5"></label>
+<label>Lender minimum DSCR<input id="dmin" type="number" min="0" step="0.05"></label>
+</div></fieldset>
+<p class="hint" id="samp"></p>
+<button type="button" class="ghost" id="reset">Reset to defaults</button>
+</form>
+
+<aside class="res" aria-live="polite">
+<div class="ans"><div><div class="lab">Worth after rehab</div><div class="big" id="oarv"></div><div class="sub" id="oarvs"></div><div class="sub" id="oinc"></div></div>
+<div><div class="lab">We keep each month</div><div class="big" id="okeep"></div><div class="sub" id="okeeps"></div></div></div>
+<div class="pic"><div><div class="corn"></div><div class="bldg" id="bldg"></div><div class="stoop"></div></div>
+<div class="wf" id="wf"></div></div>
+<table class="kv" id="kv"></table>
+<div class="line"><div id="one"></div><div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" id="copy">Copy this</button><span class="sub" id="copied"></span></div></div>
+<h3>What if we are wrong?</h3>
+<div class="scroll"><table id="sens"></table></div>
+<p class="sub">A lower value means a smaller refinance loan: the monthly number can go up, but more of our cash stays stuck in the deal.</p>
+</aside>
+</div></section>
+
+<section class="band alt" id="comps"><div class="wrap">
+<h2 id="ch"></h2>
+<div class="stats" id="cstats"></div>
+<p class="sub mx" id="cbasis"></p>
+<h3>Flips nearby: bought, renovated, resold</h3>
+<table class="stack" id="ftab"></table>
+<h3>Top-quarter sales (most likely renovated)</h3>
+<table class="stack" id="ttab"></table>
+<p class="note" style="margin-top:22px"><b>How good is the comps number?</b> We tested it on __BTN__ renovated Chicago 2–4 flat flips __FLIPWIN__, predicting each one's resale price without peeking at it. (Of the __NFLIPS__ flips, the ones that resold in the bottom quarter of their neighborhood's prices are wholesale flips, not renovations, and are left out.) The typical miss was about __BTMISS__%. About __BT15__ in 100 landed inside the ±15% range shown above, and __BT25__ in 100 inside ±25%.  It runs low on the most expensive resales. So it is a starting point, not the answer: the finish level of this exact rehab and the 3–5 closest sales decide the rest.</p>
+</div></section>
+
+<section class="band" id="post"><div class="wrap">
+<h2>The tax-deed pitch, in Chicago</h2>
+<p class="mx">A popular pitch on social media says counties seize houses for unpaid taxes and sell them at tax <i>deed</i> auctions for about $18,000–$20,000, and that an AI can watch every county's list for you. Here is what the Cook County records show for Chicago 2–6 flats.</p>
+<div class="stats" id="pstats"></div>
+<div class="two-col" style="margin-top:14px">
+<div><h3>What the pitch says</h3><ul><li>Buy at a county tax deed auction for about $18K.</li><li>Spend $10–15K on a basic rehab.</li><li>Rent to a Section 8 tenant, refinance at 75% of value, pull the cash out, repeat.</li></ul></div>
+<div><h3>How it works here</h3><ul id="how">__HOW__</ul></div>
+</div>
+<h3>The real version: distressed buys that were renovated and resold</h3>
+<p class="sub mx">Every Chicago 2–4 flat bought through a bank-owned (special warranty) deed or a foreclosure auction, then resold for at least 35% more within two years. This is the feed the pitch promises, built from free county data.</p>
+<div class="f" style="max-width:560px;margin:10px 0 12px"><label>Area<select id="farea"></select></label><label>Bought for at most<select id="fmax"><option value="0">Any price</option><option value="100000">$100,000</option><option value="150000">$150,000</option><option value="200000">$200,000</option><option value="300000">$300,000</option></select></label></div>
+<p class="sub" id="fcount"></p>
+<table class="stack" id="feed"></table>
+<button type="button" class="ghost" id="fmore" style="margin-top:12px">Show all</button>
+<h3>A real county list: Cook County Land Bank buildings in Chicago with 2–6 units</h3>
+<p class="sub mx" id="lbnote"></p>
+<table class="stack" id="lb"></table>
+<h3>Where to find the live lists (free)</h3>
+<ul class="mx" id="live">__LIVE__</ul>
+</div></section>
+
+<section class="band alt" id="ask"><div class="wrap">
+<h2>Questions to ask before you present</h2>
+<p class="mx">Four inputs move the result most: rehab cost, rent, the refinance terms and the worth number. These pin them down.</p>
+<div class="two-col"><div><h3>Ask the people who do the deals</h3><ol>
+<li>What rehab cost per square foot do our contractors actually come in at on a 2-flat: cosmetic, medium, gut?</li>
+<li>Do we plan on the housing-authority voucher rent or market rent, and how many bedrooms per unit after the rehab?</li>
+<li>What loan-to-value and rate is our lender giving on the refinance today, what minimum DSCR do they need, and how long must we own it first?</li>
+<li>What vacancy and management numbers do we use?</li>
+<li>Do we pay water and heat, or do tenants?</li></ol></div>
+<div><h3>What the boss will probably push on</h3><ol>
+<li>Why this worth-after-rehab number: which 3–5 sales prove it, and are they really renovated?</li>
+<li>Property taxes after the rehab: a renovated building can be reassessed higher, so the tax line here already uses the after-rehab value.</li>
+<li>What happens if rents come in 10% low or the rate is a point higher (see the table under the answers).</li>
+<li>Does the refinance cover everything we put in, or does cash stay in the deal?</li></ol></div></div>
+</div></section>
+
+<section class="band" id="src"><div class="wrap">
+<h2>Sources and defaults</h2>
+<div class="scroll"><table id="srct" class="stack"><thead><tr><th>Input</th><th>Default</th><th>Where it comes from</th></tr></thead><tbody>__SRC__</tbody></table></div>
+<p class="sub mx" style="margin-top:14px">Sales: Cook County Assessor parcel sales, class 2-11 (2–6 unit apartment buildings), City of Chicago townships, arm's-length warranty and trustee deeds, one parcel per sale, $50K and up, __WINDOW__. Building size and unit count from the Assessor's residential characteristics; community area and ZIP from the Assessor's parcel universe; addresses from Cook County address points. A flip is the same parcel bought and resold 3–24 months later for at least 35% and $60,000 more. Defaults are starting points: every one can be changed above.</p>
+</div></section>
+
+<footer class="band"><div class="wrap"><p class="sub mx">Open source: <a href="__REPO__">__REPO_SHORT__</a>. Built __BUILT__ from public records. A planning tool, not an appraisal and not financial, legal or tax advice. Check every number against the real building before money moves.</p></div></footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const B=JSON.parse(document.getElementById('data').textContent);
+const DEF=__DEF__;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const kf=n=>'$'+(Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.round(n/1000)+'K');
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const md=s=>{const p=String(s).slice(0,10).split('-');return MO[+p[1]-1]+' '+p[0]};
+const deed=d=>({'Special Warranty Deed':'bank sale','Judicial Sale':'foreclosure auction',"Sheriff's Deed":'sheriff sale','Tax Deed':'tax deed','Warranty Deed':'regular sale','Trustee Deed':'trust sale',"Administrator's Deed":'estate sale','Quit Claim Deed':'quit claim'}[d]||String(d||'other').toLowerCase());
+const NUM=['ca','units','sf','price','close','tier','psf','cont','hold','hm','arvo','capr','basis','vac','mgmt','mnt','capex','tax','ins','gal','other','ltv','rate','term','rc','dmin'];
+let S={},rentEd={},beds={};
+const cas=Object.keys(B.ca).sort();
+$('ca').innerHTML=cas.map(c=>`<option>${esc(c)}</option>`).join('');
+function cell(ca,u){const c=B.ca[ca]||{};if(c[u])return [c[u],u];for(const v of [2,3,4])if(c[v])return [c[v],v];return [null,u]}
+function defaults(){const d=DEF.start;return Object.assign({},d,{psf:DEF.rehab[d.tier]})}
+function load(){try{const s=JSON.parse(localStorage.getItem('dealcheck.v2')||'null');if(s&&s.S){S=Object.assign(defaults(),s.S);rentEd=s.rentEd||{};beds=s.beds||{};return}}catch(e){}S=defaults()}
+function save(){try{localStorage.setItem('dealcheck.v2',JSON.stringify({S,rentEd,beds}))}catch(e){}}
+function toForm(){for(const k of NUM){const el=$(k);if(el)el.value=S[k]??''}}
+function rentFor(b){return S.basis==='s8'?DEF.s8[b]:Math.round((B.zori[S.ca]||DEF.zoriCity)*DEF.bf[b]/25)*25}
+function units(){const n=+S.units;let h='';for(let i=0;i<n;i++){const b=beds[i]??DEF.beds;const r=rentEd[i]!=null?rentEd[i]:rentFor(b);h+=`<div class="urow"><b>Unit ${i+1}</b><label>Bedrooms<select data-b="${i}">${[1,2,3,4].map(x=>`<option ${x==b?'selected':''}>${x}</option>`).join('')}</select></label><label>Rent $ / mo<input type="number" min="0" step="25" data-r="${i}" value="${Math.round(r)}"></label></div>`}
+ $('ul').innerHTML=h;$('rhint').textContent=S.basis==='s8'?DEF.s8note:(B.zori[S.ca]?`Zillow typical rent in ${S.ca}: ${money(B.zori[S.ca])} (${B.zmonth}). `:`No Zillow rent for ${S.ca}; using the Chicago figure ${money(DEF.zoriCity)}. `)+DEF.mktnote}
+function rents(){const n=+S.units,a=[];for(let i=0;i<n;i++){const b=beds[i]??DEF.beds;a.push({b,r:rentEd[i]!=null?+rentEd[i]:rentFor(b)})}return a}
+function pmt(L,r,y){const m=r/1200,n=y*12;return m?L*m/(1-Math.pow(1+m,-n)):L/n}
+function calc(o={}){
+ const [c,uu]=cell(S.ca,+S.units);const arvAuto=c?c.arv:0;let arv=(+S.arvo>0?+S.arvo:arvAuto)*(o.arvF||1);
+ const P=+S.price,R=(+S.sf)*(+S.psf)*(1+S.cont/100),cc=P*S.close/100;
+ const rate=+S.rate+(o.rateAdd||0),tax=arv*S.tax/100,ins=+S.ins;
+ const hold=(+S.hold)*((P+R)*S.hm/1200+(P*S.tax/100+ins)/12+DEF.holdUtil);
+ const allIn=P+cc+R+hold;
+ const rr=rents().map(x=>x.r*(o.rentF||1));const gm=rr.reduce((a,b)=>a+b,0),gross=gm*12;
+ const vac=gross*((o.vac??S.vac)/100),egi=gross-vac,mg=egi*S.mgmt/100,mn=gross*S.mnt/100,cx=gross*S.capex/100,wa=(+S.units)*12*((+S.gal)/1000*DEF.wrate+DEF.garb),ot=S.other*12;
+ const opex=mg+mn+cx+tax+ins+wa+ot,noi=egi-opex;
+ const ltvLoan=arv*S.ltv/100;const pitiMax=gm/(+S.dmin||1)-(tax+ins)/12;const m=rate/1200,n=S.term*12;
+ const dscrLoan=pitiMax>0?(m?pitiMax*(1-Math.pow(1+m,-n))/m:pitiMax*n):0;
+ const loan=Math.max(0,Math.min(ltvLoan,dscrLoan)),capped=dscrLoan<ltvLoan;
+ const ds=pmt(loan,rate,+S.term)*12,cash=loan*(1-S.rc/100)-allIn,keep=(noi-ds)/12;
+ const ldscr=loan?gm/(pmt(loan,rate,+S.term)+(tax+ins)/12):0;
+ return {c,uu,arv,arvAuto,P,R,cc,hold,allIn,gm,gross,vac,egi,mg,mn,cx,tax,ins,wa,ot,opex,noi,loan,ltvLoan,capped,ds,cash,keep,ldscr,rate,rr}}
+function render(){
+ const x=calc(),c=x.c;
+ $('oarv').textContent=x.arv?kf(x.arv):'—';
+ $('oarvs').textContent=+S.arvo>0?'your number (comps say '+kf(x.arvAuto)+')':c?`likely ${kf(x.arv*.85)}–${kf(x.arv*1.15)} · ${c.basis==='flips'?'median of '+c.nf+' flips':'top quarter of '+c.n+' sales'} in ${S.ca}${x.uu!=+S.units?' ('+x.uu+'-flats)':''}`:'no sales here';
+ const iv=x.noi/(S.capr/100);$('oinc').textContent=S.capr>0?`Income check: ${kf(x.noi)} a year ÷ ${S.capr}% cap rate = ${kf(iv)} (${iv>=x.arv*.85&&iv<=x.arv*1.15?'agrees with the comps':iv<x.arv?'rent supports less than the comps':'rent supports more than the comps'})`:'';
+ $('okeep').textContent=money(x.keep);$('okeep').className='big '+(x.keep<0?'neg':'');
+ $('okeeps').textContent=`${money(x.noi/12)} before the mortgage · lender DSCR ${x.ldscr.toFixed(2)}`;
+ const rr=rents(),n=rr.length,fl=(i)=>`<span>Unit ${i+1} · ${rr[i].b} bd<br>${money(x.rr[i])}/mo</span>`;
+ let h='';if(n===4){for(let f=1;f>=0;f--)h+=`<div class="fl two"><div><div class="ws"><i></i><i></i></div>${fl(f*2)}</div><div><div class="ws"><i></i><i></i></div>${fl(f*2+1)}</div></div>`}
+ else for(let i=n-1;i>=0;i--)h+=`<div class="fl"><div class="ws"><i></i><i></i><i></i></div>${fl(i)}</div>`;
+ $('bldg').innerHTML=h;
+ const g=x.gm||1,W=[['Rent',x.gm,'in'],['Vacancy',-x.vac/12],['Management',-x.mg/12],['Repairs + reserve',-(x.mn+x.cx)/12],['Property tax',-x.tax/12],['Insurance',-x.ins/12],['Water + other',-(x.wa+x.ot)/12],['Before mortgage',x.noi/12,'sum'],['Mortgage',-x.ds/12],['We keep',x.keep,x.keep<0?'neg':'sum']];
+ $('wf').innerHTML=W.map(([l,v,t])=>`<div class="wr ${t||''}"><span>${l}</span><div><div class="bar" style="width:${Math.min(100,Math.abs(v)/g*100).toFixed(1)}%"></div></div><span class="v">${money(v)}</span></div>`).join('');
+ const kv=[['Purchase + closing',money(x.P+x.cc)],['Rehab with contingency',money(x.R)],['Holding while we rehab',money(x.hold)],['All in',money(x.allIn)],['Refinance loan'+(x.capped?' (capped by DSCR)':` (${S.ltv}% of worth)`),money(x.loan)],[x.cash>=0?'Cash back out after refi':'Cash left in the deal',`<span class="${x.cash>=0?'pos':'neg'}">${money(Math.abs(x.cash))}</span>`],['Equity after refi',money(x.arv-x.loan)],['Return on value (cap rate)',x.arv?(x.noi/x.arv*100).toFixed(1)+'%':'—'],['Yearly cash ÷ cash left in',x.cash>=0?'none left in':((x.keep*12)/(-x.cash)*100).toFixed(1)+'%']];
+ $('kv').innerHTML=kv.map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+ const tierW={light:'light',medium:'medium',full:'full',gut:'gut'}[S.tier];
+ $('one').textContent=`After a ${tierW} rehab, this ${S.units}-flat in ${S.ca} should be worth about ${kf(x.arv)} (likely ${kf(x.arv*.85)}–${kf(x.arv*1.15)}). At ${S.basis==='s8'?'Section 8':'market'} rents of ${money(x.gm)} a month, after vacancy, management, repairs, taxes, insurance and water, it nets ${money(x.noi/12)} a month; after a ${money(x.loan)} refinance at ${S.rate}%, ${x.keep<0?'we lose about '+money(-x.keep):'we keep about '+money(x.keep)} a month${x.cash>=0?', with all our cash back out':', with '+money(-x.cash)+' left in the deal'}.`;
+ const sc=[['As entered',{}],['Rents 10% lower',{rentF:.9}],['Rate 1 point higher',{rateAdd:1}],['Worth 10% less',{arvF:.9}],['Vacancy 10%',{vac:10}],['All three bad',{rentF:.9,rateAdd:1,arvF:.9}]];
+ $('sens').innerHTML='<thead><tr><th>Case</th><th class="n">Keep / mo</th><th class="n">Cash in or out</th></tr></thead>'+sc.map(([l,o])=>{const y=calc(o);return `<tr><td>${l}</td><td class="n ${y.keep<0?'neg':''}">${money(y.keep)}</td><td class="n ${y.cash<0?'neg':'pos'}">${money(Math.abs(y.cash))} ${y.cash<0?'in':'out'}</td></tr>`}).join('');
+ comps(x);save()}
+function comps(x){const c=x.c,u=x.uu;if(!c){$('ch').textContent='No sales recorded here';return}
+ $('ch').textContent=`${S.ca}: renovated ${u}-flats resell around ${kf(c.arv)}`;
+ $('cstats').innerHTML=[['Sales since '+B.meta.cut_label,c.n],['Middle price',kf(c.p50)],['Top quarter starts',kf(c.p75)],['Top tenth',kf(c.p90)],['Flips',c.nf],['Typical flip: buy → sell',c.nf?kf(c.fb50)+' → '+kf(c.fs50):'—']].map(([a,b])=>`<div><b>${esc(b)}</b>${a}</div>`).join('');
+ $('cbasis').textContent=c.basis==='flips'?`The worth-after-rehab number is the middle resale price of the ${c.nf} flips here resold since ${B.meta.cut_label} (the latest ${c.flips.length} are below). Middle sq ft of a ${u}-flat here: ${c.sf50?c.sf50.toLocaleString():'—'}; top-quarter sales run about $${c.psf75} per sq ft.`:`Fewer than 3 flips here, so the number is where the top quarter of ${c.n} sales starts (renovated buildings sell at the top). Top-quarter sales run about $${c.psf75} per sq ft.`;
+ $('ftab').innerHTML='<thead><tr><th>Address</th><th class="n">Sq ft</th><th>Bought</th><th>Sold</th><th class="n">Gain</th></tr></thead><tbody>'+(c.flips.length?c.flips.map(f=>`<tr><td>${esc(f[0])}</td><td class="n">${f[1]?Math.round(f[1]).toLocaleString():'—'}</td><td>${md(f[2])} · ${kf(f[3])} · ${esc(deed(f[4]))}</td><td>${md(f[5])} · ${kf(f[6])}</td><td class="n">${kf(f[6]-f[3])}</td></tr>`).join(''):'<tr><td colspan="5">No flips of this size here in the window.</td></tr>')+'</tbody>';
+ $('ttab').innerHTML='<thead><tr><th>Address</th><th class="n">Sq ft</th><th>Sold</th><th class="n">Price</th><th class="n">$ / sq ft</th></tr></thead><tbody>'+c.comps.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]?Math.round(r[1]).toLocaleString():'—'}</td><td>${md(r[2])}</td><td class="n">${kf(r[3])}</td><td class="n">${r[1]?'$'+Math.round(r[3]/r[1]):'—'}</td></tr>`).join('')+'</tbody>'}
+// feed
+const fa=[...new Set(B.feed.map(f=>f[0]))].sort();$('farea').innerHTML='<option value="">All areas</option>'+fa.map(a=>`<option>${esc(a)}</option>`).join('');
+let fall=false;
+function feed(){const a=$('farea').value,mx=+$('fmax').value;const L=B.feed.filter(f=>(!a||f[0]===a)&&(!mx||f[4]<=mx));const show=fall?L:L.slice(0,25);
+ $('fcount').textContent=`${L.length} deals${L.length?`, middle buy ${kf(med(L.map(f=>f[4])))} → middle resale ${kf(med(L.map(f=>f[7])))}`:''}`;
+ $('feed').innerHTML='<thead><tr><th>Address</th><th>Area</th><th>Bought</th><th>Sold</th><th class="n">Months</th><th class="n">Gain</th></tr></thead><tbody>'+show.map(f=>`<tr><td>${esc(f[2])} · ${f[1]} units</td><td>${esc(f[0])}</td><td>${md(f[3])} · ${kf(f[4])} · ${esc(deed(f[5]))}</td><td>${md(f[6])} · ${kf(f[7])}</td><td class="n">${Math.round(f[8]/30.4)}</td><td class="n">${kf(f[7]-f[4])}</td></tr>`).join('')+'</tbody>';
+ $('fmore').style.display=L.length>25&&!fall?'':'none'}
+function med(v){v=[...v].sort((a,b)=>a-b);const m=v.length>>1;return v.length%2?v[m]:(v[m-1]+v[m])/2}
+$('farea').addEventListener('change',feed);$('fmax').addEventListener('change',feed);$('fmore').addEventListener('click',()=>{fall=true;feed()});
+$('samp').textContent=DEF.sample;$('lbnote').textContent=DEF.lbnote;
+$('lb').innerHTML='<thead><tr><th>Address</th><th>Area</th><th class="n">Units</th><th class="n">Sq ft</th><th class="n">Built</th></tr></thead><tbody>'+B.lb.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td class="n">${r[3]?Math.round(r[3]).toLocaleString():'—'}</td><td class="n">${r[4]?esc(String(r[4]).split('.')[0]):'—'}</td></tr>`).join('')+'</tbody>';
+$('pstats').innerHTML=DEF.pstats.map(([a,b])=>`<div><b>${esc(b)}</b>${esc(a)}</div>`).join('');
+// events
+$('f').addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.r!=null){rentEd[t.dataset.r]=+t.value;render();return}
+ if(t.dataset.b!=null){beds[t.dataset.b]=+t.value;delete rentEd[t.dataset.b];units();render();return}
+ if(t.id==='zip'){const z=t.value.trim();if(B.zip[z]){S.ca=B.zip[z];$('ca').value=S.ca;const [c]=cell(S.ca,+S.units);if(c&&c.sf50&&!S.sfEd){S.sf=c.sf50;$('sf').value=S.sf}if(S.basis==='mkt')units();render()}return}
+ if(NUM.includes(t.id)){S[t.id]=t.tagName==='SELECT'||t.id==='ca'?t.value:(t.value===''?'':+t.value);
+  if(t.id==='tier'){S.psf=DEF.rehab[S.tier];$('psf').value=S.psf}
+  if(t.id==='units'||t.id==='basis'){if(t.id==='basis')rentEd={};units()}
+  if(t.id==='ca'||t.id==='units'){const [c]=cell(S.ca,+S.units);if(c&&c.sf50&&!S.sfEd){S.sf=c.sf50;$('sf').value=S.sf}if(t.id==='ca'&&S.basis==='mkt')units()}
+  if(t.id==='sf')S.sfEd=1;
+  render()}});
+$('reset').addEventListener('click',()=>{S=defaults();$('zip').value='';rentEd={};beds={};toForm();units();render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('one').textContent);$('copied').textContent='Copied.'}catch(e){$('copied').textContent='Copy blocked here: select the text and copy it.'}});
+if(DEF.presets&&DEF.presets.length){$('pre').style.display='';$('pre').innerHTML='<p class="hint" style="margin:0 0 8px">Load a property</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+DEF.presets.map((p,i)=>`<button type="button" class="ghost" data-p="${i}">${esc(p.name)}</button>`).join('')+'</div>'+DEF.presets.map(p=>p.note?`<p class="hint">${esc(p.note)}</p>`:'').join('');
+ $('pre').addEventListener('click',e=>{const i=e.target.dataset.p;if(i==null)return;const p=DEF.presets[i];S=Object.assign(defaults(),p.S,{sfEd:1});rentEd={};beds=Object.assign({},p.beds||{});toForm();units();render()})}
+load();toForm();units();render();feed();
+}
+</script>
+</body>
+</html>

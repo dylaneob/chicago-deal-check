@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""How good is the worth-after-rehab number? Python 3.8+, standard library only.
+
+For every renovated flip in data/comps.json, hide that building, predict its resale price from the
+other sales with the same rule deal.py uses, and compare with what it really sold for.
+
+  python3 scripts/backtest.py            print the table
+  python3 scripts/backtest.py --write    also store the results in data/comps.json (meta.backtest)
+"""
+import json, statistics as st, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import deal
+
+
+def run(method):
+    C = deal.load('comps.json')
+    E = []
+    for f in C['flips']:
+        if not f.get('reno', True):   # wholesale flips are not a test of renovated value
+            continue
+        e = deal.estimate_arv(f['units'], f['lat'], f['lon'], f['ca'], excl_pin=f['pin'], method=method)
+        if e['arv']:
+            E.append((e['arv'] - f['price']) / f['price'])
+    ae = [abs(x) for x in E]
+    return dict(method=method, n=len(E), n_flips=len(C['flips']), n_reno=sum(f.get('reno', True) for f in C['flips']), med_abs=round(st.median(ae) * 100, 1),
+                in15=round(sum(a <= .15 for a in ae) / len(ae) * 100), in25=round(sum(a <= .25 for a in ae) / len(ae) * 100),
+                bias=round(st.median(E) * 100, 1))
+
+
+if __name__ == '__main__':
+    res = {m: run(m) for m in ('blend', 'mile', 'area')}
+    print(f"{'method':8s} {'tested':>7s} {'typical miss':>13s} {'within 15%':>11s} {'within 25%':>11s} {'lean':>7s}")
+    for m, r in res.items():
+        print(f"{m:8s} {r['n']:7d} {r['med_abs']:12.1f}% {r['in15']:10d}% {r['in25']:10d}% {r['bias']:+6.1f}%")
+    print('lean: + means the method guessed high, - means low (middle flip)')
+    if '--write' in sys.argv:
+        p = deal.DATA / 'comps.json'
+        C = json.loads(p.read_text())
+        C['meta']['backtest'] = res
+        p.write_text(json.dumps(C, separators=(',', ':')))
+        print('stored in data/comps.json')

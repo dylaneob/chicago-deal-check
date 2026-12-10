@@ -1,0 +1,182 @@
+{
+ "DEF": {
+  "start": {
+   "ca": "West Garfield Park",
+   "units": "2",
+   "sf": 2435,
+   "price": 160000,
+   "close": 3,
+   "tier": "medium",
+   "cont": 10,
+   "hold": 6,
+   "hm": 10,
+   "arvo": "",
+   "capr": 7.5,
+   "basis": "s8",
+   "vac": 6,
+   "mgmt": 8,
+   "mnt": 8,
+   "capex": 5,
+   "tax": 2.08,
+   "ins": 3000,
+   "gal": 4000,
+   "other": 50,
+   "ltv": 70,
+   "rate": 7.5,
+   "term": 30,
+   "rc": 2,
+   "dmin": 1.0
+  },
+  "rehab": {
+   "light": 35,
+   "medium": 60,
+   "full": 90,
+   "gut": 130
+  },
+  "beds": 3,
+  "holdUtil": 250,
+  "s8": {
+   "1": 1780,
+   "2": 2011,
+   "3": 2586,
+   "4": 2954
+  },
+  "bf": {
+   "1": 0.885,
+   "2": 1,
+   "3": 1.286,
+   "4": 1.469
+  },
+  "zoriCity": 2272,
+  "wrate": 12.47,
+  "garb": 9.5,
+  "s8note": "Section 8 rent = HUD's FY2027 Fair Market Rent for the Chicago metro (in effect since Oct 1, 2026). The Chicago Housing Authority sets its payment standards at 90–110% of it and may go up to 150% in its Mobility Areas. Every rent must also pass CHA's rent-reasonableness study against similar unsubsidized units. The voucher covers rent plus any utilities the tenant pays, so if tenants pay heat or electric, the rent to the owner is lower.",
+  "mktnote": "Zillow has no bedroom split, so this treats the area figure as a 2-bed and scales it by HUD's bedroom ratios. Check 3–5 live listings.",
+  "sample": "Sample building: a West Garfield Park 2-flat bought for $160,000, about the middle purchase price of a Chicago flip. Change anything.",
+  "lbnote": "The Land Bank's own free spreadsheet (Nov 6, 2026) lists 217 residential buildings in Chicago. These [[n_lb]] are recorded by the Assessor as 2–6 unit buildings. The list has no prices, and the Land Bank says new applications are paused until about January 2027.",
+  "pstats": [
+   [
+    "sales coded \"tax deed\" among about [[n_sales_all]] recorded sales of Chicago 2–6 flats since [[history_label]]; none is a confirmed tax-deed buy of a rentable building",
+    "[[n_taxdeed]]"
+   ],
+   [
+    "bank-owned sales (special warranty deeds)",
+    "[[n_bank]]"
+   ],
+   [
+    "foreclosure auction sales",
+    "[[n_auction]]"
+   ],
+   [
+    "of the [[n_flips]] flips started as a bank or auction buy",
+    "[[n_flip_distressed]]"
+   ]
+  ],
+  "presets": []
+ },
+ "how": [
+  "Cook County's tax sales sell a <b>lien</b>, not the house. The owner then has <b>3 years</b> to pay it off on a 1–6 unit building (for certificates from the Dec 15–18, 2026 sale on; 2.5 years before that). Only if they never pay can the lien buyer ask for a deed. <a href=\"https://ilga.gov/ftp/ILCS/Ch%200035/Act%200200/003502000K21-350.html\">35 ILCS 200/21-350</a>",
+  "So tax-deed sales are rare in the county sales file: [[n_taxdeed]] of about [[n_sales_all]] recorded sales of Chicago 2–6 flats since [[history_label]] are coded that way, and none is a confirmed tax-deed buy of a rentable building. The cheap buildings come from banks ([[n_bank]] bank-owned sales) and foreclosure auctions ([[n_auction]]).",
+  "The numbers are bigger here. The middle Chicago flip was bought for [[flip_buy]] and resold for [[flip_sell]] about [[flip_months]] months later, and a full gut runs $100–200 per sq ft in Chicago, so a 2,400 sq ft 2-flat gut is $240K or more, not $12K.",
+  "Section 8 is real money here: HUD's 2027 rent for a 3-bed is $2,586 a month, and CHA pays 90–110% of it. On the West and South sides that is well above what Zillow shows renters paying, which is why the voucher rent and CHA's reasonableness check matter so much.",
+  "The refinance is tighter than the pitch's 75% on day one. Published DSCR-loan guidelines for an Illinois 2–4 unit cash-out run 70–75% of value, and lenders use the new appraised value only after you have owned the building 6 months; before that the loan is tied to what you paid plus documented rehab. Advertised rates start around 6.4–7.1%, and a 2–4 unit cash-out prices above that.",
+  "Coming change: the same 2026 law adds county tax-deed auctions that pay any extra money back to the former owner, so the post's model may matter more in a few years."
+ ],
+ "live": [
+  "<a href=\"https://cookcountylandbank.org/wp-content/uploads/2026/11/CCLBA-Inventory-As-of-20261105.xls\">Cook County Land Bank inventory</a> (free spreadsheet, Nov 6, 2026): the table above. Applications paused until about January 2027.",
+  "<a href=\"https://www.tjsc.com/Sales/UpcomingSales\">Judicial Sales Corporation upcoming sales</a>: foreclosure auctions for the next 3 months, with opening bids.",
+  "<a href=\"https://intercountyjudicialsales.com/sales\">Intercounty Judicial Sales</a>: the other big foreclosure auction house.",
+  "<a href=\"https://foreclosure.ccsheriff.org/\">Cook County Sheriff foreclosure sales</a>: smaller list.",
+  "<a href=\"https://www.cookcountytreasurer.com/annualtaxsale.aspx\">Cook County annual tax sale</a>, Dec 15–18, 2026 (liens on 2023 taxes). The full electronic list was $250 and is sold out; the Treasurer's per-PIN search is free.",
+  "<a href=\"https://www.hudhomestore.gov/\">HUD Home Store</a>: a handful of Chicago homes; owner-occupants get the first 30 days.",
+  "<a href=\"https://data.cityofchicago.org/Community-Economic-Development/City-Owned-Land-Inventory/aksk-kvfp\">City-owned land inventory</a>: free download, about 12,000 parcels, land only.",
+  "None of these come as one feed. The foreclosure sites are web tables, so the next step for an \"AI that watches every list\" is a daily script that reads these pages and the county sales file, then runs each building through this calculator."
+ ],
+ "src": [
+  [
+   "Worth after rehab",
+   "Middle resale of nearby renovated flips, or the top-quarter line of nearby sales",
+   "Cook County Assessor sales, building data and parcel data (open data portal), [[window]]; tested on [[n_tested]] renovated flips"
+  ],
+  [
+   "Section 8 rent by bedroom",
+   "1 bd $1,780 · 2 bd $2,011 · 3 bd $2,586 · 4 bd $2,954",
+   "<a href=\"https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY2027_FMR_Schedule.pdf\">HUD FY2027 Fair Market Rents</a>, Chicago-Joliet-Naperville, in effect Oct 1, 2026. CHA sets payment standards at 90–110% and up to 150% in Mobility Areas, all subject to rent reasonableness (<a href=\"https://www.thecha.org/sites/default/files/2025-05/Property-Owner-Guidebook-05.25_HCV.pdf\">CHA Owner Guidebook</a>). CHA does not post its dollar table: not verified"
+  ],
+  [
+   "Market rent",
+   "Zillow typical rent by area, scaled by bedrooms",
+   "<a href=\"https://files.zillowstatic.com/research/public_csvs/zori/Zip_zori_uc_sfrcondomfr_sm_month.csv\">Zillow ZORI by ZIP</a>, Oct 2026 (Chicago $2,272). Bedroom scaling uses HUD's ratios: an assumption"
+  ],
+  [
+   "Refinance loan",
+   "70% of worth",
+   "Published DSCR cash-out limits for 2–4 unit investment property in Illinois: <a href=\"https://info.plazahomemortgage.com/hubfs/Program%20Updates/DSCR%20Investor%20Solutions%202%20Program%20Guidelines%20-%20Correspondent%201.13.26.pdf\">Plaza 70%</a> (Jan 2026), <a href=\"https://www.homebridgewholesale.com/wp-content/uploads/2026/11/DSCR-Plus-10-7-26.pdf\">Homebridge 75%</a> (Oct 2026), <a href=\"https://easystreetcap.com/dscr-loan-cash-out-refinance-guide\">Easy Street 75%</a> (Aug 2025). Minimum loans $100–125K, minimum scores 640–700. Not every lender takes Illinois 2–4 units (eLEND's matrix excludes them). A broker quote is the only firm number"
+  ],
+  [
+   "Refinance rate",
+   "7.5%, 30 years",
+   "Estimate for a 2–4 unit cash-out; no published average exists. Reference points: <a href=\"https://homeabroadinc.com/dscr-loan-interest-rates\">par 7.125–7.25% for a purchase</a> (Dec 8, 2026), advertised from 6.375% (<a href=\"https://themortgagereports.com/136050/dscr-loan-rates-requirements\">Mortgage Reports</a>, Nov 2026), Freddie Mac 30-year 7.21% (<a href=\"https://www.freddiemac.com/pmms\">PMMS</a>, Dec 3, 2026). Get a quote"
+  ],
+  [
+   "Lender minimum DSCR",
+   "1.00",
+   "Homebridge and Plaza publish 1.00; Easy Street has no minimum on cash-out. Some lenders want 1.25 on small loans. Try 1.25 as a safety test"
+  ],
+  [
+   "Property tax",
+   "2.08% of value a year",
+   "10% assessment level for class 2 × 3.0300 equalizer (<a href=\"https://tax.illinois.gov/research/news/2025-cook-multiplier-news.html\">IDOR, tax year 2025</a>) × 6.853% Chicago composite rate (<a href=\"https://www.cookcountyclerkil.gov/news/2025-cook-county-tax-rates-released\">Cook County Clerk, Sep 2026</a>) = 2.08%. No homeowner exemption for investors. Applied to the after-rehab value on purpose; a single building's rate can differ a little by tax code"
+  ],
+  [
+   "Water and sewer",
+   "$12.47 per 1,000 gallons + $9.50 garbage per unit a month; 4,000 gal per unit assumed",
+   "<a href=\"https://www.chicago.gov/city/en/depts/fin/supp_info/utility-billing/water-and-sewer-rates.html\">City of Chicago rates</a> (from June 1, 2026), <a href=\"https://www.chicago.gov/city/en/depts/fin/provdrs/city-of-chicago-garbage-fee-webpage.html\">garbage fee</a> (buildings of 4 units or fewer). Owner pays. Gallons are an assumption: use the seller's real bill"
+  ],
+  [
+   "Insurance",
+   "$3,000 a year",
+   "<a href=\"https://www.wexfordins.com/post/how-much-does-duplex-property-insurance-cost-in-illinois\">One Illinois agency: $1,900–4,500 for a duplex</a>. Reported Chicago bills 2024–25: 4-flats $3,300–4,800, one non-owner-occupied 3-flat about $8,000 (<a href=\"https://insurancenewsnet.com/oarticle/wave-of-rising-insurance-costs-swamp-chicago-homeowners\">InsuranceNewsNet</a>). Plan $2,500–5,000 and get a quote"
+  ],
+  [
+   "Rehab $ per sq ft",
+   "Light 35 · medium 60 · full 90 · gut 130",
+   "Chicago investor ranges: cosmetic $25–45, kitchens and baths $45–65, full rehab with new systems $70–110, studs-out gut $130–160 (<a href=\"https://www.biggerpockets.com/forums/24/topics/1162944-2023-2024-rehab-cost-price-per-square-foot-by-scope-size-of-project\">BiggerPockets Chicago thread</a>, Jan 2024); gut $100–200 (<a href=\"https://www.blockrenovation.com/guides/the-ultimate-guide-to-home-renovation-costs-in-chicago-2026\">Block Renovation</a>, 2026). City permits for 2–3 unit interior remodels in 2026: middle reported cost $120,000 a building. Placeholders until a contractor prices the job"
+  ],
+  [
+   "Vacancy",
+   "6%",
+   "<a href=\"https://www.census.gov/housing/hvs/data/rates/tab4_msa_26_rvr.xlsx\">Census rental vacancy, Chicago metro 2026</a>: 5.7%, 6.6%, 4.9% (Q1–Q3); each is ±1.8 points, so treat it as about 5–7%"
+  ],
+  [
+   "Management",
+   "8% of collected rent",
+   "<a href=\"https://www.home365.co/growth-markets/chicago/property-management-companies-chicago/\">7–10% in Chicago</a> plus leasing fees. If you manage in-house, use your real cost"
+  ],
+  [
+   "Repairs, big-ticket reserve",
+   "8% and 5% of rent",
+   "Rules of thumb, not sourced: use what your team budgets"
+  ],
+  [
+   "Months to rehab and rent",
+   "6",
+   "Not a rehab-speed estimate: the three lenders above use the new appraised value only after 6 months of ownership, so the refinance cannot come sooner without tying the loan to cost"
+  ],
+  [
+   "Short-term loan while rehabbing",
+   "10%",
+   "Placeholder for private or hard-money rehab loans; not sourced. Use your lender's rate"
+  ],
+  [
+   "Closing and refi costs",
+   "3% to buy, 2% of the new loan",
+   "Buying: city transfer tax 0.75% to the buyer (<a href=\"https://www.chicago.gov/city/en/depts/fin/supp_info/revenue/tax_list/real_property_transfertax.html\">City of Chicago</a>) plus title and recording fees (<a href=\"https://www.cmetro.ctic.com/CTRSCMetro/media/publications/2026-RATE-CARD-(METRO)-FINAL.pdf\">Chicago Title 2026 rate card</a>) come to about 2–3% in cash on $150–300K, more with a purchase loan. Refinance 2%: not sourced, a placeholder"
+  ],
+  [
+   "Cap rate (income check)",
+   "7.5%",
+   "<a href=\"https://thechicagolandlawyer.com/2026/03/31/what-is-a-good-cap-rate-in-chicago/\">One attorney's ranges</a>: 6–8% stabilized 2–4 flats, 7.5–9% Class C. An older by-area list (2021) ran 4–5% on the North Side and 5.5–9% on the South and West Sides. No current broker data for 2–4 flats: not verified"
+  ]
+ ]
+}

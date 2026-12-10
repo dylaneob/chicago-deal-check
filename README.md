@@ -1,0 +1,90 @@
+# Chicago deal check
+
+A Claude skill, a command-line tool and a web calculator that answer two questions about any 2-4 unit building in Chicago:
+
+1. **What is it worth after the rehab?** From recorded Cook County sales and real flips near the building.
+2. **How much do we keep each month?** After rent, vacancy, management, repairs, property tax, insurance, water and the refinance mortgage.
+
+It also shows the sales behind the worth number, a what-if table, the most you could pay and still get all your cash back at the refinance, and what the county and city have on file for the building (sale history, assessed value, open code violations, permits).
+
+Built for people learning acquisitions on buy, rehab, rent, refinance deals. Free. No sign-up, no API key.
+
+**Web calculator: https://dylaneob.github.io/chicago-deal-check/**
+
+## Use it with Claude
+
+### Claude app (claude.ai, desktop or phone)
+1. Download **[chicago-deal-check.zip](https://github.com/dylaneob/chicago-deal-check/releases/latest/download/chicago-deal-check.zip)**.
+2. In Claude, turn on code execution: Settings > Capabilities > Code execution and file creation.
+3. Click **Plugins** in the sidebar (or go to claude.ai/plugins), click **Add**, then **Upload plugin**, and pick the ZIP. If your sidebar still says Customize: Customize > Skills > **+** > Create skill > Upload a skill.
+4. Start a chat and say something like:
+   > Use the Chicago deal check on 4330 W Wilcox St, 60624. Price $140,000. It is a 2-flat with 3 bedrooms in each unit that needs a medium rehab. What is it worth after rehab and what do we keep each month?
+
+The skill carries its sales data with it, so the numbers work without internet. The live county lookup for one address (sale history, violations, permits) needs Claude to reach `datacatalog.cookcountyil.gov` and `data.cityofchicago.org`. If your Claude cannot reach them, give it the unit count and building size from the listing and it uses the offline mode.
+
+### Claude Code
+```bash
+git clone https://github.com/dylaneob/chicago-deal-check ~/.claude/skills/chicago-deal-check
+```
+Then ask Claude Code about any Chicago 2-4 flat, or paste a Redfin link with the price.
+
+## Use it without Claude
+Python 3.8 or newer. Nothing to install.
+```bash
+git clone https://github.com/dylaneob/chicago-deal-check
+cd chicago-deal-check
+
+# live lookup + full numbers (address, Redfin link, or 14-digit PIN)
+python3 scripts/deal.py check "4330 W Wilcox St" 60624 --price 140000 --beds 3,3 --rehab medium
+
+# offline, from what the listing says
+python3 scripts/deal.py run --zip 60624 --units 2 --sf 2450 --price 140000 --rehab medium
+
+# sales and flips in an area
+python3 scripts/deal.py comps --area "West Garfield Park" --units 2
+
+# every input
+python3 scripts/deal.py check -h
+```
+A full sample report is in [`examples/`](examples/). It is a real finished flip, shown with the tool's miss: the tool said $430,000 and the building resold for $565,000.
+
+## What is inside
+| | |
+|---|---|
+| `SKILL.md` | Instructions Claude follows |
+| `scripts/deal.py` | The tool: `check`, `lookup`, `run`, `comps`, `areas` |
+| `scripts/refresh_data.py` | Rebuilds the sales data from Cook County open data (about 5 minutes) |
+| `scripts/backtest.py` | Tests the worth method against every real flip |
+| `scripts/build_page.py` | Builds the web calculator |
+| `data/comps.json` | 6,000+ recorded sales and 500 flips of Chicago 2-4 flats |
+| `data/facts.json` | Every default (rents, rates, taxes, costs) with its source |
+| `references/method.md` | How both numbers are calculated |
+| `references/chicago-playbook.md` | How buying, rehabbing, renting and refinancing works in Chicago |
+| `references/sources.md` | Every number, where it came from, and its date |
+| `references/deliverable.md` | How to present a deal to a boss or investor |
+| `docs/index.html` | The web calculator, one self-contained file |
+
+## How accurate is it?
+The worth-after-rehab method was tested on 468 real renovated flips by hiding each one and predicting its resale price from the others. The typical miss was 12%. About 6 in 10 landed within 15% and about 8 in 10 within 25%. It runs low on the most expensive buildings. It is a starting point: the closest 3 to 5 sales and a contractor's price for the rehab decide the rest. Details in [`references/method.md`](references/method.md). Run the test yourself with `python3 scripts/backtest.py`.
+
+## Keep the data fresh
+```bash
+python3 scripts/refresh_data.py   # pulls the last 24 months of sales from Cook County
+python3 scripts/build_page.py     # rebuilds the web calculator
+```
+Rents, tax rates, water rates and lender terms live in `data/facts.json` with their sources. Update them there when they change (HUD publishes new rents each October; Cook County publishes tax rates each fall).
+
+## Where the data comes from
+- Sales, building size, unit count, location: [Cook County Assessor open data](https://datacatalog.cookcountyil.gov/). Buyer and seller names are never downloaded.
+- Building violations and permits: [City of Chicago data portal](https://data.cityofchicago.org/).
+- Voucher rents: HUD Fair Market Rents. Market rents: Zillow Observed Rent Index (Zillow Research).
+- Land Bank buildings: Cook County Land Bank Authority public inventory.
+- Everything else: see [`references/sources.md`](references/sources.md).
+
+## Limits
+City of Chicago only. 2-4 unit buildings (5-6 units borrow 4-unit sales). Recorded sales lag one to two months. Rehab cost per square foot is a placeholder until a contractor prices the job. Lender terms change weekly.
+
+This is a planning tool. It is not an appraisal and not financial, legal or tax advice. Check every number against the real building before money moves.
+
+## License
+MIT. See [LICENSE](LICENSE).

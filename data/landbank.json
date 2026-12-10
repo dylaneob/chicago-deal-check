@@ -1,0 +1,435 @@
+{
+ "source": "Cook County Land Bank Authority inventory spreadsheet",
+ "url": "https://cookcountylandbank.org/wp-content/uploads/2026/11/CCLBA-Inventory-As-of-20261105.xls",
+ "as_of": "2026-11-06",
+ "note": "Chicago parcels the Land Bank lists as residential structures that the Assessor records as 2-6 unit buildings.",
+ "cols": [
+  "address",
+  "community_area",
+  "units",
+  "bldg_sf",
+  "year_built"
+ ],
+ "buildings": [
+  [
+   "8223 S Emerald Ave",
+   "Auburn Gresham",
+   3,
+   1428.0,
+   1893
+  ],
+  [
+   "8427 S Sangamon St",
+   "Auburn Gresham",
+   2,
+   1684.0,
+   1893
+  ],
+  [
+   "216 N Leamington Ave",
+   "Austin",
+   2,
+   2064.0,
+   1899
+  ],
+  [
+   "726 E 92nd St",
+   "Chatham",
+   2,
+   2200.0,
+   1921
+  ],
+  [
+   "6600 S Campbell Ave",
+   "Chicago Lawn",
+   6,
+   5746.0,
+   1922
+  ],
+  [
+   "2711 W Harrison St",
+   "East Garfield Park",
+   2,
+   1801.0,
+   1888
+  ],
+  [
+   "526 W Englewood Ave",
+   "Englewood",
+   2,
+   2696.0,
+   1882
+  ],
+  [
+   "5545 S Sangamon St",
+   "Englewood",
+   2,
+   1992.0,
+   1893
+  ],
+  [
+   "5608 S Green St",
+   "Englewood",
+   2,
+   2692.0,
+   1906
+  ],
+  [
+   "5626 S Sangamon St",
+   "Englewood",
+   2,
+   1836.0,
+   1898
+  ],
+  [
+   "5629 S Morgan St",
+   "Englewood",
+   2,
+   1848.0,
+   1893
+  ],
+  [
+   "5640 S May St",
+   "Englewood",
+   2,
+   1375.0,
+   1893
+  ],
+  [
+   "5942 S Peoria St",
+   "Englewood",
+   2,
+   1912.0,
+   1888
+  ],
+  [
+   "6119 S Peoria St",
+   "Englewood",
+   2,
+   1980.0,
+   1888
+  ],
+  [
+   "6514 S Normal Blvd",
+   "Englewood",
+   2,
+   3030.0,
+   1898
+  ],
+  [
+   "6621 S Union Ave",
+   "Englewood",
+   4,
+   3834.0,
+   1994
+  ],
+  [
+   "6711 S Parnell Ave",
+   "Englewood",
+   2,
+   2512.0,
+   1888
+  ],
+  [
+   "6752 S Lowe Ave",
+   "Englewood",
+   2,
+   2004.0,
+   1893
+  ],
+  [
+   "6810 S Carpenter St",
+   "Englewood",
+   2,
+   2650.0,
+   1888
+  ],
+  [
+   "6844 S Emerald Ave",
+   "Englewood",
+   2,
+   1596.0,
+   1893
+  ],
+  [
+   "6945 S Racine Ave",
+   "Englewood",
+   2,
+   2040.0,
+   1893
+  ],
+  [
+   "7202 S Morgan St",
+   "Englewood",
+   3,
+   2408.0,
+   1893
+  ],
+  [
+   "7218 S Morgan St",
+   "Englewood",
+   2,
+   2168.0,
+   1893
+  ],
+  [
+   "724 W 59th St",
+   "Englewood",
+   2,
+   1797.0,
+   1908
+  ],
+  [
+   "7253 S Emerald Ave",
+   "Englewood",
+   2,
+   1995.0,
+   1904
+  ],
+  [
+   "7301 S Aberdeen St",
+   "Englewood",
+   2,
+   2784.0,
+   1901
+  ],
+  [
+   "7324 S Sangamon St",
+   "Englewood",
+   2,
+   1720.0,
+   1904
+  ],
+  [
+   "1216 E 71st Pl",
+   "Greater Grand Crossing",
+   2,
+   2298.0,
+   1916
+  ],
+  [
+   "712 E 72nd St",
+   "Greater Grand Crossing",
+   2,
+   1565.0,
+   1873
+  ],
+  [
+   "7212 S South Chicago Ave",
+   "Greater Grand Crossing",
+   2,
+   1802.0,
+   1888
+  ],
+  [
+   "7419 S Champlain Ave",
+   "Greater Grand Crossing",
+   2,
+   2694.0,
+   1925
+  ],
+  [
+   "7535 S Drexel Ave",
+   "Greater Grand Crossing",
+   2,
+   2008.0,
+   1888
+  ],
+  [
+   "7603 S Rhodes Ave",
+   "Greater Grand Crossing",
+   2,
+   2156.0,
+   1910
+  ],
+  [
+   "4810 S Loomis St",
+   "New City",
+   2,
+   1470.0,
+   1888
+  ],
+  [
+   "5016 S Aberdeen St",
+   "New City",
+   2,
+   1580.0,
+   1893
+  ],
+  [
+   "5230 S Morgan St",
+   "New City",
+   2,
+   2672.0,
+   1883
+  ],
+  [
+   "5355 S Aberdeen St",
+   "New City",
+   2,
+   1320.0,
+   1873
+  ],
+  [
+   "5421 S Wolcott Ave",
+   "New City",
+   2,
+   2075.0,
+   1913
+  ],
+  [
+   "739 W 54th Pl",
+   "New City",
+   2,
+   1576.0,
+   1888
+  ],
+  [
+   "822 W 51st Pl",
+   "New City",
+   3,
+   4182.0,
+   1885
+  ],
+  [
+   "1219 S Avers Ave",
+   "North Lawndale",
+   2,
+   2248.0,
+   1914
+  ],
+  [
+   "1245 S Keeler Ave",
+   "North Lawndale",
+   2,
+   1915.0,
+   1898
+  ],
+  [
+   "1546 S Keeler Ave",
+   "North Lawndale",
+   2,
+   1674.0,
+   1902
+  ],
+  [
+   "3911 W Grenshaw St",
+   "North Lawndale",
+   6,
+   3540.0,
+   1913
+  ],
+  [
+   "10501 S State St",
+   "Roseland",
+   2,
+   2138.0,
+   1895
+  ],
+  [
+   "10539 S Lasalle St",
+   "Roseland",
+   2,
+   1408.0,
+   1913
+  ],
+  [
+   "8514 S Buffalo Ave",
+   "South Chicago",
+   2,
+   1200.0,
+   1888
+  ],
+  [
+   "8553 S Buffalo Ave",
+   "South Chicago",
+   4,
+   2508.0,
+   1888
+  ],
+  [
+   "7541 S Dante Ave",
+   "South Shore",
+   2,
+   2212.0,
+   1910
+  ],
+  [
+   "7732 S Saginaw Ave",
+   "South Shore",
+   2,
+   2684.0,
+   1911
+  ],
+  [
+   "1305 W 72nd Pl",
+   "West Englewood",
+   2,
+   2448.0,
+   1913
+  ],
+  [
+   "6029 S Laflin St",
+   "West Englewood",
+   2,
+   1056.0,
+   1908
+  ],
+  [
+   "6118 S Throop St",
+   "West Englewood",
+   2,
+   2004.0,
+   1888
+  ],
+  [
+   "6731 S Honore St",
+   "West Englewood",
+   2,
+   1344.0,
+   1907
+  ],
+  [
+   "6841 S Wood St",
+   "West Englewood",
+   2,
+   1680.0,
+   1890
+  ],
+  [
+   "6940 S Wolcott Ave",
+   "West Englewood",
+   3,
+   1840.0,
+   1918
+  ],
+  [
+   "7121 S Paulina St",
+   "West Englewood",
+   2,
+   1291.0,
+   1898
+  ],
+  [
+   "3857 W Flournoy St",
+   "West Garfield Park",
+   3,
+   3116.0,
+   1900
+  ],
+  [
+   "4222 W Monroe St",
+   "West Garfield Park",
+   2,
+   2256.0,
+   1908
+  ],
+  [
+   "6637 S Vernon Ave",
+   "Woodlawn",
+   3,
+   3066.0,
+   1918
+  ]
+ ]
+}
