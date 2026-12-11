@@ -145,52 +145,52 @@
   "mailing_file": "2023",
   "sales_from": "2025-01-01",
   "sales_to": "2026-11-30",
-  "buildings": 26671,
-  "sold": 1924,
+  "buildings": 25371,
+  "sold": 1839,
   "base_rate": 7.2,
   "min_n": 50,
   "signals": {
    "vacant": {
-    "n": 311,
-    "sold": 87,
-    "rate": 28.0,
-    "times": 3.88
+    "n": 278,
+    "sold": 80,
+    "rate": 28.8,
+    "times": 3.97
    },
    "lender": {
-    "n": 74,
-    "sold": 35,
-    "rate": 47.3,
-    "times": 6.56
+    "n": 73,
+    "sold": 34,
+    "rate": 46.6,
+    "times": 6.43
    },
    "no_name": {
-    "n": 27,
-    "sold": 16,
-    "rate": 59.3,
-    "times": 8.21
+    "n": 25,
+    "sold": 14,
+    "rate": 56.0,
+    "times": 7.73
    },
    "away": {
-    "n": 495,
-    "sold": 95,
-    "rate": 19.2,
-    "times": 2.66
+    "n": 463,
+    "sold": 91,
+    "rate": 19.7,
+    "times": 2.71
    },
    "viol": {
-    "n": 910,
-    "sold": 109,
-    "rate": 12.0,
-    "times": 1.66
+    "n": 838,
+    "sold": 104,
+    "rate": 12.4,
+    "times": 1.71
    },
    "company": {
-    "n": 2265,
-    "sold": 227,
-    "rate": 10.0,
-    "times": 1.39
+    "n": 2044,
+    "sold": 215,
+    "rate": 10.5,
+    "times": 1.45
    },
    "elsewhere": {
-    "n": 9164,
-    "sold": 761,
-    "rate": 8.3,
-    "times": 1.15
+    "n": 8413,
+    "sold": 706,
+    "rate": 8.4,
+    "times": 1.16
    }
   },
   "points": {
@@ -201,98 +201,191 @@
    "company": 1
   },
   "recent": {
-   "n": 2230,
-   "sold": 282,
-   "rate": 12.6,
-   "times": 1.75,
-   "resale_ratio": 2.18
+   "n": 2128,
+   "sold": 274,
+   "rate": 12.9,
+   "times": 1.78,
+   "resale_ratio": 2.2
   },
   "held": {
-   "n": 12307,
-   "sold": 780,
+   "n": 11699,
+   "sold": 734,
    "rate": 6.3,
-   "times": 0.88
+   "times": 0.87
   },
   "by_points": [
    {
     "points": "0",
-    "n": 23057,
-    "sold": 1474,
+    "n": 22082,
+    "sold": 1414,
     "rate": 6.4,
-    "times": 0.89
+    "times": 0.88
    },
    {
     "points": "1",
-    "n": 2619,
-    "sold": 229,
-    "rate": 8.7,
-    "times": 1.21
+    "n": 2374,
+    "sold": 218,
+    "rate": 9.2,
+    "times": 1.27
    },
    {
     "points": "2",
-    "n": 462,
-    "sold": 75,
+    "n": 426,
+    "sold": 69,
     "rate": 16.2,
-    "times": 2.25
+    "times": 2.23
    },
    {
     "points": "3",
-    "n": 415,
-    "sold": 103,
-    "rate": 24.8,
-    "times": 3.44
+    "n": 380,
+    "sold": 97,
+    "rate": 25.5,
+    "times": 3.52
    },
    {
     "points": "4",
-    "n": 83,
-    "sold": 26,
-    "rate": 31.3,
-    "times": 4.34
+    "n": 75,
+    "sold": 24,
+    "rate": 32.0,
+    "times": 4.41
    },
    {
     "points": "5+",
-    "n": 35,
+    "n": 34,
     "sold": 17,
-    "rate": 48.6,
-    "times": 6.73
+    "rate": 50.0,
+    "times": 6.9
    }
   ],
+  "left_out": {
+   "what": "each ZIP scored with points set on the other ZIPs",
+   "same_points_in": 6,
+   "of": 6,
+   "points_by_zip": {
+    "60624": {
+     "vacant": 3,
+     "lender": 3,
+     "away": 2,
+     "viol": 1,
+     "company": 1
+    },
+    "60644": {
+     "vacant": 3,
+     "lender": 3,
+     "away": 2,
+     "viol": 1,
+     "company": 1
+    },
+    "60651": {
+     "vacant": 3,
+     "lender": 3,
+     "away": 2,
+     "viol": 1,
+     "company": 1
+    },
+    "60623": {
+     "vacant": 3,
+     "lender": 3,
+     "away": 2,
+     "viol": 1,
+     "company": 1
+    },
+    "60612": {
+     "vacant": 3,
+     "lender": 3,
+     "away": 2,
+     "viol": 1,
+     "company": 1
+    },
+    "60619": {
+     "vacant": 3,
+     "lender": 3,
+     "away": 2,
+     "viol": 1,
+     "company": 1
+    }
+   },
+   "by_points": [
+    {
+     "points": "0",
+     "n": 22082,
+     "sold": 1414,
+     "rate": 6.4,
+     "times": 0.88
+    },
+    {
+     "points": "1",
+     "n": 2374,
+     "sold": 218,
+     "rate": 9.2,
+     "times": 1.27
+    },
+    {
+     "points": "2",
+     "n": 426,
+     "sold": 69,
+     "rate": 16.2,
+     "times": 2.23
+    },
+    {
+     "points": "3",
+     "n": 380,
+     "sold": 97,
+     "rate": 25.5,
+     "times": 3.52
+    },
+    {
+     "points": "4",
+     "n": 75,
+     "sold": 24,
+     "rate": 32.0,
+     "times": 4.41
+    },
+    {
+     "points": "5+",
+     "n": 34,
+     "sold": 17,
+     "rate": 50.0,
+     "times": 6.9
+    }
+   ]
+  },
   "file_timing": {
    "what": "share of buildings whose mailing name or address differs between the 2022 and 2023 files, by the year of their one sale since 2021",
    "no_sale_since_2021": {
-    "n": 20563,
-    "changed": 963,
+    "n": 19552,
+    "changed": 910,
     "share": 4.7
    },
    "sold_2021": {
-    "n": 1067,
-    "changed": 63,
-    "share": 5.9
+    "n": 1013,
+    "changed": 61,
+    "share": 6.0
    },
    "sold_2022": {
-    "n": 989,
-    "changed": 62,
-    "share": 6.3
+    "n": 934,
+    "changed": 56,
+    "share": 6.0
    },
    "sold_2023": {
-    "n": 812,
-    "changed": 124,
-    "share": 15.3
+    "n": 767,
+    "changed": 120,
+    "share": 15.6
    },
    "sold_2024": {
-    "n": 763,
-    "changed": 624,
-    "share": 81.8
+    "n": 724,
+    "changed": 598,
+    "share": 82.6
    },
    "sold_2025": {
-    "n": 701,
-    "changed": 63,
+    "n": 664,
+    "changed": 60,
     "share": 9.0
    },
    "sold_2026": {
-    "n": 571,
-    "changed": 39,
-    "share": 6.8
+    "n": 539,
+    "changed": 36,
+    "share": 6.7
    }
   },
   "rule": "3 points at 3 times the usual rate or more, 2 at 2 times, 1 at 1.25 times; none for a reason seen on fewer than 50 buildings"

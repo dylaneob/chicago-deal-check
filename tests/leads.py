@@ -26,7 +26,7 @@ P = lambda n: f'1614214{n:03d}0000'
 def U(n, cls='211', muni='City Of Chicago'):
     return dict(pin=P(n), **{'class': cls}, lat='41.8770', lon=f'-87.71{n:02d}', chicago_community_area_name='EAST GARFIELD PARK',
                 census_zcta_geoid='60624', cook_municipality_name=muni)
-UNIVERSE = [U(1), U(2), U(3), U(4), U(5), U(6), U(7, muni='Village Of Oak Park'), U(8, cls='203'), U(9), U(10)]
+UNIVERSE = [U(1), U(2), U(3), U(4), U(5), U(6), U(7, muni='Village Of Oak Park'), U(8, cls='203'), U(9), U(10), U(11, cls='212')]
 def A(n, addr, name, mail, city='CHICAGO', state='IL', z='60624'):
     return dict(pin=P(n), prop_address_full=addr, prop_address_zipcode_1='60624', mail_address_name=name, mail_address_full=mail,
                 mail_address_city_name=city, mail_address_state=state, mail_address_zipcode_1=z)
@@ -52,7 +52,7 @@ def fake(base, ds, where, select=None, order=None, limit=500, group=None):
     if (select or '').startswith('max(year)'):
         return [dict(y='2026')]
     if ds == 'pabr-t5kh':
-        return [r for r in UNIVERSE if (r['pin'] in where if 'pin in (' in where else "class in ('211','212')" in where and r['class'] in ('211', '212'))]
+        return [r for r in UNIVERSE if (r['pin'] in where if 'pin in (' in where else "class='211'" in where and r['class'] == '211')]
     if ds == '3723-97qp':                       # the ZIP query misses one building, as a ZIP mismatch does: it is fetched by PIN
         return [r for r in ADDR if (r['pin'] in where if 'pin in (' in where else r['pin'] != P(4))]
     if ds == 'wvhk-k5uv':
@@ -101,7 +101,8 @@ pts = {l.split('|')[2].strip()[:-6]: int(l.split('|')[5]) for l in rows}
 want = {'104 W Test St': (tot('vacant', 'viol', 'away'), '0000'), '102 W Test St': (tot('lender'), '0000'), '108 W Test St': (tot('no_name'), '0000'),
         '106 W Test St': (tot('company', 'elsewhere'), '2001'), '114 W Test St': (tot('lender'), JUST)}
 ok('ZIP list: says it is not a list of buildings for sale', '**This is not a list of buildings for sale.**' in out, out[:300])
-ok('ZIP list: counts only 2-4 flats inside Chicago', '(county class 211 and 212): 8' in out, [l for l in out.split('\n') if 'class 211' in l])
+ok('ZIP list: counts only class 2-11 buildings inside Chicago (no houses, no mixed-use, no suburbs)', 'the class 2-4 flats are in): 8' in out,
+   [l for l in out.split('\n') if 'class 2-11' in l])
 ok('ZIP list: best first; buildings with no points are left out',
    order == sorted((a for a in want if want[a][0] > 0), key=lambda a: (-want[a][0], want[a][1], a)) and '100 W Test St' not in order, order)
 ok('ZIP list: points are the documented sum', pts == {a: v[0] for a, v in want.items() if v[0] > 0}, pts)
@@ -120,6 +121,9 @@ ok('ZIP list: tells the reader to ask an attorney before contacting an owner', "
 lh = run('--zip', '60624', '--long-held', '--numbers', '0')
 ok('--long-held: only owners with no recorded sale in 20+ years', '100 W Test St' not in lh and '104 W Test St' in lh and '106 W Test St' in lh
    and '114 W Test St' not in lh and 'Rough numbers' not in lh)
+ok('--long-held: a long-time owner with no points is listed too, after the ones with points', '110 W Test St' in lh
+   and 'none of the reasons that earn points' in lh and lh.index('104 W Test St') < lh.index('110 W Test St')
+   and 'are listed: 5.' in lh, [l for l in lh.split('\n') if 'are listed' in l])
 
 # ---- a feed that fails
 FAIL.add('22u3-xenr')
@@ -139,7 +143,8 @@ with tempfile.TemporaryDirectory() as d:
     pp = run('--pins', str(f), '--numbers', '0')
     ok('PIN file: dashes and ten digits are read, repeats dropped, junk counted', 'Parcel numbers read from the file: 6 (1 entry could not be read' in pp,
        [l for l in pp.split('\n') if 'Parcel numbers' in l])
-    ok('PIN file: houses and suburbs are left out', '2-4 flats in Chicago (county class 211 or 212): 4' in pp, [l for l in pp.split('\n') if 'Of those' in l])
+    ok('PIN file: houses and suburbs are left out', '2 to 6 unit apartment buildings in Chicago (county class 2-11): 4' in pp,
+       [l for l in pp.split('\n') if 'Of those' in l])
     ok('PIN file: a building that just changed hands is shown with the reason it earns nothing',
        f"changed hands {JUST[:7]}: usually a rehab in progress, so no points" in pp, [l for l in pp.split('\n') if '112 W' in l])
     ok('PIN file: every 2-4 flat on the list is shown, even with no points', '100 W Test St' in pp and '110 W Test St' in pp
@@ -167,9 +172,10 @@ if st:
        st['mailing_file'] == '2023' and ft['sold_2024']['share'] > 50 and ft['sold_2025']['share'] < 15, (ft.get('sold_2024'), ft.get('sold_2025')))
     ok('buildings that just changed hands were resold for well over what was paid', st['recent']['resale_ratio'] >= 1.3, st['recent'])
     ok('the page prints the measurement', 'Times the usual rate' in out and f"{st['base_rate']:g}% had one" in out)
-    rates = [g['rate'] for g in st['by_points']]
-    ok('more points went with more sales in the study (each step up, give or take 2 points; the top at least 3 times the bottom)',
-       all(b >= a - 2 for a, b in zip(rates, rates[1:])) and rates[-1] >= 3 * rates[0], [(g['points'], g['rate']) for g in st['by_points']])
+    rates = [g['rate'] for g in st['left_out']['by_points']]
+    ok('more points went with more sales on buildings the points had not seen (each step up, give or take 2 points; the top at least 3 times the bottom)',
+       all(b >= a - 2 for a, b in zip(rates, rates[1:])) and rates[-1] >= 3 * rates[0], [(g['points'], g['rate']) for g in st['left_out']['by_points']])
+    ok('the page prints that count', 'on buildings the points had not seen' in out)
 
 print('leads: ' + ('all pass' if not bad else f'{len(bad)} FAILED: ' + '; '.join(bad)))
 sys.exit(1 if bad else 0)

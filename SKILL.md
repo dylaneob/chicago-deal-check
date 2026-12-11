@@ -119,11 +119,11 @@ Never call a building "the best buy". Say it is the strongest on this screen, on
 ### 7b. Find leads: buildings nobody has listed
 When the user asks where to find deals, for off-market buildings, who might sell, to work a ZIP, about auctions or tax sales, or brings a list of parcel numbers (a tax sale list, a list from a wholesaler or a bank):
 ```bash
-python3 scripts/deal.py leads --zip 60624 --top 25        # every 2-4 flat in the ZIP, ranked by reasons the owner might sell
-python3 scripts/deal.py leads --zip 60624 --long-held     # only owners with no recorded sale in 20+ years (seller-terms candidates)
+python3 scripts/deal.py leads --zip 60624 --top 25        # every 2 to 6 unit building in the ZIP, ranked by reasons the owner might sell
+python3 scripts/deal.py leads --zip 60624 --long-held     # every building with no recorded sale in 20+ years (where to look for seller terms)
 python3 scripts/deal.py leads --pins list.txt             # a file of parcel numbers, one per line
 ```
-It reads live county and city records (about 2 minutes a ZIP) and ranks buildings by points. The points are measured, not guessed: the output prints the test under the table (how often buildings with each reason had a recorded sale afterwards). `references/deal-sources.md` covers the other places deals come from in Chicago (foreclosure sales, bank-owned sites, the tax sale), what each one really sells, and a weekly routine. Read it before answering any question about auctions, tax sales or "houses for the back taxes".
+It reads five live county and city records (about 2 minutes a ZIP) for every 2 to 6 unit apartment building, the county class 2-4 flats are in, and ranks the buildings by points. It does not read auction sites. The points are measured, not guessed: the output prints the test under the table (how often buildings with each reason had a recorded sale afterwards). `references/deal-sources.md` covers the other places deals come from in Chicago (foreclosure sales, bank-owned sites, the tax sale), what each one really sells, and a weekly routine. Read it before answering any question about auctions, tax sales or "houses for the back taxes".
 
 How to present a lead list:
 - Open with what it is: "None of these is for sale. They are the buildings in 60624 whose records give a reason the owner might sell." Then the top rows, each with its reason in words.

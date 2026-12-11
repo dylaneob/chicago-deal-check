@@ -283,36 +283,36 @@ A post sent to the team says counties list seized houses for about $20,000 and t
 
 **What the post gets wrong for Chicago.**
 - The Cook County tax sale (Dec 15 to 18, 2026) sells a lien, not the building. The owner can still pay it off. Registration closed Dec 4.
-- IRS auctions sell property seized for unpaid federal taxes, not property taxes. On Dec 11 the real estate listed was in Virginia and Pennsylvania. Treasury and GSA showed no Illinois homes.
-- The lists that do sell a building in Chicago (foreclosure sales, bank-owned sites) give an address with no parcel number, ask 10% to 25% down at the sale (the Sheriff wants the rest within 24 hours), and usually allow no look inside.
+- IRS auctions sell property seized for unpaid federal taxes, not property taxes. On Dec 11 the real estate listed was in Virginia and Pennsylvania. Treasury's page listed nothing in Illinois, and neither did the first page of GSA's listings.
+- The lists that do sell a building in Chicago (foreclosure sales, bank-owned sites) give an address with no parcel number, ask for 10% to 25% of the bid at the sale on most rows and all of it on a few (the Sheriff wants the rest within 24 hours), and usually allow no look inside.
 
-**What holds up: a program can read every public record for you.** That is now `deal.py leads`.
+**What can be done: a program can read the county and city records for you.** That is now `deal.py leads`. It reads five Cook County and City of Chicago records. It does not read the sites the post names.
 
 | Added | What it does | How it was checked |
 |---|---|---|
-| `deal.py leads --zip ZIP` | Reads live county and city records for every 2-4 flat in a ZIP and ranks them by reasons the owner might sell. Prints rough numbers for the top few and the measurement behind the points. Shows organizations by name and people only as "a person". | The points come from a test on 26,671 buildings (below). `tests/leads.py`: 45 checks with no internet. Run live on Dec 11: ZIP 60624 has 3,702 two-to-four flats, 685 with a reason that earns points. |
-| `--pins FILE` | Takes any list of parcel numbers (a tax sale list, a wholesaler's list), keeps the 2-4 flats in Chicago and shows what the records say about each. | Same test file. Run live on 5 parcel numbers in 10 seconds. |
-| `--long-held` | Shows only owners with no recorded sale in 20+ years: the ones who could be paid part of the price later (section 10). | Same test file. |
+| `deal.py leads --zip ZIP` | Reads live county and city records for every 2 to 6 unit apartment building in a ZIP (county class 2-11, the class 2-4 flats are in) and ranks them by reasons the owner might sell. Prints rough numbers for the top few and the measurement behind the points. Shows organizations by name and people only as "a person". | The points come from a test on 25,371 buildings (below). `tests/leads.py`: 47 checks with no internet. Run live on Dec 11: ZIP 60624 has 3,594 such buildings, 654 with a reason that earns points. |
+| `--pins FILE` | Takes any list of parcel numbers (a tax sale list, a wholesaler's list), keeps the 2 to 6 unit apartment buildings in Chicago and shows what the records say about each. | Same test file. Run live on a file of 5 parcel numbers, in under a minute. |
+| `--long-held` | Lists every building with no recorded sale in 20+ years, most points first: where to look for an owner who could be paid part of the price later (section 10). | Same test file. Live on 60624: 1,393 buildings listed. |
 | `references/deal-sources.md` | Each kind of list in Chicago, what the buyer really gets, the terms, a weekly routine, and what Illinois law says about buying from an owner in trouble. | Every line is marked Confirmed (read on the source's own page on Dec 11) or Not confirmed. |
 
-**The measurement.** 26,671 two-to-four flats in six ZIP codes (60624, 60644, 60651, 60623, 60612, 60619). Records as they stood on Dec 31, 2024. Outcome: a recorded sale of $10,000 or more from 2025-01-01 to 2026-11-30. 7.2% had one.
+**The measurement.** 25,371 buildings of 2 to 6 units in six ZIP codes (60624, 60644, 60651, 60623, 60612, 60619). Records as they stood on Dec 31, 2024. Outcome: a recorded sale of $10,000 or more from 2025-01-01 to 2026-11-30. 7.2% had one.
 
 | Reason on record | Buildings | Sold in the next 23 months | Times the usual rate | Points |
 |---|---:|---:|---:|---:|
-| The tax bill goes to a lender | 74 | 47.3% | 6.56 | 3 |
-| A vacant-building report to the City | 311 | 28% | 3.88 | 3 |
-| The tax bill is mailed out of state | 495 | 19.2% | 2.66 | 2 |
-| A building violation cited | 910 | 12% | 1.66 | 1 |
-| The tax bill goes to a company | 2,265 | 10% | 1.39 | 1 |
-| The tax bill has no mailing name | 27 | 59.3% | 8.21 | 0 (too few buildings) |
-| The tax bill is mailed to another address in Illinois | 9,164 | 8.3% | 1.15 | 0 |
+| The tax bill goes to a lender | 73 | 46.6% | 6.43 | 3 |
+| A vacant-building report to the City | 278 | 28.8% | 3.97 | 3 |
+| The tax bill is mailed out of state | 463 | 19.7% | 2.71 | 2 |
+| A building violation cited | 838 | 12.4% | 1.71 | 1 |
+| The tax bill goes to a company | 2,044 | 10.5% | 1.45 | 1 |
+| The tax bill has no mailing name | 25 | 56% | 7.73 | 0 (too few buildings) |
+| The tax bill is mailed to another address in Illinois | 8,413 | 8.4% | 1.16 | 0 |
 
-Sale rate by total points: 0 points 6.4% of 23,057; 1 point 8.7% of 2,619; 2 points 16.2% of 462; 3 points 24.8% of 415; 4 points 31.3% of 83; 5+ points 48.6% of 35.
+Sale rate by total points: 0 points 6.4% of 22,082; 1 point 9.2% of 2,374; 2 points 16.2% of 426; 3 points 25.5% of 380; 4 points 32% of 75; 5+ points 50% of 34. The points were set on these same buildings, so each ZIP was also scored with points set on the other five. The points came out the same in all 6 runs, so the count does not change.
 
 **Three things the test showed that changed the tool.**
-- **The first version of this test was wrong and was thrown out.** It read the county's 2024 mailing file, which already names the people who bought in 2025. The check: the mailing name or address differs between the 2022 and 2023 files for 81.8% of buildings sold in 2024 and 9% of those sold in 2025. So a year's file runs a year ahead of its label, and the 2023 file is the one that shows the end of 2024.
-- **A building that just changed hands is not a lead.** 12.6% of the 2,230 buildings bought in 2023 or 2024 sold again, at a middle price 2.18 times what was paid. That is a rehab being resold. They earn nothing unless a lender holds them.
-- **Long-time owners sell a little less often, not more** (0.88 times the usual rate). They earn no points. They are marked because they are the ones who can agree to seller terms.
+- **The first version of this test was wrong and was thrown out.** It read the county's 2024 mailing file, which already names the people who bought in 2025. The check: the mailing name or address differs between the 2022 and 2023 files for 82.6% of buildings sold in 2024 and 9% of those sold in 2025. So a year's file runs a year ahead of its label, and the 2023 file is the one that shows the end of 2024. In the thrown-out run the strongest reason was a blank mailing name, and that was the sale itself showing up in the file.
+- **A building that just changed hands is not a lead.** 12.9% of the 2,128 buildings bought in 2023 or 2024 sold again, at a middle price 2.2 times what was paid. That is a rehab being resold. They earn nothing unless a lender holds them.
+- **Long-time owners sell a little less often, not more** (0.87 times the usual rate). They earn no points. They are marked because that is where to look first for seller terms. Whether the mortgage is paid down is not in the records.
 
 What this round does not do, said plainly:
 - A "sale" in the test is any recorded sale, to anyone, at any price. It does not show that the building sold cheap or that the owner would have sold to this team.

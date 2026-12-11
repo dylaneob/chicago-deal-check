@@ -14,7 +14,7 @@ Contents: 0 Where cheap buildings really come from · 1 Buying costs · 2 Rehab 
 - The annual sale for tax year 2023 runs December 15-18, 2026, with a re-offer day December 21. The scavenger sale is now optional; the last one ended March 2, 2022. [T1][T3]
 - In the county sales file, of about 21,400 recorded sales of Chicago 2-6 flats since June 2022, 3 are coded as tax deeds, 1,720 are special warranty deeds (often a bank, fund or developer selling; the county file does not name the seller) and 253 are foreclosure auction sales. Of 501 flips, 146 started as one of those two (138 of them renovated), at a middle buy price of $135,500 against $165,800 for the other 355. So those channels are cheaper, but most flips start as an ordinary purchase. (calc from `data/comps.json`, December 2026)
 - Other real lists: the Cook County Land Bank inventory, The Judicial Sales Corporation and Intercounty Judicial Sales auction calendars, the Sheriff's foreclosure sales, HUD Home Store. Links are in `references/sources.md`.
-- Each of those lists, what it really sells, its terms and a weekly routine are in `references/deal-sources.md`. For buildings nobody has listed, `deal.py leads --zip ZIP` ranks every 2-4 flat in a ZIP by reasons the owner might sell.
+- Each of those lists, what it really sells, its terms and a weekly routine are in `references/deal-sources.md`. For buildings nobody has listed, `deal.py leads --zip ZIP` ranks every 2 to 6 unit building in a ZIP by reasons the owner might sell.
 
 ## 1. Buying costs
 

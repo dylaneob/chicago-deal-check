@@ -11,9 +11,9 @@ results into data/facts.json (DEF.assess_ratio, DEF.flip_ratio, DEF.fp_ratio).
                                             (one city query): a public yardstick for a whole-building rehab total
   python3 scripts/studies.py stories        does the worth number lean by the county's story count? Every renovated flip
                                             is estimated from the sales recorded before it and compared with its real resale
-  python3 scripts/studies.py leads [ZIPS]   do the reasons `deal.py leads` prints come before a sale? Every 2-4 flat in six
-                                            ZIP codes: what the records showed at the end of 2024, and whether a sale was
-                                            recorded after. Sets the points (about 3 minutes)
+  python3 scripts/studies.py leads [ZIPS]   do the reasons `deal.py leads` prints come before a sale? Every 2 to 6 unit
+                                            building in six ZIP codes: what the records showed at the end of 2024, and whether
+                                            a sale was recorded after. Sets the points (about 4 minutes)
 """
 import json, statistics as st, sys
 from pathlib import Path
@@ -188,7 +188,7 @@ def leads(zips='60624,60644,60651,60623,60612,60619'):
     tim_n, tim_c = collections.Counter(), collections.Counter()
     rows, ratios, last_seen = [], [], ''
     for z in Z:
-        U = deal.soda(deal.COOK, 'pabr-t5kh', f"census_zcta_geoid='{z}' AND class in ('211','212') AND year='2026'", 'pin,lat,lon', None, 50000)
+        U = deal.soda(deal.COOK, 'pabr-t5kh', f"census_zcta_geoid='{z}' AND class='211' AND year='2026'", 'pin,lat,lon', None, 50000)
         pins = {u['pin'] for u in U}
         w = '(' + ' OR '.join(f"starts_with(pin,'{p}')" for p in sorted({p[:5] for p in pins})) + ')'
         S = deal.soda(deal.COOK, 'wvhk-k5uv', w + " AND sale_price >= 10000 AND sale_date >= '1999-01-01'", 'pin,sale_date,sale_price', None, 50000)
@@ -223,7 +223,7 @@ def leads(zips='60624,60644,60651,60623,60612,60619'):
                     ratios.append(sorted(after[p])[0][1] / bf[-1][1])
             else:
                 keys.append('held' if not bf or int(bf[-1][0][:4]) <= int(W1[:4]) - deal.LEAD_HELD else 'not_held')
-            rows.append((keys, hit))
+            rows.append((keys, hit, z))
             for x in keys + ['all']:
                 tot[x] += 1
                 sold[x] += hit
@@ -238,20 +238,37 @@ def leads(zips='60624,60644,60651,60623,60612,60619'):
     base = sold['all'] / tot['all']
     row = lambda n, s: dict(n=n, sold=s, rate=round(s / n * 100, 1), times=round(s / n / base, 2)) if n else None
     sig = {k: row(tot[k], sold[k]) for k in deal.LEAD_WORDS}
-    pts = {k: (0 if g['n'] < MIN_N else 3 if g['times'] >= 3 else 2 if g['times'] >= 2 else 1 if g['times'] >= 1.25 else 0) for k, g in sig.items() if g}
-    pts = {k: v for k, v in pts.items() if v}
-    bp_n, bp_s = collections.Counter(), collections.Counter()
-    for keys, hit in rows:
-        t = sum(pts.get(x, 0) for x in keys)
-        b = str(t) if t < 5 else '5+'
-        bp_n[b] += 1
-        bp_s[b] += hit
+
+    def points_from(rs):
+        n, s = collections.Counter(), collections.Counter()
+        for keys, hit, _ in rs:
+            for x in keys + ['all']:
+                n[x] += 1
+                s[x] += hit
+        b = s['all'] / n['all']
+        p = {k: (0 if n[k] < MIN_N else 3 if s[k] / n[k] / b >= 3 else 2 if s[k] / n[k] / b >= 2 else 1 if s[k] / n[k] / b >= 1.25 else 0)
+             for k in deal.LEAD_WORDS if n[k]}
+        return {k: v for k, v in p.items() if v}
+
+    def by_points(scored):
+        n, s = collections.Counter(), collections.Counter()
+        for t, hit in scored:
+            b = str(t) if t < 5 else '5+'
+            n[b] += 1
+            s[b] += hit
+        return [dict(points=b, **row(n[b], s[b])) for b in ('0', '1', '2', '3', '4', '5+') if n[b]]
+
+    pts = points_from(rows)
+    # the same count on buildings the points have not seen: each ZIP scored with points set on the other ZIPs
+    fold = {z: points_from([r for r in rows if r[2] != z]) for z in Z} if len(Z) > 1 else {}
+    left_out = dict(what='each ZIP scored with points set on the other ZIPs', same_points_in=sum(1 for z in Z if fold[z] == pts), of=len(Z),
+                    points_by_zip=fold, by_points=by_points([(sum(fold[z].get(x, 0) for x in keys), hit) for keys, hit, z in rows])) if fold else None
     rc = row(tot['recent'], sold['recent'])
     if rc and ratios:
         rc['resale_ratio'] = round(st.median(ratios), 2)
     out = dict(zips=Z, as_of=W1, window=[W0, W1], mailing_file=FILE, sales_from=CUT, sales_to=last_seen, buildings=tot['all'], sold=sold['all'],
                base_rate=round(base * 100, 1), min_n=MIN_N, signals=sig, points=pts, recent=rc, held=row(tot['held'], sold['held']),
-               by_points=[dict(points=b, **row(bp_n[b], bp_s[b])) for b in ('0', '1', '2', '3', '4', '5+') if bp_n[b]],
+               by_points=by_points([(sum(pts.get(x, 0) for x in keys), hit) for keys, hit, _ in rows]), left_out=left_out,
                file_timing=dict(what=f'share of buildings whose mailing name or address differs between the {int(FILE) - 1} and {FILE} files, '
                                      'by the year of their one sale since 2021',
                                 **{g: dict(n=tim_n[g], changed=tim_c[g], share=round(tim_c[g] / tim_n[g] * 100, 1)) for g in sorted(tim_n)}),
