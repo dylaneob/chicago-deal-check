@@ -23,7 +23,7 @@
 - First run of g: 1 of 5. Three replies spent their first three sentences restating the check result before answering; one ended on a list of questions for the boss instead of the item to confirm. Fixed by "How a teaching reply is shaped" in step 8; the four were re-run: 5 of 5.
 - The first-run replies that failed are kept in `answers-first-run/`, with `grades-first-run.json` and `grades-teach-first-run.json`.
 - The old skill (the version before the upgrade) was run on a 15-case sample, 3 per situation: 0 of 15 pass all four. It sourced its numbers and weighed evidence on all 15; it never opened with a check result or led with value created, which did not exist yet. Its replies are in `answers-old-skill/`, grades in `grades-old-skill-sample.json`.
-- After the last edits to SKILL.md a 6-case sample (one per situation, plus one teaching case) was answered again against the final skill: replies in `answers-final-sample/`, grades in `grades-final-sample.json`.
+- After the last edits to SKILL.md a 6-case sample (one per situation, plus one teaching case) was answered again against the final skill: replies in `answers-final-sample/`, grades in `grades-final-sample.json`. Two of the six (a03, d04) were revised by their writer after the first grading and graded again; both versions passed. The first drafts and grades are in git commit 423f839, the final ones from c309107 on. Only 5 of the original 55 were re-run after the two first-run fixes; this sample of 6 is separate from those 5.
 
 ## Files
 - `cases.json`: every case. `setup` is the check the assistant ran, `user` is what the user then says, `truth` is what the records show (for the grader only).

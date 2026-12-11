@@ -4,7 +4,7 @@ Read on Dec 10, 2026. A screen on public records and listing pages, before anyon
 
 ## The answer in four lines
 
-1. **Nothing on the market is a clean pass.** 373 multi-family listings under $400,000 were screened. The 16 that looked best on paper each turned out to be cheap for a reason the listing or the city's records give.
+1. **Nothing on the market is a clean pass.** 373 multi-family listings under $400,000 were screened. The 16 that looked best on paper each turned out to be cheap for a reason the listing or the city's records give. For 15 of them that reason rules the building out or cuts the worth number. For one, 5630 S Indiana, the reason is condition alone, which is what a rehab budget is for.
 2. **One is worth a call: 5630 S Indiana Ave (60637), asking $180,000.** At a full rehab the work creates about **$146,000** of value (26% of worth). The homework building creates about $53,000 (8%) on a bigger outlay.
 3. **Its weakness is rent, the reverse of Jackson's.** Two 2-bedroom units do not carry a 70% loan: at the full loan it loses about $1,065 a month, and at the loan the rent does carry (about $242,000) roughly $180,000 of cash stays in the deal.
 4. **So the question for Arpan is which he weighs more:** value created, or cash back out and monthly cash. Jackson is weak on the first. Indiana is weak on the second.
@@ -85,6 +85,7 @@ The screen ranks by value created at the asking price. A listing agent knows wha
 | 5658 S Loomis Blvd | $99,900 | 21% | Three apartments plus an office: not comparable to two-flats. Cited as vacant or dangerous |
 | 6913 S Wabash Ave | $99,900 | 13% | "Full gut renovation", 52 open violations ($113,578 priced). Does not work at a full rehab |
 | 4815 S Winchester Ave | $144,000 | 11% | Sold subject to a City of Chicago permanent injunction order |
+| 5630 S Indiana Ave | $180,000 | 40% | The listing says it needs "extensive repairs and updates throughout". Condition is the one reason here a rehab budget covers, so it is judged at a full and a gut rehab above, not at the screen's medium |
 
 6835 S Champlain is the lesson worth remembering: the tool said "works on paper, $192,000 of value created". The asking price of an already-renovated building that has not sold is better evidence of its worth than any comp. The tool now warns when permits show interior work since the last sale, and prints a story-count line (on 19 one-story two-units it ran 8% high). Its report is kept as `6835-s-champlain-screen-top-row.md`.
 
