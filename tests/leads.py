@@ -102,7 +102,7 @@ pts = {l.split('|')[2].strip()[:-6]: int(l.split('|')[5]) for l in rows}
 want = {'104 W Test St': (tot('vacant', 'viol', 'away'), '0000'), '102 W Test St': (tot('lender'), '0000'), '108 W Test St': (tot('no_name'), '0000'),
         '106 W Test St': (tot('company', 'elsewhere'), '2001'), '114 W Test St': (tot('lender'), JUST)}
 ok('ZIP list: says it is not a list of buildings for sale', '**This is not a list of buildings for sale.**' in out, out[:300])
-ok('ZIP list: counts only class 2-11 buildings inside Chicago (no houses, no mixed-use, no suburbs)', 'the class 2-4 flats are in): 8' in out,
+ok('ZIP list: counts only class 2-11 buildings inside Chicago (no houses, no mixed-use, no suburbs)', 'county class 2-11): 8' in out,
    [l for l in out.split('\n') if 'class 2-11' in l])
 ok('ZIP list: best first; buildings with no points are left out',
    order == sorted((a for a in want if want[a][0] > 0), key=lambda a: (-want[a][0], want[a][1], a)) and '100 W Test St' not in order, order)
@@ -115,6 +115,10 @@ ok('ZIP list: a unit left on the end of a county address ("ST 2", "ST HSE") is d
    and 'Hse' not in out)
 nw = sum(1 for v in want.values() if v[0] > 0)
 ok('ZIP list: says how many are shown of how many', f'Shown: {nw} of {nw}, most points first' in out, [l for l in out.split('\n') if 'Shown' in l])
+ok('address key: the county PKY and the City PKWY are one street, and a unit after it is dropped',
+   deal.addr_key('4038 W CONGRESS PKY 2ND') == deal.addr_key('4038 W CONGRESS PKWY') == '4038 W CONGRESS PKWY'
+   and deal.addr_key('6100 S KING DRIVE') == deal.addr_key('6100 S KING DR 1')
+   and deal.addr_key('5800 W MIDWAY PARK 01') == deal.addr_key('5800 W MIDWAY PARK'))
 ok('ZIP list: says what a PIN is', "PIN is the county's 14-digit parcel number" in out)
 ok('ZIP list: a company that just bought is left out, a lender that just took one back is kept', '112 W Test St' not in out and '114 W Test St' in order)
 ok("ZIP list: a person's name never comes out", PERSON not in out and 'PAT' not in out)
@@ -169,8 +173,21 @@ with tempfile.TemporaryDirectory() as d:
        gg[:200])
     h = Path(d) / 'all-unknown.txt'
     h.write_text('99999999990000\n')
+    big = Path(d) / 'many-unknown.txt'
+    big.write_text('\n'.join(f"{99990000000000 + i}" for i in range(650)) + f"\n{P(3)}\n")
+    bb = run('--pins', str(big), '--numbers', '0')
+    ok('PIN file: a real parcel number after 650 unknown ones is still found', '104 W Test St' in bb and 'Found in the county parcel file: 1.' in bb,
+       bb[:200])
+    rec = Path(d) / 'recent.txt'
+    rec.write_text(f"{P(9)}\n")
+    rr = run('--pins', str(rec), '--long-held', '--numbers', '0')
+    ok('--long-held with no long-time owner in the set says so', 'No building in this set has gone 20+ years without a recorded sale.' in rr
+       and 'shows any of the reasons' not in rr, [l for l in rr.split('\n') if 'No building' in l])
+    one = Path(d) / 'one.txt'
+    one.write_text(f"{P(3)}\n")
+    ok('PIN file: one parcel number reads "1 parcel number"', '(1 parcel number from one.txt)' in run('--pins', str(one), '--numbers', '0').split('\n')[0])
     ok('PIN file: no parcel number found is a plain message, not a crash',
-       run('--pins', str(h)).startswith('STOP: None of the 1 parcel numbers are in the county parcel file'), run('--pins', str(h))[:120])
+       run('--pins', str(h)).startswith('STOP: That parcel number is not in the county parcel file'), run('--pins', str(h))[:120])
     e = Path(d) / 'empty.txt'
     e.write_text('nothing here\n')
     ok('PIN file with no parcel numbers is stopped with a plain message', run('--pins', str(e)).startswith('STOP: No 14-digit parcel numbers'))

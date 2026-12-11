@@ -2390,7 +2390,8 @@ def cmd_comps(a):
 
 
 # ---------------------------------------------------------------- leads: buildings whose public records give a reason the owner might sell
-STREET_END = {'AVE', 'AV', 'ST', 'BLVD', 'RD', 'DR', 'PL', 'CT', 'PKWY', 'TER', 'LN', 'WAY', 'HWY', 'SQ'}
+STREET_END = {'AVE', 'AV', 'ST', 'BLVD', 'RD', 'DR', 'DRIVE', 'PL', 'CT', 'PKWY', 'PKY', 'TER', 'LN', 'WAY', 'HWY', 'SQ'}
+STREET_SAME = dict(AV='AVE', PKY='PKWY', DRIVE='DR')      # the county writes PKY where the City writes PKWY
 LEAD_MONTHS = 24                   # violations and vacant-building reports this recent count
 LEAD_HELD = 20                     # years since the last recorded sale that count as long-held
 SALES_FROM = 1999                  # the county sales file starts in this year
@@ -2434,8 +2435,11 @@ def addr_key(s):
     name = t[2:]
     for i in range(1, len(name)):
         if name[i] in STREET_END:
-            name = name[:i] + [dict(AV='AVE').get(name[i], name[i])]
+            name = name[:i] + [STREET_SAME.get(name[i], name[i])]
             break
+    else:
+        if len(name) > 1 and name[-1].isdigit():        # a street with no type and a unit after it: 'MIDWAY PARK 01'
+            name = name[:-1]
     return ' '.join([t[0].lstrip('0') or '0', t[1]] + name)
 
 
@@ -2468,7 +2472,7 @@ def by_pins(ds, pins, select, extra='', group=None, n=150):
 
 def newest_year(ds, pins):
     """The newest year a county data set holds for any of these parcel numbers, or None when it holds none of them."""
-    ys = [r.get('y') for r in by_pins(ds, pins[:600], 'max(year) as y') if r.get('y')]
+    ys = [r.get('y') for r in by_pins(ds, pins, 'max(year) as y') if r.get('y')]
     return max(ys) if ys else None
 
 
@@ -2555,7 +2559,7 @@ def lead_numbers(pin):
 
 
 def find_leads(zips=None, pins=None, today=None):
-    """Every 2 to 6 unit apartment building (Assessor class 2-11, the class 2-4 flats are in) in the ZIPs or among the PINs,
+    """Every 2 to 6 unit apartment building (two-flats up to six-flats, Assessor class 2-11) in the ZIPs or among the PINs,
     with what the records show about its owner and its condition."""
     today = today or dt.date.today()
     errors, note = [], {}
@@ -2563,7 +2567,8 @@ def find_leads(zips=None, pins=None, today=None):
     if pins is not None:
         yr = newest_year('pabr-t5kh', pins)
         if not yr:
-            raise SystemExit(f"None of the {len(pins):,} parcel numbers are in the county parcel file. Check them: a Cook County parcel number "
+            raise SystemExit(('That parcel number is not' if len(pins) == 1 else f"None of the {len(pins):,} parcel numbers are")
+                             + ' in the county parcel file. Check the file: a Cook County parcel number '
                              '(PIN) has 14 digits, like 16-14-214-008-0000.')
         allrows = by_pins('pabr-t5kh', pins, sel, f" AND year='{yr}'")
         U = [r for r in allrows if r.get('class') == '211' and 'CHICAGO' in (r.get('cook_municipality_name') or '').upper()]
@@ -2688,7 +2693,7 @@ def cmd_leads(a):
                               points=LEAD_POINTS, study=study), indent=1))
         return
     L, w = [], lambda s='': L.append(s)
-    where = f"{len(pins):,} parcel numbers from {Path(a.pins).name}" if pins else ('ZIP ' if len(zips) == 1 else 'ZIPs ') + ', '.join(zips)
+    where = f"{len(pins):,} parcel number{'' if len(pins) == 1 else 's'} from {Path(a.pins).name}" if pins else ('ZIP ' if len(zips) == 1 else 'ZIPs ') + ', '.join(zips)
     w((f"# Long-time owners: 2 to 6 unit buildings with no recorded sale in {LEAD_HELD}+ years ({where})" if a.long_held else
        f"# Leads: 2 to 6 unit buildings whose records give a reason the owner might sell ({where})"))
     w(f"Read {R['read']} from Cook County and City of Chicago open data ({R['year']} parcel file).")
@@ -2707,7 +2712,7 @@ def cmd_leads(a):
           f"{R['flats']:,}. The rest are other kinds of property (houses, condos, land, mixed-use, larger buildings) or outside the city, "
           'and are left out.')
     else:
-        w(f"- 2 to 6 unit apartment buildings in the ZIP{'s' if len(zips) > 1 else ''} (county class 2-11, the class 2-4 flats are in): "
+        w(f"- 2 to 6 unit apartment buildings in the ZIP{'s' if len(zips) > 1 else ''} (two-flats up to six-flats; county class 2-11): "
           f"{len(R['buildings']):,}")
     if a.long_held:
         w(f"- Buildings with no recorded sale in {LEAD_HELD}+ years: {len(pool):,}. They are listed with or without a reason that earns points.")
@@ -2717,7 +2722,8 @@ def cmd_leads(a):
         w(f"- **Not read:** {e}. Buildings are scored without it.")
     w()
     if not top:
-        w('No building in this set shows any of the reasons below.')
+        w(f"No building in this set has gone {LEAD_HELD}+ years without a recorded sale." if a.long_held else
+          'No building in this set shows any of the reasons below.')
     else:
         w('| # | Address | PIN | Area | Points | What the records show | Tax bill goes to | Last recorded sale |')
         w('|---:|---|---|---|---:|---|---|---|')
@@ -2778,7 +2784,7 @@ def cmd_leads(a):
         if rc:
             w(f"- **Changed hands in the last {LEAD_MONTHS} months: no points.** {rc['rate']:g}% of those {rc['n']:,} buildings sold again"
               + (f", at a middle price {rc['resale_ratio']:g} times what was paid" if rc.get('resale_ratio') else '')
-              + ". That pattern is a rehab being resold, so these are not treated as leads unless the bill goes to a lender.")
+              + ". That pattern usually means a rehab being resold, so these are not treated as leads unless the bill goes to a lender.")
         if hd:
             w(f"- **Long-time owners: no points.** Buildings with no recorded sale in {LEAD_HELD}+ years sold at {hd['times']:g} times the usual "
               'rate. They are marked because an owner who has held for decades may have little or no mortgage left, and that is who '

@@ -11,7 +11,7 @@ Written 2026-12-11. Every accuracy number here is printed by a script in this re
 - **Real addresses:** 470 flips offline and 121 live addresses (80 flips in 55 neighborhoods; 41 current listings, of which 33 ran, in 15). The later listing screen ran 291 listings in 33 neighborhoods. No crashes and no impossible numbers at the end; every class of bug found is listed with its fix (section 1).
 - **New since the first pass:** screen a list of listings, leave comps out and see both answers, save the team's own numbers, a teaching guide and mock review, three measured cautions (story count, already renovated, rehab for scale), and four more public records in every lookup (who the tax bill goes to, City hearing fines, the scofflaw list, the historic rating). Section 5.
 - **Extra credit:** 373 live listings screened. Nothing is a clean pass; one building is worth a call (section 6).
-- **Honest gaps:** section 8. Nothing has been pushed to the public repo.
+- **Honest gaps:** section 8. Sections 1 to 10 are on the public repo. Section 11 (the lead list) is not pushed.
 
 `FABLE-UPGRADE-HANDOFF.md` was not in the repo or on any drive. The work followed the written brief and the failures found by running the tool on 3527 W Jackson Blvd.
 
@@ -290,7 +290,7 @@ A post sent to the team says counties list seized houses for about $20,000 and t
 
 | Added | What it does | How it was checked |
 |---|---|---|
-| `deal.py leads --zip ZIP` | Reads live county and city records for every 2 to 6 unit apartment building in a ZIP (county class 2-11, the class 2-4 flats are in) and ranks them by reasons the owner might sell. Prints rough numbers for the top few and the measurement behind the points. Shows organizations by name and people only as "a person". | The points come from a test on 25,371 buildings (below). `tests/leads.py`: 54 checks with no internet. Run live on Dec 11: ZIP 60624 has 3,594 such buildings, 654 with a reason that earns points. |
+| `deal.py leads --zip ZIP` | Reads live county and city records for every 2 to 6 unit apartment building in a ZIP (two-flats up to six-flats; county class 2-11) and ranks them by reasons the owner might sell. Prints rough numbers for the top few and the measurement behind the points. Shows organizations by name and people only as "a person". | The points come from a test on 25,371 buildings (below). `tests/leads.py`: 58 checks with no internet. Run live on Dec 11: ZIP 60624 has 3,594 such buildings, 659 with a reason that earns points. |
 | `--pins FILE` | Takes any list of parcel numbers (a tax sale list, a wholesaler's list), keeps the 2 to 6 unit apartment buildings in Chicago and shows what the records say about each. | Same test file. Run live on a file of 5 parcel numbers, in under a minute. |
 | `--long-held` | Shows only buildings with no recorded sale in 20+ years, with or without points, most points first, 25 at a time: where to look for an owner who could be paid part of the price later (section 10). It says they are not more likely to sell. | Same test file. Live on 60624: 1,393 such buildings. |
 | `references/deal-sources.md` | Each kind of list in Chicago, what the buyer really gets, the terms, a weekly routine, and what Illinois law says about buying from an owner in trouble. | Every line is marked Confirmed (read on the source's own page on Dec 11) or Not confirmed. |
@@ -300,18 +300,18 @@ A post sent to the team says counties list seized houses for about $20,000 and t
 | Reason on record | Buildings | Sold in the next 23 months | Times the usual rate | Points |
 |---|---:|---:|---:|---:|
 | The tax bill goes to a lender | 73 | 46.6% | 6.43 | 3 |
-| A vacant-building report to the City | 278 | 28.8% | 3.97 | 3 |
+| A vacant-building report to the City | 281 | 28.5% | 3.93 | 3 |
 | The tax bill is mailed out of state | 463 | 19.7% | 2.71 | 2 |
-| A building violation cited | 838 | 12.4% | 1.71 | 1 |
+| A building violation cited | 846 | 12.5% | 1.73 | 1 |
 | The tax bill goes to a company | 2,044 | 10.5% | 1.45 | 1 |
 | The tax bill has no mailing name | 25 | 56% | 7.73 | 0 (too few buildings) |
 | The tax bill is mailed to another address in Illinois | 8,413 | 8.4% | 1.16 | 0 |
 
-Sale rate by total points: 0 points 6.4% of 22,082; 1 point 9.2% of 2,374; 2 points 16.2% of 426; 3 points 25.5% of 380; 4 points 32% of 75; 5+ points 50% of 34. The points were set on these same buildings, so each ZIP was also scored with points set on the other five. The points came out the same in all 6 runs, so the count does not change.
+Sale rate by total points: 0 points 6.4% of 22,072; 1 point 9.2% of 2,380; 2 points 16.2% of 427; 3 points 25.3% of 383; 4 points 32% of 75; 5+ points 50% of 34. The points were set on these same buildings, so each ZIP was also scored with points set on the other five. The points came out the same in all 6 runs, so the count does not change.
 
 **Three things the test showed that changed the tool.**
 - **The first version of this test was wrong and was thrown out.** It read the county's 2024 mailing file, which already reflects the 2025 sales. The check: the mailing name or address differs between the 2022 and 2023 files for 82.6% of buildings sold in 2024 and 9% of those sold in 2025. So a year's file runs a year ahead of its label, and the 2023 file is the one that shows the end of 2024. In the thrown-out run the strongest reason was a blank mailing name, and that was the sale itself showing up in the file.
-- **A building that just changed hands is not a lead.** 12.9% of the 2,128 buildings bought in 2023 or 2024 sold again, at a middle price 2.2 times what was paid. That is a rehab being resold. They earn nothing unless a lender holds them.
+- **A building that just changed hands is not a lead.** 12.9% of the 2,128 buildings bought in 2023 or 2024 sold again, at a middle price 2.2 times what was paid. That usually means a rehab being resold. They earn nothing unless a lender holds them.
 - **Long-time owners sell a little less often, not more** (0.87 times the usual rate). They earn no points. They are marked because that is where to look first for seller terms. Whether the mortgage is paid down is not in the records.
 
 What this round does not do, said plainly:
@@ -321,4 +321,6 @@ What this round does not do, said plainly:
 - Not confirmed, because the pages block automated readers: U.S. Marshals, GovDeals, Fannie Mae HomePath, Intercounty Judicial Sales, the online auction sites' Chicago counts, the Land Bank's current 2-4 flat count, the city land-sale program.
 - The tool does not register, bid, sign in or contact anyone. What Illinois requires before contacting an owner in trouble is for the team's attorney.
 - The behavior cases for `SKILL.md` (section 1) were not rerun after the lead-list step was added to it.
+- Three separate checks were run on this section and each one failed it, on smaller things each time: a long-time-owner list that hid owners with no points, a crash when a parcel number was not in the county file, addresses on Congress Parkway that did not match City records, and sentences stated more firmly than the numbers allow. Every item was fixed, tested and run live. The fixes after the third check were not looked at again by a fresh checker.
+- The reasons and the point cutoffs were chosen on the same data they were measured on. About 60 buildings have a county address the City records cannot be matched to.
 

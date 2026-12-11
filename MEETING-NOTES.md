@@ -60,7 +60,6 @@ python3 scripts/deal.py screen examples/extra-credit/listings-2026-12-10.txt --z
 - **Value created or cash back out: which do you weigh more?** The homework building keeps about $630 a month but creates only about $53,000 of value at its $250,000 budget. The extra-credit building (5630 S Indiana, `examples/extra-credit/README.md`) creates about $146,000 at a full rehab but leaves about $180,000 in. His answer is the first line of the buy box above.
 - **What rehab level do you assume before a contractor walks it?** The tool's medium, full and gut rates are public placeholders. His rate goes in with `deal.py team set rehab_full N --who "Arpan"`.
 - **How do you decide a building is "like the comps"?** The screen's best-looking row was a one-story building with a basement unit, compared against two-story two-flats.
-
 - **Do we go after owners who have not listed?** `deal.py leads` can rank every 2 to 6 unit building in a ZIP by reasons the owner might sell. Which ZIP codes? Does the team mail, call or knock, and which attorney reads the letter first?
 
 ## Meeting log

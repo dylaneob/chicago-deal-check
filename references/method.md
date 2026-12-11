@@ -184,33 +184,35 @@ When the PIN typed in is itself land or a garage, a note at the top of the repor
 
 ## 1f. The lead list (`deal.py leads`): what the points mean and how they were measured
 
-`deal.py leads` lists every 2 to 6 unit apartment building in a ZIP (Assessor class 2-11, the class 2-4 flats are in) and gives points for records that came before a sale more often than usual. It is a list of where to look first. Nobody on it has offered to sell.
+`deal.py leads` lists every 2 to 6 unit apartment building in a ZIP (two-flats up to six-flats; Assessor class 2-11) and gives points for records that came before a sale more often than usual. It is a list of where to look first. Nobody on it has offered to sell.
 
 **The test** (`python3 scripts/studies.py leads`, saved in `data/studies.json` under `leads`, run Dec 11, 2026). 25,371 buildings in six ZIP codes on the West and South Side (60624, 60644, 60651, 60623, 60612, 60619). The records were read as they stood on Dec 31, 2024: violations and vacant-building reports dated 2023 and 2024, and who got the tax bill at the end of 2024. Then each building was checked for a recorded sale of $10,000 or more from 2025-01-01 to 2026-11-30. 1,839 had one: 7.2%.
 
 | Reason on record at the end of 2024 | Buildings | Sold in the next 23 months | Times the usual rate | Points |
 |---|---:|---:|---:|---:|
 | The tax bill goes to a lender | 73 | 46.6% | 6.43 | 3 |
-| A vacant-building report to the City | 278 | 28.8% | 3.97 | 3 |
+| A vacant-building report to the City | 281 | 28.5% | 3.93 | 3 |
 | The tax bill is mailed out of state | 463 | 19.7% | 2.71 | 2 |
-| A building violation cited | 838 | 12.4% | 1.71 | 1 |
+| A building violation cited | 846 | 12.5% | 1.73 | 1 |
 | The tax bill goes to a company | 2,044 | 10.5% | 1.45 | 1 |
 | The tax bill has no mailing name | 25 | 56% | 7.73 | 0 (too few buildings) |
 | The tax bill is mailed to another address in Illinois | 8,413 | 8.4% | 1.16 | 0 |
 
 The rule: 3 points at 3 times the usual rate or more, 2 at 2 times, 1 at 1.25 times, and none for a reason seen on fewer than 50 buildings. `tests/leads.py` fails if the points in the tool stop matching the study.
 
-Points add up. Sale rate by total points: 0 points 6.4% of 22,082; 1 point 9.2% of 2,374; 2 points 16.2% of 426; 3 points 25.5% of 380; 4 points 32% of 75; 5+ points 50% of 34. The points were set on these same buildings, so that row alone proves little. The fairer count scores each ZIP with points set on the other five, so no building is scored by points it helped set. The points came out the same in all 6 runs, so the count does not change. It is a ranking, not a probability for one building.
+Points add up. Sale rate by total points: 0 points 6.4% of 22,072; 1 point 9.2% of 2,380; 2 points 16.2% of 427; 3 points 25.3% of 383; 4 points 32% of 75; 5+ points 50% of 34. The points were set on these same buildings, so that row alone proves little. The fairer count scores each ZIP with points set on the other five, so no building is scored by points it helped set. The points came out the same in all 6 runs, so the count does not change. It is a ranking, not a probability for one building.
 
 **Three things the test showed that changed the tool:**
 
-- **Which year's mailing file to read.** The county's mailing file for a year keeps taking in new owners until the end of the next year. Among buildings with one sale since 2021, the mailing name or address differs between the 2022 and 2023 files for 82.6% of those sold in 2024, 9% of those sold in 2025, 6.7% of those sold in 2026 and 4.7% of those not sold. So the 2023 file is the one that shows the end of 2024, and the test uses it. The gap between the 2025 and 2026 figures is about 15 buildings: a few early-2025 sales may already be in the file. A first run used the 2024 file, which already reflects 2025 sales: in ZIP 60624, 110 of 126 buildings sold in 2025 have a different mailing row in the 2024 file than in the 2023 file, against 152 of 2,648 with no sale since 2021 (run once on Dec 11, 2026, not part of the saved study). Its strongest reason was a blank mailing name (about 60% sold), and that was the sale itself showing up in the file. It was thrown out.
-- **A building that just changed hands is not a lead.** 2,128 buildings had a sale in 2023 or 2024. 12.9% sold again, at a middle price 2.2 times what was paid: a rehab being resold at full price. The tool gives these no reasons at all, unless the tax bill goes to a lender (a lender that took a building back sells it).
+- **Which year's mailing file to read.** The county's mailing file for a year keeps taking in new owners until the end of the next year. Among buildings with one sale since 2021, the mailing name or address differs between the 2022 and 2023 files for 82.6% of those sold in 2024, 9% of those sold in 2025, 6.7% of those sold in 2026 and 4.7% of those not sold. So the 2023 file is the one that shows the end of 2024, and the test uses it. The gap between the 2025 and 2026 figures is about 15 buildings: a few early-2025 sales may already be in the file. A first run used the 2024 file, which already reflects 2025 sales: in ZIP 60624, 112 of the 126 buildings whose only sale since 2021 was in 2025 have a different mailing name or address in the 2024 file than in the 2023 file, against 145 of 2,587 with no sale since 2021 (class 2-11 buildings, sales of $10,000 or more; run once on Dec 11, 2026, not part of the saved study). Its strongest reason was a blank mailing name (about 60% sold), and that was the sale itself showing up in the file. It was thrown out.
+- **A building that just changed hands is not a lead.** 2,128 buildings had a sale in 2023 or 2024. 12.9% sold again, at a middle price 2.2 times what was paid, which usually means a rehab being resold at full price. The tool gives these no reasons at all, unless the tax bill goes to a lender (a lender that took a building back sells it).
 - **Long-time owners sell a little less often, not more.** Buildings with no recorded sale in 20+ years sold at 0.87 times the usual rate (6.3% of 11,699). They earn no points. The list marks them, and `--long-held` shows only them (with or without points, `--top N` at a time), because an owner who has held for decades may have little or no mortgage left, and that is who could agree to seller terms (section 2a-1). The mortgage is not in these records.
 
 **Limits.**
 - A "sale" is any recorded sale of $10,000 or more, to anyone, at any price. The test says the building changed hands. It does not say it sold cheap, or that the owner would have sold to you.
 - Six ZIP codes, one period (sales in 2025 and 2026). Other parts of the city and other years are not tested. The reasons and the 3, 2 and 1.25 cutoffs were chosen on this same data.
+- The buildings tested are the ones the county classes 2-11 today. A building that was sold in 2025 and then reclassed (turned into condos, say) is not in the test.
+- City records are matched to a building by its street address. The county writes about 60 of these addresses without a direction or in a form the City does not use, and those buildings can miss a violation or vacant-building report.
 - The live list reads the newest mailing file, which can still show the last owner for some months after a sale. The "changed hands" rule reads the sales file. On Dec 11, 2026 its newest sale was dated 2026-11-30, so a sale in the last few weeks is not in it yet.
 - Violations and vacant-building reports are matched by street address (number, direction, street name, street type). A corner building or one with several street numbers can miss a record filed under its other address. A vacant-building report is a neighbor's call to 311, not a finding.
 - What the owner owes, unpaid taxes and foreclosure filings are not in open data. Search the PIN at the Cook County Clerk and Treasurer, and the court docket.

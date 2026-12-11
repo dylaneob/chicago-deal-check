@@ -151,10 +151,10 @@
   "min_n": 50,
   "signals": {
    "vacant": {
-    "n": 278,
+    "n": 281,
     "sold": 80,
-    "rate": 28.8,
-    "times": 3.97
+    "rate": 28.5,
+    "times": 3.93
    },
    "lender": {
     "n": 73,
@@ -175,10 +175,10 @@
     "times": 2.71
    },
    "viol": {
-    "n": 838,
-    "sold": 104,
-    "rate": 12.4,
-    "times": 1.71
+    "n": 846,
+    "sold": 106,
+    "rate": 12.5,
+    "times": 1.73
    },
    "company": {
     "n": 2044,
@@ -216,31 +216,31 @@
   "by_points": [
    {
     "points": "0",
-    "n": 22082,
-    "sold": 1414,
+    "n": 22072,
+    "sold": 1412,
     "rate": 6.4,
     "times": 0.88
    },
    {
     "points": "1",
-    "n": 2374,
-    "sold": 218,
+    "n": 2380,
+    "sold": 220,
     "rate": 9.2,
-    "times": 1.27
+    "times": 1.28
    },
    {
     "points": "2",
-    "n": 426,
+    "n": 427,
     "sold": 69,
     "rate": 16.2,
     "times": 2.23
    },
    {
     "points": "3",
-    "n": 380,
+    "n": 383,
     "sold": 97,
-    "rate": 25.5,
-    "times": 3.52
+    "rate": 25.3,
+    "times": 3.49
    },
    {
     "points": "4",
@@ -308,31 +308,31 @@
    "by_points": [
     {
      "points": "0",
-     "n": 22082,
-     "sold": 1414,
+     "n": 22072,
+     "sold": 1412,
      "rate": 6.4,
      "times": 0.88
     },
     {
      "points": "1",
-     "n": 2374,
-     "sold": 218,
+     "n": 2380,
+     "sold": 220,
      "rate": 9.2,
-     "times": 1.27
+     "times": 1.28
     },
     {
      "points": "2",
-     "n": 426,
+     "n": 427,
      "sold": 69,
      "rate": 16.2,
      "times": 2.23
     },
     {
      "points": "3",
-     "n": 380,
+     "n": 383,
      "sold": 97,
-     "rate": 25.5,
-     "times": 3.52
+     "rate": 25.3,
+     "times": 3.49
     },
     {
      "points": "4",
