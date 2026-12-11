@@ -12,10 +12,13 @@ The report opens with a one-line check result built from these, in this order of
 
 | Result | When |
 |---|---|
-| Does not work | worth after rehab ≤ the purchase price; or value created ≤ 0; or kept each month < 0 |
+| Does not work | worth after rehab ≤ the purchase price; or value created ≤ 0; or kept each month < 0 while value created is under 15% of worth (or the rent does not cover the running costs even with no mortgage) |
+| Works on paper only with a smaller loan | kept each month < 0 at the full refinance loan, but value created is 15% of worth or more and the rent covers the running costs. The report gives the biggest loan the rent carries at break-even and the cash that loan returns or leaves in |
 | Thin | value created is under 15% of worth (about the usual miss in the worth number, so it could be zero) |
 | Works on paper, but fragile | passes the above, but loses money monthly when rents are 10% lower, the rate 1 point higher and worth 10% lower together |
 | Works on paper | passes all of it |
+
+Why the smaller-loan result exists: 109 of the 465 renovated flips the check can run on (`python3 tests/run_addresses.py offline`: every flip in the data, at the price the flipper paid, medium rehab on the county's size), lose money each month at the full 70% loan while creating 15% of worth or more in value. Calling those "does not work" was wrong: the owner can borrow less. The first version of the check did call them that; the behavior evals caught it.
 
 Three more lines sit beside it:
 - **Worth needed to get all cash back at the refinance** = all in ÷ (loan percent × (1 − refinance cost percent)). If the lender's income test would cap the loan first, the report says no worth is enough and why.
@@ -32,7 +35,7 @@ Three more lines sit beside it:
 
 **Market sales.** A sale counts as a comparable only if it is a warranty or trustee deed (a normal sale), is not a special warranty deed (often a bank, fund or developer selling), is not flagged by the Assessor as an outlier, covers one parcel, is $50,000 or more, and the building has 2, 3 or 4 units. The window is the last 24 months.
 
-**Flips.** The same parcel sold twice, 3 to 24 months apart, with the second price at least 35% and $60,000 higher, and the second sale a market sale. A flip that resold in the bottom quarter of its neighborhood's prices is treated as a wholesale flip (bought low, sold as-is) and left out, because it says nothing about renovated value.
+**Flips.** The same parcel sold twice, 3 to 24 months apart, with the second price at least 35% and $60,000 higher, and the second sale a market sale. The first price must be at least $10,000 (lower ones are transfers, not purchases). A flip that resold in the bottom quarter of its neighborhood's prices is treated as a wholesale flip (bought low, sold as-is) and left out, because it says nothing about renovated value; in a neighborhood with fewer than 5 recorded sales there is no quarter to measure, so every flip there counts as renovated.
 
 **The rule.**
 1. Take buildings with the same unit count within 1 mile. Before anything else, adjust each sale price twice:
@@ -42,7 +45,7 @@ Three more lines sit beside it:
 3. Do the same for the whole community area.
 4. The answer is the average of the two, rounded to the nearest $1,000. If only one exists, use it. The report also prints what the number would be without the two adjustments.
 
-**Why only part of the way on size.** A plain price per square foot was tested and is worse than doing nothing: typical miss 15.0% on the tuning flips and 14.9% on the held-out flips, against 13.3% and 12.9% for the old unit-count rule. Two-flats in one neighborhood sell in a narrow band whatever their size, so a full size adjustment overshoots. The power 0.25 was picked on flips resold before 2026-03-01 and then scored once on the flips after it.
+**Why only part of the way on size.** A plain price per square foot was tested and is worse than doing nothing: typical miss 15.0% on the tuning flips and 14.9% on the held-out flips, against 13.3% and 12.9% for the old unit-count rule. Two-flats in one neighborhood sell in a narrow band whatever their size, so a full size adjustment overshoots. The power 0.25 was picked on the 200 flips resold from 2025-06-01 to 2026-02-28 and then scored once on the 153 resold after that.
 
 **Year built.** Using only comps from the subject's era (built before or after 2005) was tested. On the tuning flips it tied (11.2% vs 11.3%). On the held-out flips the typical miss was lower (10.5% vs 11.2%) but fewer landed within 25% (80% vs 82%). It is not in the number: adopting a rule because of its held-out score would be tuning on the test set. Instead the comp list tags any comp built in the last 30 years as NEWER BUILDING when the subject is older, and any comp outside 0.67-1.5 times the subject's size as SIZE: weigh those less by eye. Worth re-testing on fresh flips after the next data refresh.
 
@@ -56,6 +59,7 @@ Three more lines sit beside it:
 | + trend + size step 0.25 (kept) | 11.3% | 11.2% | 63% | 82% | -4.9% |
 | + trend + full price per sq ft (size step 1.0) | 15.0% | 14.9% | 50% | 75% | -4.3% |
 | + trend + size step 0.25 + same-era comps only | 11.2% | 10.5% | 63% | 80% | -4.5% |
+| + trend + size step 0.25 + `--drop-comps newer` applied to every building | 11.5% | 11.0% | 64% | 80% | -4.9% |
 
 **The range.** The report shows plus or minus 15%. That is not a guarantee; see accuracy.
 
@@ -98,7 +102,7 @@ By what the building really resold for (before → after):
 The Assessor's living area is used for the math because every comp has it. But it is often wrong on old buildings, so the lookup lays every source side by side:
 
 - **County record**: units, living area (above ground), stories ("1 Story", "1.5 Story", "2 Story", "3 Story +"), basement, attic.
-- **City building footprint** (the roof outline, data set `syp8-uezg`): matched by street number, else by the parcel's map point. Living area is estimated as footprint × stories × 0.92. The 0.92 is measured: on 87 renovated flips, county living area ÷ (footprint × county stories) had a middle of 0.92 (8 in 10 between 0.71 and 1.28). `scripts/studies.py footprints` re-runs it.
+- **City building footprint** (the roof outline, data set `syp8-uezg`): matched by street number, else by the parcel's map point. Living area is estimated as footprint × stories × 0.89. The 0.89 is measured: on 118 renovated flips, county living area ÷ (footprint × county stories) had a middle of 0.89 (8 in 10 between 0.74 and 1.23). `scripts/studies.py footprints` re-runs it.
 - **Stories from three places**: the county record, the words in city permits ("BASEMENT & 3 STORIES", "2 STORY/4 UNIT"), and the city footprint file's own field. Permit text about a porch, stairs or garage is skipped.
 - **Units**: the county record, permit text, and the zoning district at the parcel (what the district allows, not what this building is licensed for).
 
@@ -106,13 +110,26 @@ Flags are raised when the story counts disagree, when the county living area fal
 
 **Limit.** The footprint is a roof outline from aerial photos; it includes wall thickness, enclosed porches and sometimes a neighbor's attached wall. It is a cross-check, not a measurement. Using footprint × stories as the size measure for every comp could not be tested: the city portal answers these map queries too slowly without an account for 6,000 buildings.
 
+## 1b-2. The story count leans the worth number
+
+The worth rule compares a building with others of the same unit count nearby. It does not know that a one-story building with a second unit in the basement sells for less than a two-story two-flat, or that a three-story three-flat sells for more than a two-story one. Measured, not assumed: `scripts/studies.py stories` estimates every renovated flip from the sales recorded before it (the backtest's own test) and groups the miss by the county's story count.
+
+| County record | Flips | Tool vs real resale (middle) | Typical miss |
+|---|---:|---:|---:|
+| 2 units, under 2 stories | 19 | 8.0% high | 11.5% |
+| 2 units, 2 stories | 325 | 2.4% low | 11.3% |
+| 3 units, 2 stories | 49 | 1.0% high | 8.9% |
+| 3 units, 3 stories or more | 28 | 13.8% low | 16.7% |
+
+Groups with fewer than 15 flips (2 units at 3 stories: 8; 4 units: 12) are not used. When a building falls in a group that leans 5% or more, the report prints a **Story count** line with the lean and what the worth would be at that lean, adds it to the Unverified list, and `check.story_lean` carries it in the JSON. The worth number itself is **not** changed: 19 and 28 buildings are too few to correct by, and the same flips are the test set. It is a reason to walk the closest comps, said out loud.
+
 ## 1c. Open violations as rehab line items
 
 Each open building-code violation is grouped into a job (porch, masonry, chimney, roof, stairs, electrical, plumbing, heating, foundation, interior and so on) and priced once per job, in this order:
 
 1. **The building's own permit** issued after the violation whose text matches the job, at its reported cost. Tagged Verified. If the violation is still open after the permit, the report says the work is unfinished or was never re-inspected.
 2. **The city-wide price for that job**: the middle reported cost on City of Chicago express permits (Jan 2024 to Dec 2026, 49,807 permits; express permits are single-job permits with a fixed description). Tagged Estimate, with the middle half as the range. A roof is priced per square foot of footprint (middle $13.00 per sq ft on 2,388 permits).
-3. **A labeled allowance** where permits carry no usable price: foundation $15,000, interior $3,000, gutters $1,500, doors $1,000. Tagged Estimate (allowance): replace with a bid.
+3. **A labeled allowance** where permits carry no usable price: foundation $15,000, plumbing $5,000, electrical repair $3,000, interior $3,000, gutters $1,500, doors $1,000, clean-up and detectors $500 (the plumbing and electrical ones are used only when the permit file has no price for that job). Tagged Estimate (allowance): replace with a bid.
 
 | Job | Permits | Low quarter | Middle | High quarter |
 |---|---:|---:|---:|---:|
@@ -177,11 +194,39 @@ All inputs have defaults in `data/facts.json`, each with its source in `referenc
 - Price at which value created is 15% of worth.
 - Return on the cash left in = yearly kept ÷ cash left in.
 
+## 2b. Leaving comps out (`--drop-comps`)
+
+Someone will object to a comp. The answer is a re-run, not an argument. `--drop-comps newer` leaves out renovated resales built in the last 30 years when the subject is older; an address (or part of one) or a PIN leaves out that one sale. The same sales are also left out of the top-quarter line. The report then prints what was left out, the worth number with every comp in and with those out, and a warning when fewer than 3 renovated resales are left on either side, because that side then falls back to the top-quarter line of all sales, a weaker basis.
+
+Tested as a rule (`python3 scripts/backtest.py --experiments`, last row): applying `--drop-comps newer` to every one of the 153 held-out resales gives a typical miss of 11.0% against 11.2%, 64% against 63% within 15%, and 80% against 82% within 25%; on the 200 tuning flips it is slightly worse (11.5% against 11.3%). That is inside the noise, so it is not the default: it is a judgment call per building. (A stricter look-alike rule, comps from the subject's own era only, scores 10.5% on the held-out set and is in the same table; it is not what the flag does.)
+
+On 3527 W Jackson Blvd (3 units, 3,600 sq ft) leaving out the two 2004 buildings on Lexington moves the worth number from $629,000 to $647,000, and the check result stays Thin. Leaving out only one of them moves it to $680,000 and the result to "Works on paper, but loses money each month if rents, rate and worth all go wrong together", but only because the community-area side is left with 2 renovated resales and switches to the top-quarter line. The report prints the weaker-basis warning for that reason: a result that got better only because comps were removed is a what-if, not the answer.
+
+## 2c. The team's own numbers (`deal.py team`)
+
+Public defaults are a starting point. A team that buys these buildings knows its own rehab cost per square foot, its lender's terms and its vacancy. `deal.py team set NAME VALUE --who "..."` saves one to `data/team.json`; from then on every run uses it in place of the public default, and the report tags the line `Estimate (team number: who, date)` and lists the team numbers in effect above the money table. A flag typed on the command line still wins for that run. `deal.py team clear NAME` goes back to the public default. `deal.py team names` lists every number that can be set.
+
+A team number is still an Estimate, not Verified: it is the team's experience, not a record for this building. A team rehab rate is still "not a bid for this building". The worth number does not change with team numbers; only costs, rents and loan terms do. `tests/team_numbers.py` checks all of this.
+
+## 2d. Screening a list of listings (`deal.py screen`)
+
+The screen runs the same check on every line of a listings file (`address | zip | price`). First a county-records pass on all of them (no city data, so it takes a few seconds a listing), then the full check on the best `--top`, ranked by value created as a share of worth. Every row uses the same guesses: the asking price, a medium rehab on the county's size, a bedroom mix guessed from the county's bedroom count. Progress is saved after every row, so an interrupted screen picks up where it stopped.
+
+Two measurements say how far to trust a row.
+
+- **On real flips the defaults mostly pass.** `python3 tests/run_addresses.py offline` runs every renovated flip in the data at the price the flipper paid: of 465 the check can run on, 364 pass (193 work, 62 are fragile, 109 need a smaller loan), 42 are thin and 59 do not work. So 78% of buildings that investors really bought, renovated and resold pass at their real purchase price, and 22% do not: the defaults are not the flipper's numbers.
+- **On asking prices most rows fail, and the top rows are the least reliable.** On Dec 10, 2026 all 373 Chicago multi-family listings at $400,000 or less were screened (`examples/extra-credit/`): 82 could not be checked (65 have no unit count in the county record), 196 do not work, 40 are thin, 55 pass. The 16 best got the full check and a read of the listing. All 16 were priced under 40% of the worth number, and every one was cheap for a reason outside the county's records: needs a gut, a court order, a building at the rear of the lot, a zoning certificate for fewer units, or already renovated and still unsold. After re-running the survivors with the listing's facts, one passed at a full rehab (with a smaller loan) and two passed only at a medium rehab.
+
+That is why the screen prints "not an answer and not a recommendation" and why its flags exist: priced under 40% of the worth number, comps a very different size, the story-count lean (section 1b-2), interior renovation permits since the last sale (it may already be renovated, and then the asking price is the evidence of worth), cited as vacant or dangerous, open violations, and the "same, at a gut rehab" column. A screen finds the buildings worth reading about. It cannot find the reason a building is cheap.
+
+Known gap: a listing whose county record has no unit count (65 of 373 here) is skipped by the screen. Run those one at a time with `check --units N` from the listing.
+
 ## 3. Known limits
 - City of Chicago only. 2-4 units; 5-6 unit buildings borrow the 4-unit sales.
 - Recorded sales lag by one to two months.
 - Rehab dollars per square foot are placeholders until a contractor prices the job. This is the biggest swing in every deal.
 - Section 8 rents are the metro table, not the housing authority's own payment standard for the address.
 - Lender terms change weekly. Use a real quote.
+- The worth rule compares by unit count, place, date and size. It does not know whether a building is a front two-flat or a rear cottage, how many stories it has, or whether it is already renovated. The report flags the story count and renovation permits from records (sections 1b-2 and 2d); the rest is for whoever reads the listing.
 - Never in open data: the legal unit count, the real tax bill and unpaid taxes or liens, interior condition, the finish level of the comps, tenants and leases.
 - Not an appraisal. Not financial, legal or tax advice.

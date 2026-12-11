@@ -1,0 +1,204 @@
+{
+ "pin": "20173300160000",
+ "address": "6237 S Ada St",
+ "zip": "60636",
+ "community_area": "West Englewood",
+ "units": 2,
+ "bldg_sf": 1902.0,
+ "land_sf": 3000.0,
+ "beds_total": 3.0,
+ "full_baths": 2.0,
+ "half_baths": 0.0,
+ "year_built": 1892,
+ "exterior": "Masonry",
+ "basement": "Slab",
+ "basement_finish": "Unfinished",
+ "attic": "None",
+ "heat": "Warm Air Furnace",
+ "garage": "0 cars",
+ "stories_county": 2,
+ "stories_county_text": "2 Story",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.7801277351,
+ "lon": -87.6578812274,
+ "assessed_value": 12000.0,
+ "assessed_year": "2026",
+ "assessed_stage": "certified",
+ "assessor_market_value": 120000.0,
+ "tax_now": 2492,
+ "sale_history": [
+  {
+   "date": "2019-03-19",
+   "price": 44000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2018-02-02",
+   "price": 1.0,
+   "deed": "Other"
+  }
+ ],
+ "notes": [],
+ "city": {
+  "violations_total": 9,
+  "violations_open": 9,
+  "violations_open_list": [
+   {
+    "date": "2023-10-06",
+    "status": "OPEN",
+    "code": "CN070014",
+    "what": "REPAIR EXTERIOR STAIR",
+    "note": "SOUTH EXTERIOR STAIRS - CONCRETE STAIR BROKE."
+   },
+   {
+    "date": "2023-10-06",
+    "status": "OPEN",
+    "code": "CN138056",
+    "what": "DEBRIS, EXCESSIVE",
+    "note": "SOUTH EXTERIOR STAIRS GRADE TO BASEMENT - REFUSE ACCUMULATION"
+   },
+   {
+    "date": "2023-10-06",
+    "status": "OPEN",
+    "code": "CN070024",
+    "what": "REPAIR PORCH SYSTEM",
+    "note": "REAR 2 STORY PORCH: UNDERSIZED 6\"X6\" BEAMS - SPAN 7'-4\".; UNDERSIZED 2\"X8\" DECK JOISTS SPAN - 10'-2\" AND ARE 24\" O.C.; GUARDRAILS ONLY 36\" HIGH.; TREADS ONLY 9-1/4'.; STRINGERS, BEAMS AND RAILINGS HORIZONTAL TIES ARE FASTENED WITH NAILS ONLY.; LANDING LEDGER BOARD - LAG BOLTS ARE APROX. 26\" O.C.; PL"
+   },
+   {
+    "date": "2017-12-15",
+    "status": "OPEN",
+    "code": "CN197019",
+    "what": "INSTALL SMOKE DETECTORS",
+    "note": "THE 1ST FLOOR APARTMENT IS WITHOUT SMOKE DETECTORS."
+   },
+   {
+    "date": "2017-12-15",
+    "status": "OPEN",
+    "code": "CN104075",
+    "what": "WINDOW REPAIR FOR AIR SEEPAGE",
+    "note": "THE WINDOWS IN THE 1ST FLOOR APARTMENT ARE DRAFTY; NOT WEATHER TIGHT."
+   },
+   {
+    "date": "2017-12-15",
+    "status": "OPEN",
+    "code": "CN132016",
+    "what": "HEAT UNIT ADEQUATELY",
+    "note": "THE 1ST FLOOR APARTMENT HAS NO HEAT. THE AIR TEMPERATUR WAS 54 DEGREES AT THE TIME OF INSPECTION. THE FURNACE IS INOPERABLE."
+   },
+   {
+    "date": "2017-12-15",
+    "status": "OPEN",
+    "code": "CN197087",
+    "what": "CARB MONOX DETECT IN RESID",
+    "note": "THE 1ST FLOOR APARTMENT HAS NO CARBON MONOXIDE DETECTOR."
+   },
+   {
+    "date": "2017-12-15",
+    "status": "OPEN",
+    "code": "CN046013",
+    "what": "UNAPPROVED HEATING DEVICE",
+    "note": "THE 1ST FLOOR TENANT IS USING AN ELECTRIC SPACE HEATER AS THE PRIMARY SOURCE OF HEAT."
+   },
+   {
+    "date": "2017-12-15",
+    "status": "OPEN",
+    "code": "CN132046",
+    "what": "SAFE WORKING CONDITIONS",
+    "note": "THE FURNACE FOR THE 1ST FLOOR APARTMENT IS INOPERABLE."
+   }
+  ],
+  "violations_latest": [
+   {
+    "date": "2023-10-06",
+    "status": "OPEN",
+    "what": "REPAIR EXTERIOR STAIR"
+   },
+   {
+    "date": "2023-10-06",
+    "status": "OPEN",
+    "what": "DEBRIS, EXCESSIVE"
+   },
+   {
+    "date": "2023-10-06",
+    "status": "OPEN",
+    "what": "REPAIR PORCH SYSTEM"
+   },
+   {
+    "date": "2017-12-15",
+    "status": "OPEN",
+    "what": "INSTALL SMOKE DETECTORS"
+   },
+   {
+    "date": "2017-12-15",
+    "status": "OPEN",
+    "what": "WINDOW REPAIR FOR AIR SEEPAGE"
+   }
+  ],
+  "permits_total": 0,
+  "permits": [],
+  "permits_latest": []
+ },
+ "zoning": "RT-4",
+ "footprint": {
+  "area": 939,
+  "matched_by": "street number",
+  "bldg_id": "530863",
+  "stories_city": 3.0,
+  "units_city": 1,
+  "sf_city": 1902,
+  "year_built_city": 1894
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 1902.0,
+    "stories": 2,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"2 Story\""
+   },
+   {
+    "source": "City footprint 939 sq ft x 2 stories (county record)",
+    "sf": 1670.0,
+    "stories": 2,
+    "gross": 1878,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint 939 sq ft x 3 stories (city footprint file)",
+    "sf": 2510.0,
+    "stories": 3.0,
+    "gross": 2817,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint file, building sq ft field",
+    "sf": 1902,
+    "tag": "Verified",
+    "note": "an older city figure, often copied from the county"
+   }
+  ],
+  "flags": [
+   "Sources disagree on the number of stories: county record says 2, city footprint file says 3. Count the floors in the listing photos or on Street View before trusting any size.",
+   "Size estimates run from 1,670 to 2,510 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both."
+  ],
+  "footprint": 939,
+  "stories": {
+   "county record": 2,
+   "city footprint file": 3.0
+  },
+  "permit_stories": null,
+  "permit_units": null,
+  "low": 1670.0,
+  "high": 2510.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/20173300160000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

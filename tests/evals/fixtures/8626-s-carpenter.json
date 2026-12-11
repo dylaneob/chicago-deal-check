@@ -1,0 +1,127 @@
+{
+ "pin": "20324260240000",
+ "address": "8626 S Carpenter St",
+ "zip": "60620",
+ "community_area": "Auburn Gresham",
+ "units": 2,
+ "bldg_sf": 1970.0,
+ "land_sf": 3750.0,
+ "beds_total": 5.0,
+ "full_baths": 2.0,
+ "half_baths": 0.0,
+ "year_built": 1908,
+ "exterior": "Masonry",
+ "basement": "Full",
+ "basement_finish": "Unfinished",
+ "attic": "None",
+ "heat": "Hot Water Steam",
+ "garage": "2 cars",
+ "stories_county": 2,
+ "stories_county_text": "2 Story",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.7369421802,
+ "lon": -87.6500723577,
+ "assessed_value": 17000.0,
+ "assessed_year": "2026",
+ "assessed_stage": "certified",
+ "assessor_market_value": 170000.0,
+ "tax_now": 3530,
+ "sale_history": [
+  {
+   "date": "2021-07-30",
+   "price": 126075.0,
+   "deed": "Special Warranty Deed"
+  },
+  {
+   "date": "2018-05-15",
+   "price": 55000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2017-09-06",
+   "price": 17500.0,
+   "deed": "Judicial Sale"
+  },
+  {
+   "date": "2003-08-01",
+   "price": 100000.0,
+   "deed": "Warranty"
+  }
+ ],
+ "notes": [],
+ "city": {
+  "violations_total": 1,
+  "violations_open": 1,
+  "violations_open_list": [
+   {
+    "date": "2019-03-06",
+    "status": "OPEN",
+    "code": "CN193110",
+    "what": "VACANT BUILDING - REGISTER",
+    "note": ""
+   }
+  ],
+  "violations_latest": [
+   {
+    "date": "2019-03-06",
+    "status": "OPEN",
+    "what": "VACANT BUILDING - REGISTER"
+   }
+  ],
+  "permits_total": 0,
+  "permits": [],
+  "permits_latest": []
+ },
+ "zoning": "RS-3",
+ "footprint": {
+  "area": 1101,
+  "matched_by": "street number",
+  "bldg_id": "665645",
+  "stories_city": 2.0,
+  "units_city": 2,
+  "sf_city": 1970,
+  "year_built_city": 1909
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 1970.0,
+    "stories": 2,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"2 Story\""
+   },
+   {
+    "source": "City footprint 1,101 sq ft x 2 stories (county record and city footprint file)",
+    "sf": 1960.0,
+    "stories": 2,
+    "gross": 2202,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint file, building sq ft field",
+    "sf": 1970,
+    "tag": "Verified",
+    "note": "an older city figure, often copied from the county"
+   }
+  ],
+  "flags": [],
+  "footprint": 1101,
+  "stories": {
+   "county record": 2,
+   "city footprint file": 2.0
+  },
+  "permit_stories": null,
+  "permit_units": null,
+  "low": 1960.0,
+  "high": 1970.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/20324260240000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

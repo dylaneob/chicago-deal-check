@@ -1,0 +1,17 @@
+# Tests
+
+Everything here can be re-run. Python 3.9+, standard library only.
+
+| Folder or file | What it is | Run it |
+|---|---|---|
+| `baseline/` | The old tool's backtest and its report on 3527 W Jackson Blvd, saved before the upgrade | (saved output) |
+| `after/` | The same after the upgrade, plus the saved county and city records for that building and every case in the write-up | (saved output) |
+| `run_addresses.py` | Runs the tool on real buildings and logs crashes, missing data, sources that disagree and impossible numbers | `python3 tests/run_addresses.py offline` (every renovated flip, no internet) · `python3 tests/run_addresses.py live 80` (current listings plus 80 flips, full lookup, about 30 minutes) |
+| `addresses/` | The listings used (read from Redfin on Dec 10 2026) and the results of both runs | |
+| `evals/` | 55 behavior cases for `SKILL.md`: push-back that is right, wrong and partly right, missing facts, and deals with good monthly cash and no value created. See `evals/README.md` | `python3 tests/evals/grade.py` |
+| `team_numbers.py` | Checks that a saved team number changes the result, is named in the report, loses to a typed flag, and leaves no trace when cleared | `python3 tests/team_numbers.py` |
+| `docs_match_tool.py` | Checks that the figures quoted in `HOMEWORK.md`, `references/teach.md` and the homework write-up are the tool's figures today | `python3 tests/docs_match_tool.py` |
+| `story_note.py` | Checks the story-count note: printed only where the measured lean is 5% or more on 15+ flips, never changes the worth number | `python3 tests/story_note.py` |
+| `page_matches_cli.py` (+ `.js`) | Checks that the web calculator and `deal.py` give the same numbers on the page's starting inputs (needs Node; optional) | `python3 tests/page_matches_cli.py` |
+
+The accuracy test of the worth number lives in `scripts/backtest.py` (`python3 scripts/backtest.py`, `--experiments` for every rule tried).

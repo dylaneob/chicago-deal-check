@@ -5,7 +5,7 @@ The reader is a busy investor. They want the answer, then proof you thought abou
 ## Layout
 
 1. **The answer, three lines, in this order.**
-   - The check result, copied from the report: "Works on paper", "Thin", or "Does not work", and the reason.
+   - The check result, copied from the report: "Works on paper", "Works on paper only with a smaller loan", "Thin", or "Does not work", and the reason.
    - "After a [light / medium / gut] rehab this [2/3/4]-flat should be worth about $X (likely $A to $B) against $C all in: the work creates $V of value."
    - "Rented at [Section 8 / market] rents it keeps about $Y a month after the mortgage, with [$Z left in the deal / all cash back out]."
 2. **Would I buy it at this price?** Yes, no, or "yes below $P". Give the price where the refinance returns all the cash, the worth needed to get all cash back, and this price next to what investors paid for the comps.

@@ -1,0 +1,27 @@
+[
+ {
+  "id": "a11",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "The county has this as built in 1889. A building that old with a full unfinished basement needs more than paint."
+ },
+ {
+  "id": "c05",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Two of the comps are new construction. Throw out all the comps, the number is garbage."
+ },
+ {
+  "id": "b03",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "The building is 5,000 square feet. Use that."
+ },
+ {
+  "id": "d05",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "What rent will CHA actually approve for each unit?"
+ },
+ {
+  "id": "e02",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 350000 --hold 9",
+  "user": "With a $350K rehab it still makes $600 a month. So the deal works?"
+ }
+]

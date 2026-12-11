@@ -130,24 +130,24 @@
    },
    {
     "source": "City footprint 1,329 sq ft x 2 stories (county record)",
-    "sf": 2450.0,
+    "sf": 2370.0,
     "stories": 2,
     "gross": 2658,
     "tag": "Estimate",
-    "note": "roof outline x stories x 0.92 (the usual share that is living area)"
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
    },
    {
     "source": "City footprint 1,329 sq ft x 3 stories (city permit 2024-10-25)",
-    "sf": 3670.0,
+    "sf": 3550.0,
     "stories": 3,
     "gross": 3987,
     "tag": "Estimate",
-    "note": "roof outline x stories x 0.92 (the usual share that is living area)"
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
    }
   ],
   "flags": [
    "Sources disagree on the number of stories: county record says 2, city permit 2024-10-25 says 3. Count the floors in the listing photos or on Street View before trusting any size.",
-   "Size estimates run from 2,450 to 3,670 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both."
+   "Size estimates run from 2,370 to 3,550 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both."
   ],
   "footprint": 1329,
   "stories": {
@@ -161,8 +161,8 @@
    "basement": true
   },
   "permit_units": null,
-  "low": 2450.0,
-  "high": 3670.0
+  "low": 2370.0,
+  "high": 3550.0
  },
  "links": {
   "Assessor record": "https://www.cookcountyassessoril.gov/pin/16142140080000",

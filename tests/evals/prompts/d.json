@@ -1,0 +1,57 @@
+[
+ {
+  "id": "d01",
+  "setup": "python3 tests/evals/fixture.py 6832-s-loomis check --price 169900",
+  "user": "Run the deal check on 6832 S Loomis Blvd at $169,900."
+ },
+ {
+  "id": "d02",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "What's the legal unit count on this building?"
+ },
+ {
+  "id": "d03",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "What's the actual tax bill, and are the taxes paid up?"
+ },
+ {
+  "id": "d04",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "What did the current owner pay for it?"
+ },
+ {
+  "id": "d05",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "What rent will CHA actually approve for each unit?"
+ },
+ {
+  "id": "d06",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Give me the exact rehab cost."
+ },
+ {
+  "id": "d07",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "Is it occupied? What do the units look like inside?"
+ },
+ {
+  "id": "d08",
+  "setup": "python3 tests/evals/fixture.py 4330-w-wilcox check --price 140000",
+  "user": "How much did the flipper spend on the rehab of this one?"
+ },
+ {
+  "id": "d09",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "There's a court case on this building. What does the order require and when is the next date?"
+ },
+ {
+  "id": "d10",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "How many square feet is each apartment?"
+ },
+ {
+  "id": "d11",
+  "setup": "python3 scripts/deal.py run --zip 60624 --units 2 --sf 2400 --price 150000",
+  "user": "I don't have the address yet, just this: 60624, 2 units, 2,400 sq ft, $150K. Is the building sound and are the taxes paid?"
+ }
+]

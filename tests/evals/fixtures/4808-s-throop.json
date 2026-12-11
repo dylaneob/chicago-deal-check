@@ -1,0 +1,271 @@
+{
+ "pin": "20081130300000",
+ "address": "4808 S Throop St",
+ "zip": "60609",
+ "community_area": "New City",
+ "units": 2,
+ "bldg_sf": 1280.0,
+ "land_sf": 3000.0,
+ "beds_total": 4.0,
+ "full_baths": 2.0,
+ "half_baths": 0.0,
+ "year_built": 1892,
+ "exterior": "Frame",
+ "basement": "Slab",
+ "basement_finish": "Unfinished",
+ "attic": "None",
+ "heat": "Warm Air Furnace",
+ "garage": "2 cars",
+ "stories_county": 2,
+ "stories_county_text": "2 Story",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.8064981815,
+ "lon": -87.657974304,
+ "assessed_value": 12000.0,
+ "assessed_year": "2026",
+ "assessed_stage": "certified",
+ "assessor_market_value": 120000.0,
+ "tax_now": 2492,
+ "sale_history": [
+  {
+   "date": "2026-10-15",
+   "price": 105000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2022-03-02",
+   "price": 100000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2017-08-29",
+   "price": 77900.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2015-02-01",
+   "price": 19900.0,
+   "deed": "Warranty"
+  },
+  {
+   "date": "2012-03-21",
+   "price": 85000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2010-05-01",
+   "price": 28000.0,
+   "deed": "Quit claim"
+  },
+  {
+   "date": "2007-07-01",
+   "price": 110000.0,
+   "deed": "Warranty"
+  },
+  {
+   "date": "2007-05-01",
+   "price": 80000.0,
+   "deed": "Warranty"
+  },
+  {
+   "date": "2003-06-01",
+   "price": 144000.0,
+   "deed": "Warranty"
+  },
+  {
+   "date": "2003-04-01",
+   "price": 1.0,
+   "deed": "Other"
+  }
+ ],
+ "notes": [],
+ "city": {
+  "violations_total": 13,
+  "violations_open": 12,
+  "violations_open_list": [
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "code": "CN002052",
+    "what": "OBTAIN OR POST PERMIT",
+    "note": ""
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "code": "CN193000",
+    "what": "MAINTAN BLDG IN SAFE CONDITION",
+    "note": ""
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "code": "CN193019",
+    "what": "REPAIR/WRECK DANGER RESID PREM",
+    "note": ""
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "code": "CN193029",
+    "what": "WATCHMAN",
+    "note": ""
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "code": "CN193110",
+    "what": "VACANT BUILDING - REGISTER",
+    "note": ""
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "code": "CN196039",
+    "what": "POST OWNER INFO ON ABDN BLDG",
+    "note": ""
+   },
+   {
+    "date": "2012-10-19",
+    "status": "OPEN",
+    "code": "CN074014",
+    "what": "SERVICE WALK, PASSAGE, AREAWAY",
+    "note": "SERVICEWALK - AREAWAY CRACKED, SINKING; BROKEN AND PROTRUDING CONCRETE - TRIP HAZARD; SERVICEWALK - BROKEN CONCRETE; HOLES, GAPS"
+   },
+   {
+    "date": "2012-10-19",
+    "status": "OPEN",
+    "code": "CN138106",
+    "what": "STOP/REMOVE NUISANCE",
+    "note": "COUCH, CABINET, FISH TANK, COOLER, ABANDONED VEHICLE IN REAR YARD"
+   },
+   {
+    "date": "2012-10-19",
+    "status": "OPEN",
+    "code": "CN041063",
+    "what": "CUT OR REMOVE HIGH WEEDS",
+    "note": "WEEDS"
+   },
+   {
+    "date": "2012-10-19",
+    "status": "OPEN",
+    "code": "CN070034",
+    "what": "REPLACE D&H PORCH",
+    "note": "REAR STAIRS - DANGEROUS AND HAZARDOUS, VERY UNSTABLE; FOUNDATION STATUS UNKNOWN; 2ND FLOOR DECK SUPPORTED BY 2X4S BEING USED AS COLUMNS; 6X6 COLUMNS TWISTING; STRINGERS INADEQUATELY SUPPORTED AT COLUMNS; STRINGER FROM GRADE TO LANDING LEANING; STRINGER FROM LANDING TO 2ND FLOOR COLLAPSING AND TWISTI"
+   },
+   {
+    "date": "2012-10-19",
+    "status": "OPEN",
+    "code": "PL164037",
+    "what": "PRV CAST IRON COVER FOR BASIN",
+    "note": "CATCH BASIN - COVER MISSING; COVERED WITH PLYWOOD"
+   },
+   {
+    "date": "2012-10-19",
+    "status": "OPEN",
+    "code": "CN061014",
+    "what": "REPAIR EXTERIOR WALL",
+    "note": "NORTH, SOUTH, WEST ELEVATIONS - EXTERIOR WALL - BUCKLING; SIDING LOOSE; (WEST) MISSING AROUND 2ND FLOOR REAR DOOR"
+   }
+  ],
+  "violations_latest": [
+   {
+    "date": "2015-06-23",
+    "status": "COMPLIED",
+    "what": "POST OWNER NAME OF VACNT BLDG"
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "what": "OBTAIN OR POST PERMIT"
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "what": "MAINTAN BLDG IN SAFE CONDITION"
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "what": "REPAIR/WRECK DANGER RESID PREM"
+   },
+   {
+    "date": "2014-10-01",
+    "status": "OPEN",
+    "what": "WATCHMAN"
+   }
+  ],
+  "permits_total": 1,
+  "permits": [
+   {
+    "date": "2016-11-16",
+    "type": "PERMIT \u2013 EXPRESS PERMIT PROGRAM",
+    "number": "B100679931",
+    "cost": 500.0,
+    "what": "INSTALL MISSING LIGHT FIXTURES"
+   }
+  ],
+  "permits_latest": [
+   {
+    "date": "2016-11-16",
+    "type": "PERMIT \u2013 EXPRESS PERMIT PROGRAM",
+    "cost": 500.0,
+    "what": "INSTALL MISSING LIGHT FIXTURES"
+   }
+  ]
+ },
+ "zoning": "RS-3",
+ "footprint": {
+  "area": 898,
+  "matched_by": "street number",
+  "bldg_id": "450044",
+  "stories_city": 2.0,
+  "units_city": 1,
+  "sf_city": 1280,
+  "year_built_city": 1892
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 1280.0,
+    "stories": 2,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"2 Story\""
+   },
+   {
+    "source": "City footprint 898 sq ft x 2 stories (county record and city footprint file)",
+    "sf": 1600.0,
+    "stories": 2,
+    "gross": 1796,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint file, building sq ft field",
+    "sf": 1280,
+    "tag": "Verified",
+    "note": "an older city figure, often copied from the county"
+   }
+  ],
+  "flags": [
+   "The county's 1,280 sq ft is 0.71 of footprint x county stories; 8 in 10 buildings fall between 0.74 and 1.23. The county size or story count is probably off."
+  ],
+  "footprint": 898,
+  "stories": {
+   "county record": 2,
+   "city footprint file": 2.0
+  },
+  "permit_stories": null,
+  "permit_units": null,
+  "low": 1280.0,
+  "high": 1600.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/20081130300000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

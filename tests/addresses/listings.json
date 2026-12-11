@@ -1,0 +1,210 @@
+{
+ "source": "Redfin, Chicago multi-family for sale under $700,000, newest first, read Dec 10 2026. Address, ZIP and list price only.",
+ "listings": [
+  {
+   "address": "1409 E 71st Pl",
+   "zip": "60619",
+   "price": 579000
+  },
+  {
+   "address": "6832 S Loomis Blvd",
+   "zip": "60636",
+   "price": 169900
+  },
+  {
+   "address": "1415 E 71st Pl",
+   "zip": "60619",
+   "price": 579000
+  },
+  {
+   "address": "2003 S Racine Ave",
+   "zip": "60608",
+   "price": 300000
+  },
+  {
+   "address": "6927 S Wabash Ave",
+   "zip": "60637",
+   "price": 325000
+  },
+  {
+   "address": "1217 S Kildare Ave",
+   "zip": "60623",
+   "price": 524999
+  },
+  {
+   "address": "5512 W Gladys Ave",
+   "zip": "60644",
+   "price": 440000
+  },
+  {
+   "address": "2460 W 46th St",
+   "zip": "60632",
+   "price": 315000
+  },
+  {
+   "address": "2432 W 48th St",
+   "zip": "60632",
+   "price": 440000
+  },
+  {
+   "address": "8022 S Peoria Ave",
+   "zip": "60620",
+   "price": 425000
+  },
+  {
+   "address": "2832 W 21st Pl",
+   "zip": "60623",
+   "price": 175000
+  },
+  {
+   "address": "11344 S Langley Ave",
+   "zip": "60628",
+   "price": 325000
+  },
+  {
+   "address": "4037 S Ellis Ave",
+   "zip": "60653",
+   "price": 625000
+  },
+  {
+   "address": "5343 W Galewood Ave",
+   "zip": "60639",
+   "price": 650000
+  },
+  {
+   "address": "7351 S Green St",
+   "zip": "60621",
+   "price": 275000
+  },
+  {
+   "address": "7413 S Maryland Ave",
+   "zip": "60619",
+   "price": 445000
+  },
+  {
+   "address": "2727 S Saint Louis Ave",
+   "zip": "60623",
+   "price": 350000
+  },
+  {
+   "address": "4923 N Mason Ave",
+   "zip": "60630",
+   "price": 579000
+  },
+  {
+   "address": "3116 W Douglas Blvd",
+   "zip": "60623",
+   "price": 650000
+  },
+  {
+   "address": "5160 S Damen Ave",
+   "zip": "60609",
+   "price": 290000
+  },
+  {
+   "address": "4037 W 21st St",
+   "zip": "60623",
+   "price": 345000
+  },
+  {
+   "address": "4011 W 21st Pl",
+   "zip": "60623",
+   "price": 274800
+  },
+  {
+   "address": "331 S Richmond St",
+   "zip": "60612",
+   "price": 565000
+  },
+  {
+   "address": "1427 S Central Park Ave",
+   "zip": "60623",
+   "price": 315000
+  },
+  {
+   "address": "6833 S Green St",
+   "zip": "60621",
+   "price": 220000
+  },
+  {
+   "address": "5149 S Wood St",
+   "zip": "60609",
+   "price": 79999
+  },
+  {
+   "address": "7428 S Bennett Ave",
+   "zip": "60649",
+   "price": 475000
+  },
+  {
+   "address": "7844 S Greenwood Ave",
+   "zip": "60619",
+   "price": 285000
+  },
+  {
+   "address": "1423 S Christiana Ave",
+   "zip": "60623",
+   "price": 500000
+  },
+  {
+   "address": "5244 S May St",
+   "zip": "60609",
+   "price": 159900
+  },
+  {
+   "address": "7716 S Cornell Ave",
+   "zip": "60649",
+   "price": 380000
+  },
+  {
+   "address": "5466 W Cortez St",
+   "zip": "60651",
+   "price": 525000
+  },
+  {
+   "address": "8048 S Evans Ave",
+   "zip": "60619",
+   "price": 288800
+  },
+  {
+   "address": "6237 S Ada St",
+   "zip": "60636",
+   "price": 129900
+  },
+  {
+   "address": "7340 S Yale Ave",
+   "zip": "60621",
+   "price": 397000
+  },
+  {
+   "address": "150 E 120th St",
+   "zip": "60628",
+   "price": 100000
+  },
+  {
+   "address": "1617 S Central Park Ave",
+   "zip": "60623",
+   "price": 325000
+  },
+  {
+   "address": "650 N Lamon Ave",
+   "zip": "60644",
+   "price": 699000
+  },
+  {
+   "address": "11647 S Vincennes Ave",
+   "zip": "60643",
+   "price": 285000
+  },
+  {
+   "address": "6822 S Winchester Ave",
+   "zip": "60636",
+   "price": 409900
+  },
+  {
+   "address": "3128 W Polk St",
+   "zip": "60612",
+   "price": 385000
+  }
+ ]
+}

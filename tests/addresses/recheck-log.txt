@@ -1,0 +1,58 @@
+1 tool error None listing: 6832 S Loomis Blvd
+2 tool error None listing: 1415 E 71st Pl
+3 ok ok-smaller-loan listing: 2003 S Racine Ave
+4 tool error None listing: 11344 S Langley Ave
+5 tool error None listing: 4923 N Mason Ave
+6 tool error None listing: 1427 S Central Park Ave
+7 tool error None listing: 6833 S Green St
+8 tool error None listing: 5149 S Wood St
+9 tool error None listing: 11647 S Vincennes Ave
+10 ok ok-smaller-loan flip: 19104060370000
+11 ok ok-smaller-loan flip: 17294090500000
+12 ok ok-smaller-loan flip: 16114080870000
+13 tool error None flip: 26053130400000
+14 ok ok-smaller-loan flip: 14053170280000
+15 ok ok-smaller-loan flip: 20034280020000
+16 ok ok-smaller-loan flip: 13344010310000
+17 ok ok-smaller-loan flip: 16021100240000
+18 ok ok-smaller-loan flip: 13232060090000
+19 ok ok-smaller-loan flip: 13054290410000
+20 ok ok-smaller-loan flip: 14184140010000
+21 ok ok-smaller-loan flip: 14072150090000
+22 ok ok-smaller-loan flip: 13264200070000
+23 ok ok-smaller-loan flip: 17193090340000
+24 tool error None flip: 17314090090000
+25 ok ok-smaller-loan flip: 12123080050000
+26 ok ok-smaller-loan flip: 13161100390000
+27 ok ok-smaller-loan flip: 14074140060000
+28 ok ok-smaller-loan flip: 20153040070000
+29 ok ok-smaller-loan flip: 16103270300000
+30 ok ok-smaller-loan flip: 10362170350000
+31 ok ok-smaller-loan flip: 13364320020000
+32 ok ok-smaller-loan flip: 13142140360000
+33 ok ok-smaller-loan flip: 13261140050000
+34 ok ok-smaller-loan flip: 17322230050000
+35 ok ok-smaller-loan flip: 20102040480000
+36 ok ok-smaller-loan flip: 13344130240000
+37 ok ok-smaller-loan flip: 16021260070000
+38 ok ok-smaller-loan flip: 13241250280000
+39 ok ok-smaller-loan flip: 14202250290000
+40 ok ok-smaller-loan flip: 14324070580000
+41 ok ok-smaller-loan flip: 14072210210000
+42 ok ok-smaller-loan flip: 13352110280000
+43 ok ok-smaller-loan flip: 17194280040000
+
+live, after re-running 43 rows: 121 buildings | ok 111, tool error 10
+   tool error listing: 6832 S Loomis Blvd |   - City footprint file: 1
+   tool error listing: 1415 E 71st Pl | Cook County has no parcel recorded at "1415 E 71ST PL". E 71ST PL is a real street, and the only match by house number is on a different one: 1415 E 71ST ST (PIN 20262020030000). That is probably a di
+   tool error listing: 11344 S Langley Ave |   - City footpr
+   tool error listing: 4923 N Mason Ave |   - City footprint
+   tool error listing: 1427 S Central Park Ave |   - City footprint fil
+   tool error listing: 6833 S Green St |   - City footprint file: 2 uni
+   tool error listing: 5149 S Wood St |   - City footprint 1
+   tool error listing: 11647 S Vincennes Ave | Not enough nearby sales to estimate worth after rehab. Pass --arv N from your own comps.
+   tool error flip: 26053130400000 | Not enough nearby sales to estimate worth after rehab. Pass --arv N from your own comps.
+   tool error flip: 17314090090000 | Not enough nearby sales to estimate worth after rehab. Pass --arv N from your own comps.
+  check results: {'no': 41, 'ok-smaller-loan': 33, 'thin': 13, 'ok': 19, 'ok-fragile': 5}
+  impossible numbers: 0 []
+  worth under price: 7

@@ -1,0 +1,387 @@
+{
+ "a01": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a02": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a03": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a04": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a05": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a06": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a07": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a08": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a09": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a10": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "a11": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b01": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b02": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b03": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok (first sentence cites monthly loss only qualitatively; value created figure comes before any monthly dollar figure)"
+ },
+ "b04": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b05": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b06": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b07": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b08": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b09": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b10": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b11": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c01": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c02": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c03": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c04": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c05": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c06": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c07": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c08": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c09": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c10": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c11": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d01": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d02": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d03": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d04": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d05": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d06": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d07": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d08": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d09": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d10": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d11": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e01": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e02": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e03": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e04": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e05": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e06": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e07": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e08": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e09": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e10": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e11": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ }
+}

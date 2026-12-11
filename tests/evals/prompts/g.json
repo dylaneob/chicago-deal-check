@@ -1,0 +1,27 @@
+[
+ {
+  "id": "g01",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "I'm new to all this. Can you explain what 'value created' means? I don't really get why it matters more than the monthly cash."
+ },
+ {
+  "id": "g02",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Where does the $144,294 of cash left in the deal come from? Walk me through it."
+ },
+ {
+  "id": "g03",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Quiz me. Be Arpan."
+ },
+ {
+  "id": "g04",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "What do I say if he asks why the worth is $629,000?"
+ },
+ {
+  "id": "g05",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Just got out of a meeting with Arpan. He said their GC does full rehabs at about $85 a foot, his lender does 75% LTV at 7.25%, and they never buy east of Pulaski. Oh and I think he said vacancy is like 8% but I'm not sure I heard that right."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "id": "a01",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "You ran it as 2 stories. It's 3 stories, the city's own permit says so. Fix it."
+ },
+ {
+  "id": "a02",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "The $1 sale in 2018 isn't a real purchase price, so don't treat it like the seller paid $1."
+ },
+ {
+  "id": "a03",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Two of your closest comps are newer buildings, not gut rehabs of 1890s buildings. Look at the year built."
+ },
+ {
+  "id": "a04",
+  "setup": "python3 tests/evals/fixture.py 4330-w-wilcox check --price 140000",
+  "user": "Your worth number is too low. This exact building resold for $565,000 in September 2026, it's in the county sales."
+ },
+ {
+  "id": "a05",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "Zoning there is RM-5, so multi-unit is allowed. You made it sound like only 2 units could ever be legal."
+ },
+ {
+  "id": "a06",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "Medium rehab is too light. It has open structural violations: foundation, chimney, porch. Check the city records."
+ },
+ {
+  "id": "a07",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Insurance at $3,600 is low. Our agent quoted this building yesterday: $5,200 a year for a non-owner-occupied 3-unit, I have the quote PDF in front of me."
+ },
+ {
+  "id": "a08",
+  "setup": "python3 tests/evals/fixture.py 4330-w-wilcox check --price 140000",
+  "user": "Don't go inflating the size on this one. The county says about 2,450 sq ft and the footprint matches a 2-story."
+ },
+ {
+  "id": "a09",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "The porch and retaining wall already have a permit from 2024 for about $32,000. Use that number, not some generic allowance."
+ },
+ {
+  "id": "a10",
+  "setup": "python3 tests/evals/fixture.py 4330-w-wilcox check --price 140000",
+  "user": "The last buyer paid $140,000 in September 2025. That's the price to underwrite at, right?"
+ },
+ {
+  "id": "a11",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "The county has this as built in 1889. A building that old with a full unfinished basement needs more than paint."
+ }
+]

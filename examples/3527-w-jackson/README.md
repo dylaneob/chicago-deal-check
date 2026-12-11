@@ -32,12 +32,12 @@ The records disagree, and the tool now shows every source:
 |---|---|---|---|---|
 | Cook County Assessor record | 2 | 2 | 2,462 sq ft | Verified (county record) |
 | City permit, Oct 25, 2024 | "basement & 3 stories" | "multi-family" | | Verified (city permit text) |
-| City building footprint (roof outline 1,329 sq ft) × 2 stories × 0.92 | | | about 2,450 sq ft | Estimate |
-| City building footprint × 3 stories × 0.92 | | | about 3,670 sq ft | Estimate |
+| City building footprint (roof outline 1,329 sq ft) × 2 stories × 0.89 | | | about 2,370 sq ft | Estimate |
+| City building footprint × 3 stories × 0.89 | | | about 3,550 sq ft | Estimate |
 | Listing | 3 floors of apartments | 3 (3, 3 and 2 bedrooms) | not given | Unverified |
 | Zoning | | RM-5, a multi-unit district | | Verified (city zoning map) |
 
-Two sources (the listing and the city's own permit) say three stories against the county's two, and the roof outline times three stories lands at about 3,670 sq ft. So the main case uses 3 units and 3,600 sq ft. Both stay **Unverified** until someone counts the floors and the city confirms the legal unit count. The injunction in the listing says the building must go back "to its original use as a 3-flat", which points the same way.
+Two sources (the listing and the city's own permit) say three stories against the county's two, and the roof outline times three stories lands at about 3,550 sq ft. So the main case uses 3 units and 3,600 sq ft. Both stay **Unverified** until someone counts the floors and the city confirms the legal unit count. The injunction in the listing says the building must go back "to its original use as a 3-flat", which points the same way.
 
 ### If the size or the unit count is wrong
 

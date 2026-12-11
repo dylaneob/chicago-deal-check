@@ -41,8 +41,7 @@ Income cross-check: yearly income after costs $31,822 at a 7.5% cap rate = $424,
 | Source | Living area | Basis |
 |---|---:|---|
 | Cook County Assessor record | 2,452 sq ft | Verified: living area above ground, recorded as "2 Story" |
-| City footprint 1,309 sq ft x 2 stories (county record) | 2,410 sq ft | Estimate: roof outline x stories x 0.92 (the usual share that is living area) |
-| City footprint 1,309 sq ft x 2 stories (city footprint file) | 2,410 sq ft | Estimate: roof outline x stories x 0.92 (the usual share that is living area) |
+| City footprint 1,309 sq ft x 2 stories (county record and city footprint file) | 2,330 sq ft | Estimate: roof outline x stories x 0.89 (the usual share that is living area) |
 | City footprint file, building sq ft field | 2,236 sq ft | Verified: an older city figure, often copied from the county |
 | **Used in this check** | **2,452 sq ft** | Verified (Cook County Assessor record) |
 
@@ -54,6 +53,8 @@ Income cross-check: yearly income after costs $31,822 at a 7.5% cap rate = $424,
 | Rehab (medium: $60/sq ft × 2,452 sq ft + 10% cushion) | $161,832 | Estimate (placeholder until a contractor walks it) |
 | Holding costs (6 months: 10% short-term loan, today's tax $4,984/yr, insurance, utilities) | $20,310 | Estimate |
 | **All in** | **$326,342** | Estimate |
+
+Rehab for scale: on 786 city permits since 2025 for interior renovation of a 2 or 3 unit building, owners reported a middle cost of $125,000 (middle half $80,000 to $200,000; 1 in 10 above $350,000). The $161,832 used here is above the middle of them. Owners report these figures themselves and they tend to run low, and a permit can cover part of a building: a yardstick, not a price. Estimate (City of Chicago permits: scripts/studies.py rehab)
 
 ## Refinance
 | | | Basis |

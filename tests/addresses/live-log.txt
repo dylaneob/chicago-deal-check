@@ -1,0 +1,143 @@
+1 121 ok 8.8 listing: 1409 E 71st Pl
+2 121 tool error None listing: 6832 S Loomis Blvd
+3 121 tool error None listing: 1415 E 71st Pl
+4 121 ok 11.3 listing: 2003 S Racine Ave
+5 121 ok 7.3 listing: 6927 S Wabash Ave
+6 121 ok 7.4 listing: 1217 S Kildare Ave
+7 121 ok 10.0 listing: 5512 W Gladys Ave
+8 121 ok 16.8 listing: 2460 W 46th St
+9 121 ok 12.0 listing: 2432 W 48th St
+10 121 ok 20.7 listing: 8022 S Peoria Ave
+11 121 ok 13.4 listing: 2832 W 21st Pl
+12 121 tool error None listing: 11344 S Langley Ave
+13 121 ok 13.2 listing: 4037 S Ellis Ave
+14 121 ok 7.4 listing: 5343 W Galewood Ave
+15 121 ok 12.0 listing: 7351 S Green St
+16 121 ok 3.5 listing: 7413 S Maryland Ave
+17 121 ok 9.8 listing: 2727 S Saint Louis Ave
+18 121 tool error None listing: 4923 N Mason Ave
+19 121 ok 7.7 listing: 3116 W Douglas Blvd
+20 121 ok 5.7 listing: 5160 S Damen Ave
+21 121 ok 7.2 listing: 4037 W 21st St
+22 121 ok 4.4 listing: 4011 W 21st Pl
+23 121 ok 5.7 listing: 331 S Richmond St
+24 121 tool error None listing: 1427 S Central Park Ave
+25 121 tool error None listing: 6833 S Green St
+26 121 tool error None listing: 5149 S Wood St
+27 121 ok 3.4 listing: 7428 S Bennett Ave
+28 121 ok 7.4 listing: 7844 S Greenwood Ave
+29 121 ok 10.1 listing: 1423 S Christiana Ave
+30 121 ok 11.6 listing: 5244 S May St
+31 121 ok 2.1 listing: 7716 S Cornell Ave
+32 121 ok 10.1 listing: 5466 W Cortez St
+33 121 ok 9.0 listing: 8048 S Evans Ave
+34 121 ok 4.4 listing: 6237 S Ada St
+35 121 ok 4.1 listing: 7340 S Yale Ave
+36 121 ok 4.9 listing: 150 E 120th St
+37 121 ok 6.5 listing: 1617 S Central Park Ave
+38 121 ok 8.8 listing: 650 N Lamon Ave
+39 121 tool error None listing: 11647 S Vincennes Ave
+40 121 ok 11.7 listing: 6822 S Winchester Ave
+41 121 ok 11.4 listing: 3128 W Polk St
+42 121 ok 24.1 flip: 13131240180000
+43 121 ok 14.7 flip: 19104060370000
+44 121 ok 34.3 flip: 20283210290000
+45 121 ok 35.8 flip: 13324080270000
+46 121 ok 22.4 flip: 20363170240000
+47 121 ok 10.8 flip: 13233240230000
+48 121 ok 13.3 flip: 13282270120000
+49 121 ok 13.0 flip: 17294090500000
+50 121 ok 10.2 flip: 16354070390000
+51 121 ok 10.5 flip: 25014200110000
+52 121 ok 10.4 flip: 20332060350000
+53 121 ok 3.5 flip: 19133030230000
+54 121 ok 18.4 flip: 12252050140000
+55 121 ok 11.8 flip: 16114080870000
+56 121 tool error None flip: 26053130400000
+57 121 ok 3.9 flip: 14053170280000
+58 121 ok 10.7 flip: 09364260650000
+59 121 ok 5.9 flip: 20162020920000
+60 121 ok 8.1 flip: 19132220180000
+61 121 ok 7.7 flip: 20034280020000
+62 121 ok 13.7 flip: 20221050530000
+63 121 ok 11.0 flip: 26314050440000
+64 121 ok 29.1 flip: 13344010310000
+65 121 ok 17.5 flip: 16021100240000
+66 121 ok 14.0 flip: 13232060090000
+67 121 ok 12.1 flip: 13054290410000
+68 121 ok 6.8 flip: 14184140010000
+69 121 ok 16.7 flip: 14294080390000
+70 121 ok 5.1 flip: 14072150090000
+71 121 ok 1.3 flip: 13264200070000
+72 121 ok 7.2 flip: 17193090340000
+73 121 tool error None flip: 17314090090000
+74 121 ok 8.8 flip: 25201050270000
+75 121 ok 10.1 flip: 17174260220000
+76 121 ok 12.3 flip: 20043280460000
+77 121 ok 9.3 flip: 14193120360000
+78 121 ok 7.9 flip: 16143190140000
+79 121 ok 4.9 flip: 13024310070000
+80 121 ok 4.9 flip: 12123080050000
+81 121 ok 9.1 flip: 20021070550000
+82 121 ok 3.7 flip: 13161100390000
+83 121 ok 13.0 flip: 25034310480000
+84 121 ok 7.3 flip: 20362140320000
+85 121 ok 22.0 flip: 25124390280000
+86 121 ok 8.8 flip: 16251040140000
+87 121 ok 9.1 flip: 20251120150000
+88 121 ok 13.7 flip: 14074140060000
+89 121 ok 10.2 flip: 25051180150000
+90 121 ok 12.2 flip: 20153040070000
+91 121 ok 8.4 flip: 20171010050000
+92 121 ok 7.1 flip: 16103270300000
+93 121 ok 10.9 flip: 25204210050000
+94 121 ok 12.7 flip: 10362170350000
+95 121 ok 17.9 flip: 13364320020000
+96 121 ok 12.2 flip: 20154050050000
+97 121 ok 29.7 flip: 13142140360000
+98 121 ok 12.4 flip: 20294080310000
+99 121 ok 15.5 flip: 13333050020000
+100 121 ok 14.9 flip: 13261140050000
+101 121 ok 30.5 flip: 13283210250000
+102 121 ok 12.1 flip: 17322230050000
+103 121 ok 13.6 flip: 16363180140000
+104 121 ok 7.9 flip: 25022130120000
+105 121 ok 5.3 flip: 20342050120000
+106 121 ok 8.0 flip: 19134200360000
+107 121 ok 10.7 flip: 16131010130000
+108 121 ok 17.8 flip: 26081040010000
+109 121 ok 18.2 flip: 20172110070000
+110 121 ok 9.1 flip: 20102040480000
+111 121 ok 22.3 flip: 20223060240000
+112 121 ok 33.6 flip: 13344130240000
+113 121 ok 8.0 flip: 16021260070000
+114 121 ok 7.3 flip: 13241250280000
+115 121 ok 9.6 flip: 13091000040000
+116 121 ok 8.3 flip: 14202250290000
+117 121 ok 18.3 flip: 14324070580000
+118 121 ok 9.1 flip: 14072210210000
+119 121 ok 15.6 flip: 13352110280000
+120 121 ok 33.7 flip: 17194280040000
+121 121 ok 16.0 flip: 17314180430000
+
+live: 121 buildings | ok 111, tool error 10
+   tool error listing: 6832 S Loomis Blvd |   - City footprint file: 1
+   tool error listing: 1415 E 71st Pl |   - City footprint
+   tool error listing: 11344 S Langley Ave |   - City footpr
+   tool error listing: 4923 N Mason Ave |   - City footprint
+   tool error listing: 1427 S Central Park Ave |   - City footprint fil
+   tool error listing: 6833 S Green St |   - City footprint file: 2 uni
+   tool error listing: 5149 S Wood St |   - City footprint 1
+   tool error listing: 11647 S Vincennes Ave | Not enough nearby sales to estimate worth after rehab. Pass --arv N from your own comps.
+   tool error flip: 26053130400000 | Not enough nearby sales to estimate worth after rehab. Pass --arv N from your own comps.
+   tool error flip: 17314090090000 | Not enough nearby sales to estimate worth after rehab. Pass --arv N from your own comps.
+  check results: {'no': 74, 'thin': 13, 'ok': 19, 'ok-fragile': 5}
+  impossible numbers: 0 []
+  worth under price: 7
+  areas covered: 55
+  missing data: {'sale history': 3, 'footprint': 1}
+  buildings with a size or story disagreement flagged: 39
+  footprint matched by: {'street number': 108, 'None': 1, 'map point': 2}
+  with open violations: 45 | priced: 41
+  not class 2-11: []
+  slowest: [35.8, 34.3, 33.7, 33.6, 30.5] middle: 10.2

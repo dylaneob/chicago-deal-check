@@ -19,7 +19,7 @@ Commands
 
 Add --json to any command for machine output. Every default is in data/facts.json with its source.
 """
-import argparse, datetime as dt, json, math, os, re, statistics as st, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, collections, contextlib, datetime as dt, io, json, math, os, re, statistics as st, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -122,19 +122,23 @@ def one_estimate(sales, flips, sf=None, asof=None):
     return None, None
 
 
-def estimate_arv(units, lat=None, lon=None, area=None, excl_pin=None, method='blend', sf=None, asof=None, before=None):
+def estimate_arv(units, lat=None, lon=None, area=None, excl_pin=None, method='blend', sf=None, asof=None, before=None, drop=None):
     """Worth after rehab. method: 'mile' (1-mile circle), 'area' (community area) or 'blend' (average of both).
     sf = the subject's size on the same measure as the comps (county living area). asof = the date the prices
     are moved to (default: the day the sales file was built). before = only use sales recorded before this
-    date (the backtest uses it so a prediction never sees the future)."""
+    date (the backtest uses it so a prediction never sees the future). drop = a test that leaves a sale out
+    (see make_drop): used when someone objects to particular comps, so the answer is a re-run and not an argument."""
     M = load('comps.json')['meta']
     asof = asof or M.get('built')
     out = {'units_used': _pick(units), 'asof': asof, 'size_used': sf}
-    est = {}
+    est, gone = {}, {}
 
     def side(s, f):
         if before:
             s, f = [r for r in s if r['date'] < before], [r for r in f if r['date'] < before]
+        if drop:
+            gone.update({r['pin']: r for r in f if drop(r)})
+            s, f = [r for r in s if not drop(r)], [r for r in f if not drop(r)]
         v, b = one_estimate(s, f, sf, asof)
         raw, _ = one_estimate_plain(s, f)
         return dict(value=v, basis=b, plain=raw, n_sales=len(s), n_flips=len(f), sales=s, flips=f)
@@ -159,7 +163,35 @@ def estimate_arv(units, lat=None, lon=None, area=None, excl_pin=None, method='bl
     out['method'] = used
     plain = [out[k]['plain'] for k in (('mile', 'area') if used == 'blend' else (used,)) if out.get(k) and out[k]['plain']]
     out['arv_plain'] = round(sum(plain) / len(plain), -3) if plain else None   # the old rule: unit count only
+    if drop:
+        full = estimate_arv(units, lat, lon, area, excl_pin, method, sf, asof, before)
+        weaker = [w for k, w in (('mile', 'within 1 mile'), ('area', 'in the community area'))
+                  if (full.get(k) or {}).get('basis') == 'flips' and (out.get(k) or {}).get('basis') != 'flips']
+        out['dropped'] = dict(n=len(gone), arv_with_all=full['arv'], weaker=weaker, names=sorted(
+            f"{place(r['pin'])} (built {r.get('yb') or 'year unknown'}, resold for {usd(r['price'])})" for r in gone.values()))
     return out
+
+
+def make_drop(spec, sub_yb=None):
+    """--drop-comps: 'newer' (renovated resales built in the last 30 years, when the subject is older), a street
+    address or part of one, or a 14-digit PIN; several separated by commas. Returns a test for one sale, or None."""
+    terms = [t.strip().upper() for t in (spec or '').split(',') if t.strip()]
+    if not terms:
+        return None
+    this_year = dt.date.today().year
+
+    def drop(r):
+        for t in terms:
+            if t == 'NEWER':
+                if r.get('yb') and r['yb'] >= this_year - 30 and (not sub_yb or sub_yb < this_year - 30):
+                    return True
+            elif re.fullmatch(r'[\d-]{14,}', t):
+                if r['pin'] == t.replace('-', ''):
+                    return True
+            elif t in (load('comps.json')['addr'].get(r['pin']) or '').upper():
+                return True
+        return False
+    return drop
 
 
 def one_estimate_plain(sales, flips):
@@ -289,6 +321,15 @@ def worth_needed(S):
     return None, z['loan']
 
 
+def smaller_loan(S, y):
+    """When the full refinance loan loses money each month: the biggest loan the rent carries at break-even
+    (kept each month = 0), and the cash that loan returns (+) or leaves in the deal (-). None if it does not apply."""
+    if y['keep'] >= 0 or y['noi'] <= 0 or not y['loan'] or not y['mortgage_year']:
+        return None
+    loan = y['loan'] * y['noi'] / y['mortgage_year']        # the payment is proportional to the loan
+    return dict(loan=loan, pct_of_worth=loan / y['arv'] * 100, cash=loan * (1 - S['rc'] / 100) - y['all_in'])
+
+
 def verdict(S, y, worst):
     """One plain sentence: does the deal work as entered? Value created comes first, monthly cash second."""
     vc = y['value_created']
@@ -297,6 +338,10 @@ def verdict(S, y, worst):
     if vc <= 0:
         return 'no', 'Does not work as entered: it costs more to buy and fix than the building will be worth'
     if y['keep'] < 0:
+        # Negative monthly cash at the full loan is a loan-size problem when the work creates real value and the
+        # rent covers the running costs: the owner can borrow less. It is a deal problem when the value is thin too.
+        if vc >= .15 * y['arv'] and smaller_loan(S, y):
+            return 'ok-smaller-loan', 'Works on paper only with a smaller loan: the full refinance loan loses money every month'
         return 'no', 'Does not work as entered: it loses money every month after the refinance'
     if vc < .15 * y['arv']:
         return 'thin', ('Thin as entered: the value created is smaller than the usual miss in the worth number, '
@@ -323,11 +368,46 @@ SCEN = [('As entered', {}), ('Rents 10% lower', {'rentF': .9}), ('Rate 1 point h
         ('All three bad', {'rentF': .9, 'rateAdd': 1, 'arvF': .9})]
 
 
+TEAM_KEYS = {
+    'rehab_light': 'rehab $ per sq ft, light (paint and floors)', 'rehab_medium': 'rehab $ per sq ft, medium (plus kitchens and baths)',
+    'rehab_full': 'rehab $ per sq ft, full (plus systems, roof, windows)', 'rehab_gut': 'rehab $ per sq ft, gut',
+    'tier': 'rehab level to assume when none is given: light, medium, full or gut', 'cont': 'rehab cushion %',
+    'hold': 'months to rehab and rent', 'hm': 'short-term loan rate %', 'close': 'buy closing costs %',
+    'ltv': 'refinance loan % of worth', 'rate': 'refinance rate %', 'term': 'loan years', 'rc': 'refinance costs % of loan',
+    'dmin': 'lender minimum coverage ratio', 'vac': 'vacancy %', 'mgmt': 'management % of collected rent',
+    'mnt': 'repairs % of rent', 'capex': 'big-ticket reserve % of rent', 'gal': 'water gallons per unit per month',
+    'other': 'common electric and other $ per month', 'capr': 'cap rate % for the income cross-check',
+    'basis': 'rent table: s8 (Section 8 voucher) or mkt (market)', 'beds': 'bedrooms per unit when the listing does not say',
+}
+TEAM_TEXT = {'tier': ('light', 'medium', 'full', 'gut'), 'basis': ('s8', 'mkt')}
+
+
+def team():
+    """Numbers the team gave (data/team.json, written by `deal.py team set`). Each replaces a public default in
+    every run until it is cleared, and the report names who gave it. No file = public defaults only."""
+    if 'team' not in _cache:
+        p = DATA / 'team.json'
+        try:
+            d = json.loads(p.read_text()) if p.exists() else {}
+        except ValueError:
+            raise SystemExit('data/team.json is not valid JSON. Fix it, or delete it to go back to the public defaults.')
+        _cache['team'] = {k: v for k, v in (d.get('numbers') or {}).items()
+                          if k in TEAM_KEYS and isinstance(v, dict) and v.get('value') is not None}
+    return _cache['team']
+
+
+def team_who(v):
+    return ', '.join(x for x in (v.get('who'), v.get('when')) if x) or 'no name given'
+
+
 def defaults():
     F = load('facts.json')['DEF']
     d = dict(F['start'])
     for k in ('ca', 'arvo', 'basis', 'tier', 'units', 'sf', 'price'):
         d.pop(k, None)
+    for k, v in team().items():
+        if k in d:
+            d[k] = v['value']
     return d
 
 
@@ -377,7 +457,9 @@ def check_inputs(a, units, sf):
 def build_inputs(a, units, sf, area, arv, sub=None):
     F = load('facts.json')['DEF']
     S = defaults()
-    for k in S:
+    T = team()
+    used = {k: team_who(T[k]) for k in S if k in T and getattr(a, k, None) is None}   # team numbers in effect in this run
+    for k in list(S):
         v = getattr(a, k, None)
         if v is not None:
             S[k] = v
@@ -394,15 +476,24 @@ def build_inputs(a, units, sf, area, arv, sub=None):
     S['sf'] = sf
     S['price'] = a.price
     S['arv'] = arv
-    tier = a.rehab or F['start']['tier']
+    tier = a.rehab or (T.get('tier') or {}).get('value') or F['start']['tier']
     S['tier'] = tier
-    S['psf'] = a.rehab_psf if a.rehab_psf is not None else F['rehab'][tier]
+    S['psf'] = a.rehab_psf if a.rehab_psf is not None else (T.get('rehab_' + tier) or {}).get('value', F['rehab'][tier])
     S['rehab_total'] = a.rehab_total
-    beds = [int(x) for x in a.beds.split(',')] if a.beds else [F['beds']] * units
+    if a.rehab_psf is None and a.rehab_total is None and 'rehab_' + tier in T:
+        used['psf'] = team_who(T['rehab_' + tier])
+    if not a.rehab and 'tier' in T:
+        used['tier'] = team_who(T['tier'])
+    if not a.beds and 'beds' in T:
+        used['beds'] = team_who(T['beds'])
+    if not a.basis and not a.rents and 'basis' in T:
+        used['basis'] = team_who(T['basis'])
+    S['team'] = used
+    beds = [int(x) for x in a.beds.split(',')] if a.beds else [int((T.get('beds') or {}).get('value') or F['beds'])] * units
     if len(beds) == 1:
         beds = beds * units
     beds = (beds + [beds[-1]] * units)[:units]
-    basis = a.basis or F['start']['basis']
+    basis = a.basis or (T.get('basis') or {}).get('value') or F['start']['basis']
     S['beds'] = beds
     S['basis'] = basis
     if a.rents:
@@ -450,7 +541,8 @@ def soda(base, ds, where, select=None, order=None, limit=500):
 def from_link(s):
     """Read (street address, zip) from a redfin.com or zillow.com listing link.
     redf.in short links are followed (headers only; the listing page itself is never downloaded)."""
-    if 'redf.in/' in s:
+    if urllib.parse.urlsplit(s if '//' in s else 'https://' + s).hostname == 'redf.in':   # only this host is ever contacted
+        s = s if '//' in s else 'https://' + s
         class NoRedirect(urllib.request.HTTPRedirectHandler):
             def redirect_request(self, *a, **k):
                 return None
@@ -479,6 +571,9 @@ def norm_addr(a):
     return re.sub(r'\s+', ' ', a).strip()
 
 
+QUICK = False     # set by `screen` for its first pass
+
+
 def lookup(address=None, zipc=None, pin=None):
     """Live facts for one building from Cook County and City of Chicago open data."""
     addr = None
@@ -494,6 +589,20 @@ def lookup(address=None, zipc=None, pin=None):
             if len(short.split()) >= 3:
                 w2 = f"upper(cmpaddabrv) like '{short}%' AND post_comm='CHICAGO'" + (f" AND post_code='{zipc}'" if zipc else '')
                 hits = soda(COOK, '78yw-iddh', w2, select='pin,cmpaddabrv,post_code')
+                if hits:
+                    # "71st Pl" and "71st St" are different streets. If the street as typed exists, the match
+                    # on a different street type is another building, not a spelling difference.
+                    street = ' '.join(a.split()[1:])
+                    real = soda(COOK, '78yw-iddh', f"upper(cmpaddabrv) like '% {street}' AND post_comm='CHICAGO'",
+                                select='cmpaddabrv', limit=1)
+                    found = ', '.join(sorted({f"{h['cmpaddabrv']} (PIN {h['pin']})" for h in hits})[:4])
+                    if real:
+                        raise SystemExit(f'Cook County has no parcel recorded at "{a}". {street} is a real street, and the only '
+                                         f'match by house number is on a different one: {found}. That is probably a different '
+                                         'building, so nothing was run. The building may be recorded under a neighboring number: '
+                                         'find its 14-digit PIN on the listing or at cookcountyassessoril.gov and use --pin.')
+                    notes.append(f'The county has no "{a}". It records this address as {hits[0]["cmpaddabrv"]}; that parcel was '
+                                 'used. Check the PIN against the listing.')
         pins = sorted({h['pin'] for h in hits})
         if not pins:
             raise SystemExit(f'No City of Chicago address match for "{a}". This tool covers the City of Chicago only. '
@@ -563,6 +672,10 @@ def lookup(address=None, zipc=None, pin=None):
                                   deed=h.get('mydec_deed_type') or h.get('deed_type')) for h in hist],
                notes=notes)
     has_pt = out['lat'] is not None
+    if QUICK:      # screening pass: county record only, the slower city portal is left for the short list
+        out.update(city={}, zoning=None, footprint={}, quick=True)
+        out['size'] = size_evidence(out)
+        return out
     with ThreadPoolExecutor(3) as ex:      # city records, zoning and footprint at the same time
         jc = ex.submit(city_records, addr) if addr else None
         jz = ex.submit(zoning, out['lat'], out['lon']) if has_pt else None
@@ -741,7 +854,11 @@ def size_evidence(sub):
     if (sub.get('footprint') or {}).get('stories_city'):
         stories_seen['city footprint file'] = sub['footprint']['stories_city']
     if fp:
-        for src, n in stories_seen.items():
+        by_n = {}
+        for src, n in stories_seen.items():          # one row per story count, naming every source that gives it
+            by_n.setdefault(n, []).append(src)
+        for n, srcs in by_n.items():
+            src = ' and '.join(srcs)
             rows.append(dict(source=f'City footprint {fp:,.0f} sq ft x {n:g} stories ({src})', sf=round(fp * n * mid, -1), stories=n,
                              gross=round(fp * n), tag='Estimate',
                              note=f'roof outline x stories x {mid:.2f} (the usual share that is living area)'))
@@ -787,6 +904,7 @@ VCAT = [  # (category, what the violation text must contain, what a permit must 
     ('interior', r'INTERIOR|INT WALL|CEILING|PLASTER|PAINT|FLOOR|CARPET', None),
     ('housekeeping', r'SMOKE|CARB MONOX|DETECT|SCREEN|WEEDS|DEBRIS|RODENT|MICE|RATS|ROACH|NUISANCE|CLEAN|EXTNGSHR|ILLUMINAT|EXIT|OBSTRUCTION|GARBAGE|ADDRESS', None),
 ]
+DANGER = r'WRECK|DANGER|VACANT B|ABDN|ABANDON|MUST BOARD|BOARD UP|WATCHMAN|DEMOLI|UNSAFE|IMMINENT|COLLAPS|FIRE DAMAGE'   # a vacant or dangerous building
 VNAME = dict(porch_rebuild='Rebuild the porch', porch_repair='Repair the porch', stairs='Rebuild the exterior stairs',
              chimney='Rebuild or tuckpoint the chimney', parapet='Rebuild the parapet', foundation='Foundation or retaining wall',
              masonry='Tuckpointing and masonry repair', roof='Replace the roof', gutters='Gutters and downspouts',
@@ -915,6 +1033,83 @@ def comp_lines(e, lat=None, lon=None, k=6, sub_sf=None, sub_yb=None):
     return lines
 
 
+def with_all_comps(S, e):
+    """When comps were left out: the check result with every comp back in, so a result that only got better
+    because comps were removed cannot stand alone. None when nothing was dropped or a worth number was typed in."""
+    dr = (e or {}).get('dropped')
+    if not dr or not dr['n'] or not dr.get('arv_with_all') or S.get('arv_manual'):
+        return None
+    S2 = dict(S, arv=dr['arv_with_all'])
+    y2 = calc(S2)
+    kind, line = verdict(S2, y2, calc(S2, SCEN[-1][1]))
+    return dict(result=kind, sentence=line, arv=y2['arv'], value_created=y2['value_created'], keep=y2['keep'])
+
+
+def comp_quality(e, sub_sf=None, sub_yb=None):
+    """How much the worth number leans on weak comps: flips that are newer buildings or a very different size."""
+    d = e.get('mile') or e.get('area')
+    if not d:
+        return None
+    this_year = dt.date.today().year
+    fl = d.get('flips') or []
+    newer = sum(1 for r in fl if r.get('yb') and r['yb'] >= this_year - 30 and (not sub_yb or sub_yb < this_year - 30))
+    size = sum(1 for r in fl if sub_sf and r.get('sf') and not .67 <= r['sf'] / sub_sf <= 1.5)
+    return dict(flips=len(fl), newer_building=newer, size_off=size, from_flips=d.get('basis') == 'flips',
+                where='within 1 mile' if e.get('mile') else 'in the community area')
+
+
+RENO_WORDS = re.compile(r'DRYWALL|KITCHEN|BATHROOM|FLOORING|CABINET|INTERIOR (?:ALTER|RENOV|REMODEL|REHAB|DEMO)|REHAB|REMODEL|GUT ', re.I)
+
+
+def renovated_since_sale(sub):
+    """Interior renovation permits filed since the last recorded sale (or in the last 8 years when no sale is on record).
+    A sign the building may already be renovated, in which case its asking price, not the comps, is the evidence of worth."""
+    pm = ((sub or {}).get('city') or {}).get('permits') or []
+    sales = [x for x in (sub or {}).get('sale_history') or [] if x.get('date')]
+    last = max((x['date'] for x in sales), default='')
+    floor = max(last, f'{dt.date.today().year - 8}-01-01')
+    hits = [x for x in pm if (x.get('date') or '') >= floor and RENO_WORDS.search(x.get('what') or '')]
+    if not hits:
+        return None
+    hits.sort(key=lambda x: x['date'], reverse=True)
+    cost = sum(float(x.get('cost') or 0) for x in hits)
+    return dict(n=len(hits), since=last or None, latest=hits[0]['date'], what=(hits[0].get('what') or '')[:110].strip(), reported_cost=cost)
+
+
+def story_lean(sub, units, arv=None):
+    """Measured lean of the worth number on flips with this unit count and county story count (scripts/studies.py stories).
+    Returned only when that group has 15 or more flips and leans 5% or more: a note beside the number, never a change to it."""
+    k = (sub or {}).get('stories_county')
+    if not k or not units:
+        return None
+    T = load('facts.json')['DEF'].get('story_lean') or {}
+    g = 'under2' if k < 2 else '2' if k == 2 else '3plus'
+    d, base = T.get(f'{int(units)}:{g}'), T.get(f'{int(units)}:2')
+    if not d or d['n'] < 15 or abs(d['lean']) < 5:
+        return None
+    out = dict(d, units=int(units), stories=sub.get('stories_county_text') or f'{k:g} story',
+               group={'under2': 'under 2 stories', '3plus': '3 stories or more', '2': '2 stories'}[g], two_story=base)
+    if arv:
+        out['arv_at_lean'] = round(arv / (1 + d['lean'] / 100), -3)
+    return out
+
+
+def story_text(sl):
+    if not sl:
+        return ''
+    hi = sl['lean'] > 0
+    t = (f"**Story count:** the county records this as a {sl['stories']} building. On the {sl['n']} renovated {sl['units']}-unit flips "
+         f"the county records at {sl['group']}, this method ran a middle {abs(sl['lean']):g}% {'high' if hi else 'low'} "
+         f"(typical miss {sl['miss']:g}%)")
+    if sl.get('two_story'):
+        b = sl['two_story']
+        t += f"; on the {b['n']} recorded at 2 stories it ran {abs(b['lean']):g}% {'high' if b['lean'] > 0 else 'low'}"
+    t += f". Read the worth number as more likely {'high' if hi else 'low'} than {'low' if hi else 'high'}"
+    if sl.get('arv_at_lean'):
+        t += f": at that lean it is about {usd(sl['arv_at_lean'])}"
+    return t + f". {sl['n']} buildings is a small sample, so the number itself is not changed. Estimate (measured: scripts/studies.py stories)"
+
+
 def accuracy_text(e):
     """The tested accuracy line. Uses the held-out test when the sales file has one."""
     bt = load('comps.json')['meta'].get('backtest', {})
@@ -953,6 +1148,19 @@ def report(S, e, sub=None):
       + (f"creates {usd(vc)} of value ({vc / y['arv'] * 100:.0f}% of worth)" if vc > 0 else f"destroys {usd(-vc)} of value")
       + f". Kept each month after the mortgage: {usd(y['keep'])}, with "
       + (f"{usd(y['cash'])} coming back out at the refinance." if y['cash'] >= 0 else f"{usd(-y['cash'])} of cash left in the deal."))
+    wa = with_all_comps(S, e)
+    if wa and wa['result'] != kind:
+        w('')
+        w(f"**That is with {e['dropped']['n']} comp{'s' if e['dropped']['n'] != 1 else ''} left out. With every comp in, the check result is: "
+          f"{wa['sentence']}** (worth {usd(wa['arv'])}, value created {usd(wa['value_created'])}). The two results differ, so the answer "
+          'depends on whether leaving those sales out is justified by the records. Until it is, the result with every comp in stands.')
+    sl = smaller_loan(S, y)
+    if sl:
+        w('')
+        w(f"At the full loan of {usd(y['loan'])} the building loses {usd(-y['keep'])} a month. The biggest loan the rent carries at "
+          f"break-even is about {usd(round(sl['loan'], -3))} ({sl['pct_of_worth']:.0f}% of worth). With that loan "
+          + (f"{usd(sl['cash'])} still comes back out at the refinance" if sl['cash'] >= 0 else f"{usd(-sl['cash'])} of cash stays in the deal")
+          + ' and the monthly cash is zero. Estimate.')
     if y['keep'] > 0 and vc < .15 * y['arv'] and y['cash'] < 0:
         w('')
         w(f"The monthly number looks fine only because {usd(-y['cash'])} of cash stays in the building. That cash is the price of the "
@@ -991,10 +1199,32 @@ def report(S, e, sub=None):
         w(f"Worth after rehab was entered by hand ({usd(S['arv'])}). " + (f"The county sales method gives {usd(e['arv'])}." if e and e.get('arv') else ''))
     else:
         w(basis_text(e) + '.')
+        dr = e.get('dropped')
+        if dr is not None:
+            w('')
+            if dr['n']:
+                w(f"**Left out at your request ({dr['n']}):** " + '; '.join(dr['names']) + f". With every comp in, the worth number is "
+                  f"{usd(dr['arv_with_all']) if dr['arv_with_all'] else 'not available'}; with these left out it is {usd(e['arv']) if e.get('arv') else 'not available'}. "
+                  'Tested on 153 resales the method had not seen: leaving out newer buildings as a rule gives about the same accuracy '
+                  '(typical miss 11.0% against 11.2%, 80% against 82% within 25%), so it is a judgment call per building, not a fix.')
+                if dr['weaker']:
+                    w('')
+                    w(f"**Weaker basis after leaving them out:** fewer than 3 renovated resales are left {' and '.join(dr['weaker'])}, so that "
+                      'part of the number now comes from the top-quarter line of all sales there (or drops out), not from renovated resales. '
+                      'Treat the new worth number as less reliable than the one with every comp in, and do not let a result '
+                      'that got better only because comps were removed stand as the answer.')
+            else:
+                w('**Nothing was left out:** no comp behind this number matched what you asked to drop.')
     acc = accuracy_text(e)
     if acc:
         w('')
         w(acc)
+    slt = story_text(story_lean(sub, S.get('units'), y.get('arv'))) if e else ''
+    if slt:
+        w('')
+        w(slt)
+        S['unverified'].append(slt.split('. Read the worth')[0].replace('**Story count:** ', 'Story count: ') + '. The worth number may be '
+                               + ('high' if 'more likely high' in slt else 'low') + ' for that reason: walk the closest comps.')
     if y.get('income_value'):
         iv = y['income_value']
         say = ('agrees with the comps' if .85 * y['arv'] <= iv <= 1.15 * y['arv'] else
@@ -1076,7 +1306,10 @@ def report(S, e, sub=None):
                 rng = f" (likely {usd(it['low'])} to {usd(it['high'])})" if it.get('low') else ''
                 w(f"| {it['name']}: {'; '.join(it['violations'])[:160]} | {usd(it['cost'])}{rng} | {it['tag']}: {it['basis']} |")
             w(f"| **Total** | **{usd(vi['total'])}** | "
-              + ('added to the rehab below' if S.get('viol_add') else 'NOT added: a total rehab budget was entered, so make sure it covers these') + ' |')
+              + ('added to the rehab below' if S.get('viol_add')
+                 else 'nothing here has a public price, so the rehab below does NOT include this work: get a bid' if not vi['total']
+                 else 'NOT added: a total rehab budget was entered, so make sure it covers these' if S.get('rehab_total') is not None
+                 else 'NOT added (left out with --no-violation-costs)') + ' |')
             for it in vi['items']:
                 for n in it['notes'][:2]:
                     w(f"- Inspector, {it['name'].lower()}: {n}")
@@ -1087,27 +1320,48 @@ def report(S, e, sub=None):
         for n in S.get('notes', []):
             w(f'- NOTE: {n}')
     w('')
+    tm = S.get('team') or {}
+
+    def TG(keys, fallback):
+        """The basis tag for an input: the team's number when one is in effect, else the public default's tag."""
+        hit = [k for k in keys if k in tm]
+        return E('team number: ' + tm[hit[0]]) if hit else fallback
+    if tm:
+        w(f"Team numbers in effect ({len(tm)}): " + '; '.join(f"{k} ({v})" for k, v in tm.items())
+          + '. They replace the public defaults. See them with `deal.py team`, remove one with `deal.py team clear NAME`.')
+        w('')
     w('## Money in')
     w('| | | Basis |')
     w('|---|---:|---|')
     w(f"| Purchase price | {usd(y['price'])} | {U('entered: the asking or offer price')} |")
-    w(f"| Buy closing costs ({S['close']:g}%) | {usd(y['buy_closing'])} | {E('sourced default') if not S.get('set', {}).get('close') else U('entered')} |")
+    w(f"| Buy closing costs ({S['close']:g}%) | {usd(y['buy_closing'])} | {TG(['close'], E('sourced default')) if not S.get('set', {}).get('close') else U('entered')} |")
     if S.get('rehab_total') is not None:
         w(f"| Rehab (entered) | {usd(y['rehab'])} | {U('a budget, not a bid')} |")
     else:
         w(f"| Rehab ({S['tier']}: ${S['psf']:g}/sq ft × {S['sf']:,.0f} sq ft + {S['cont']:g}% cushion) | {usd(y['rehab_base'])} | "
-          f"{E('placeholder until a contractor walks it')} |")
+          f"{TG(['psf'], E('placeholder until a contractor walks it')) + ('. Still not a bid for this building' if 'psf' in tm else '')} |")
         if S.get('viol_add'):
             w(f"| Open violations (priced above) | {usd(S['viol_add'])} | {E('city permits')} |")
     tn = (f"today's tax {usd(y['hold_tax'])}/yr" if S.get('tax_now') is not None else 'taxes')
-    w(f"| Holding costs ({S['hold']:g} months: {S['hm']:g}% short-term loan, {tn}, insurance, utilities) | {usd(y['holding'])} | {E()} |")
+    w(f"| Holding costs ({S['hold']:g} months: {S['hm']:g}% short-term loan, {tn}, insurance, utilities) | {usd(y['holding'])} | {TG(['hm', 'hold'], E())} |")
     w(f"| **All in** | **{usd(y['all_in'])}** | {E()} |")
+    rp = load('facts.json')['DEF'].get('rehab_permits')
+    if rp:
+        r0 = y['rehab']
+        where = ('below 9 in 10 of them' if r0 < rp['p10'] else 'in the lowest quarter of them' if r0 < rp['p25'] else
+                 'below the middle of them' if r0 < rp['med'] else 'above the middle of them' if r0 <= rp['p75'] else
+                 'in the top quarter of them' if r0 <= rp['p90'] else 'above 9 in 10 of them')
+        w('')
+        w(f"Rehab for scale: on {rp['n']} city permits since {rp['since'][:4]} for interior renovation of a 2 or 3 unit building, owners "
+          f"reported a middle cost of {usd(rp['med'])} (middle half {usd(rp['p25'])} to {usd(rp['p75'])}; 1 in 10 above {usd(rp['p90'])}). "
+          f"The {usd(r0)} used here is {where}. Owners report these figures themselves and they tend to run low, and a permit can cover "
+          f"part of a building: a yardstick, not a price. {E('City of Chicago permits: scripts/studies.py rehab')}")
     w('')
     w('## Refinance')
     w('| | | Basis |')
     w('|---|---:|---|')
-    w(f"| New loan ({S['ltv']:g}% of worth" + (', cut down by the lender\'s income test' if y['dscr_capped'] else '') + f") | {usd(y['loan'])} | {E('lender terms are defaults: get a quote')} |")
-    w(f"| Refinance costs ({S['rc']:g}%) | {usd(y['loan'] * S['rc'] / 100)} | {E('sourced default')} |")
+    w(f"| New loan ({S['ltv']:g}% of worth" + (', cut down by the lender\'s income test' if y['dscr_capped'] else '') + f") | {usd(y['loan'])} | {TG(['ltv'], E('lender terms are defaults: get a quote'))} |")
+    w(f"| Refinance costs ({S['rc']:g}%) | {usd(y['loan'] * S['rc'] / 100)} | {TG(['rc'], E('sourced default'))} |")
     w(f"| {'Cash back out' if y['cash'] >= 0 else 'Cash left in the deal'} | {usd(abs(y['cash']))} | {E()} |")
     w(f"| Lender coverage ratio (rent ÷ loan payment + taxes + insurance; lender wants {S['dmin']:g}+) | {y['lender_dscr']:.2f} | {E()} |")
     w('')
@@ -1119,9 +1373,9 @@ def report(S, e, sub=None):
                 V('HUD FY2027 Fair Market Rent') + '; the rent CHA will approve for this address is Unverified' if S['basis'] == 's8' else
                 E('Zillow area rent scaled by bedrooms'))
     w(f"| Rent ({beds}) | {usd(y['rent_month'])} | {rent_tag} |")
-    w(f"| Empty units ({S['vac']:g}%) | {usd(-y['vacancy'] / 12)} | {E('sourced default')} |")
-    w(f"| Management ({S['mgmt']:g}%) | {usd(-y['management'] / 12)} | {E('sourced default')} |")
-    w(f"| Repairs ({S['mnt']:g}%) + big-ticket reserve ({S['capex']:g}%) | {usd(-(y['repairs'] + y['reserve']) / 12)} | {E('sourced default')} |")
+    w(f"| Empty units ({S['vac']:g}%) | {usd(-y['vacancy'] / 12)} | {TG(['vac'], E('sourced default'))} |")
+    w(f"| Management ({S['mgmt']:g}%) | {usd(-y['management'] / 12)} | {TG(['mgmt'], E('sourced default'))} |")
+    w(f"| Repairs ({S['mnt']:g}%) + big-ticket reserve ({S['capex']:g}%) | {usd(-(y['repairs'] + y['reserve']) / 12)} | {TG(['mnt', 'capex'], E('sourced default'))} |")
     w(f"| Property tax after the next reassessment ({S['tax']:g}% of worth = {usd(y['tax_full'])} a year) | {usd(-y['tax_full'] / 12)} | "
       f"{E('assessment level measured on county sales')} |")
     w(f"| Insurance ({usd(y['insurance'])} a year) | {usd(-y['insurance'] / 12)} | "
@@ -1129,7 +1383,7 @@ def report(S, e, sub=None):
     w(f"| Water, sewer, garbage (owner pays) | {usd(-y['water'] / 12)} | {E('city rates × default use')} |")
     w(f"| Common electric and other | {usd(-y['other'] / 12)} | {E('default')} |")
     w(f"| **Income after costs** | **{usd(y['noi'] / 12)}** | {E()} |")
-    w(f"| Mortgage ({y['rate']:g}%, {S['term']:g} years) | {usd(-y['mortgage_year'] / 12)} | {E('default rate: get a quote')} |")
+    w(f"| Mortgage ({y['rate']:g}%, {S['term']:g} years) | {usd(-y['mortgage_year'] / 12)} | {TG(['rate', 'term'], E('default rate: get a quote'))} |")
     w(f"| **Kept each month** | **{usd(y['keep'])}** | {E()} |")
     w('')
     w(f"Rents come from: {S['rent_source']}.")
@@ -1183,6 +1437,32 @@ def report(S, e, sub=None):
 
 # ---------------------------------------------------------------- commands
 
+def missing_basics(sub, units, sf):
+    """The county record lacks the unit count or the size: say what the other records show and what to pass."""
+    sz, fp = sub.get('size') or {}, sub.get('footprint') or {}
+    L = [f"Cannot run the numbers for {sub.get('address') or sub.get('pin')}: the Cook County record has no "
+         + ' and no '.join(x for x, v in (('unit count', units), ('building size', sf)) if not v) + '.',
+         'What the other records show (none of them settles it):']
+    if sub.get('assessor_class'):
+        L.append(f"  - Assessor class {sub['assessor_class']}" + (' (apartment building, 2 to 6 units)' if sub['assessor_class'] == '211' else ''))
+    if sub.get('bldg_sf'):
+        L.append(f"  - County living area: {sub['bldg_sf']:,.0f} sq ft, {sub.get('stories_county_text') or 'stories not recorded'}, "
+                 f"{sub.get('beds_total') or 0:g} bedrooms, {sub.get('full_baths') or 0:g} full baths")
+    if fp.get('units_city'):
+        L.append(f"  - City footprint file: {fp['units_city']} unit(s)" + (f", {fp['stories_city']:g} stories" if fp.get('stories_city') else ''))
+    if sz.get('permit_units'):
+        L.append(f"  - City permit {sz['permit_units']['date']}: \"{sz['permit_units']['quote']}\"")
+    for r in sz.get('rows', []):
+        if r.get('tag') == 'Estimate':
+            L.append(f"  - {r['source']}: about {r['sf']:,.0f} sq ft")
+    if sub.get('zoning'):
+        L.append(f"  - Zoning {sub['zoning']}: {zoning_note(sub['zoning'])}")
+    L.append('Get the unit count and size from the listing or a walkthrough, then add: '
+             + ' '.join(x for x, v in (('--units N', units), ('--sf N', sf)) if not v)
+             + '. They will be tagged Unverified in the report.')
+    return '\n'.join(L)
+
+
 def cmd_check(a):
     target = a.address
     zipc = a.zip
@@ -1200,7 +1480,7 @@ def cmd_check(a):
         raise SystemExit(f'County lookup failed ({e}). No internet here? Use: deal.py run --zip ZIP --units N --sf N --price N')
     if a.lookup_only:
         e = estimate_arv(sub['units'], sub['lat'], sub['lon'], sub['community_area'], excl_pin=sub['pin'], method=a.method,
-                         sf=sub.get('bldg_sf'))
+                         sf=sub.get('bldg_sf'), drop=make_drop(a.drop_comps, sub.get('year_built')))
         if a.json:
             sub['worth_after_rehab'] = {k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk not in ('sales', 'flips')}) for k, v in e.items()}
             sub['violations_priced'] = price_violations(sub.get('city'), (sub.get('footprint') or {}).get('area'))
@@ -1213,7 +1493,7 @@ def cmd_check(a):
     units = a.units or sub['units']
     sf = a.sf or sub['bldg_sf']
     if not units or not sf:
-        raise SystemExit('The county record has no unit count or building size for this parcel. Add --units N --sf N.\n' + json.dumps(sub, indent=1))
+        raise SystemExit(missing_basics(sub, units, sf))
     if a.price is None:
         raise SystemExit('Add --price N (the purchase or list price).')
     check_inputs(a, units, sf)
@@ -1239,7 +1519,8 @@ def cmd_check(a):
         unv.append('The last recorded transfer was for almost nothing: a transfer between related parties, not a market sale.')
     if not sub['sale_history']:
         unv.append('No sale on record since the county file starts: nothing shows what the seller paid.')
-    e = estimate_arv(units, sub['lat'], sub['lon'], sub['community_area'], excl_pin=sub['pin'], method=a.method, sf=sf)
+    e = estimate_arv(units, sub['lat'], sub['lon'], sub['community_area'], excl_pin=sub['pin'], method=a.method, sf=sf,
+                     drop=make_drop(a.drop_comps, sub.get('year_built')))
     if units > 4:
         sub['notes'].append('The sales data covers 2-4 unit buildings, so 4-unit sales were used for the worth number.')
     finish(a, units, sf, sub['community_area'], e, sub, unverified=unv)
@@ -1262,7 +1543,7 @@ def cmd_run(a):
     check_inputs(a, a.units, a.sf)
     if a.units > 4:
         notes.append('The sales data covers 2-4 unit buildings, so 4-unit sales were used for the worth number.')
-    e = estimate_arv(a.units, area=area, method='area', sf=a.sf)
+    e = estimate_arv(a.units, area=area, method='area', sf=a.sf, drop=make_drop(a.drop_comps))
     finish(a, a.units, a.sf, title(area), e, None, notes,
            unverified=['Units, size and condition were typed in: nothing about this building was checked against county or city records. '
                        'Run `check` with the address when there is internet.'])
@@ -1291,6 +1572,25 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
         S['warnings'].append('a rent of $0 or less is in the inputs.')
     if y['loan'] <= 0:
         S['warnings'].append('no refinance loan fits these rents: taxes and insurance alone use up the rent the lender counts.')
+    rs = renovated_since_sale(sub)
+    if rs:
+        S['warnings'].append(f"city permits show interior renovation work since the last sale ({rs['latest']}: {rs['what']}"
+                             + (f"; reported cost {usd(rs['reported_cost'])}" + (f" across {rs['n']} permits" if rs['n'] > 1 else '')
+                                if rs['reported_cost'] else '')
+                             + '). It may already be renovated, or part way through. Look at the listing photos: if it is renovated, '
+                             'the asking price and the days on the market are the evidence of what it is worth as it stands, and '
+                             'the worth number here (what renovated buildings like the comps resell for) is only upside if this '
+                             'building can be made like them. Ask why it has not sold at this price.')
+    danger = [f"{v['date']} {v['what']}" for v in ((sub or {}).get('city') or {}).get('violations_open_list', [])
+              if re.search(DANGER, (v.get('what') or '').upper())]
+    if danger:
+        light = a.rehab_total is None and a.rehab_psf is None and (a.rehab or load('facts.json')['DEF']['start']['tier']) != 'gut'
+        S['warnings'].append('city inspectors have cited this as a vacant or dangerous building (' + '; '.join(danger[:3])
+                             + ('; and %d more' % (len(danger) - 3) if len(danger) > 3 else '') + '). That usually means a gut rehab '
+                             'and often a demolition case in court. '
+                             + ('The rehab level used here is too light until someone has been inside: run it with --rehab gut. ' if light else '')
+                             + 'Ask for the court case number and the latest order before anything else.')
+        S.setdefault('danger', danger)
     # the same deal at every size the records suggest, so a wrong size cannot hide
     S['size_cases'] = []
     sz = (sub or {}).get('size') or {}
@@ -1300,7 +1600,7 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
             if any(abs(x / z['sf'] - 1) < .05 for z in S['size_cases']):
                 continue
             e2 = estimate_arv(units, (sub or {}).get('lat'), (sub or {}).get('lon'), area, excl_pin=(sub or {}).get('pin'),
-                              method=e.get('method') or 'area', sf=x)
+                              method=e.get('method') or 'area', sf=x, drop=make_drop(a.drop_comps, (sub or {}).get('year_built')))
             S2 = dict(S, sf=x, arv=e2['arv'] or arv)
             if S['ins_auto']:
                 S2['ins'] = max(load('facts.json')['DEF']['ins_min'], load('facts.json')['DEF']['ins_psf'] * x)
@@ -1313,6 +1613,10 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
         kind, line = verdict(S, y, worst)
         wn, cap = worth_needed(S)
         print(json.dumps(dict(check=dict(result=kind, sentence=line, value_created=y['value_created'], worth_needed_all_cash_back=wn,
+                                         break_even_loan=smaller_loan(S, y), with_all_comps=with_all_comps(S, e),
+                                         comp_quality=comp_quality(e, S.get('sf'), (sub or {}).get('year_built')) if e else None,
+                                         story_lean=story_lean(sub, S.get('units'), y.get('arv')) if e else None,
+                                         renovated_since_sale=renovated_since_sale(sub),
                                          loan_cap_if_none=cap, investor_buys=investor_buys(e), warnings=S['warnings'],
                                          unverified=S['unverified']),
                               inputs=S, result=y, worth_basis={k: strip(v) for k, v in e.items()},
@@ -1322,6 +1626,245 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
     else:
         print(report(S, e, sub))
     return S
+
+
+RANK = {'ok': 'Works', 'ok-fragile': 'Works, fragile', 'ok-smaller-loan': 'Works with a smaller loan', 'thin': 'Thin', 'no': 'Does not work'}
+
+
+def read_listings(path):
+    """address | zip | price per line (or commas / tabs), or a JSON list of {address, zip, price}."""
+    text = open(path).read()
+    if text.lstrip()[:1] in '[{':
+        d = json.loads(text)
+        rows = d['listings'] if isinstance(d, dict) else d
+        return [dict(address=r['address'], zip=str(r.get('zip') or ''), price=float(r['price'])) for r in rows]
+    rows = []
+    for line in text.splitlines():
+        line = line.split('#')[0].strip()
+        m = re.match(r'^(.+?)[\s,|]+(\d{5})[\s,|]+\$?\s*([\d,]+(?:\.\d+)?)\s*$', line)     # address, ZIP, price
+        if m and not m.group(1).lower().startswith('undisclosed'):
+            rows.append(dict(address=m.group(1).strip(' ,|'), zip=m.group(2), price=float(m.group(3).replace(',', ''))))
+    return rows
+
+
+def screen_one(row, rehab=None, quick=True):
+    """One listing through `check`, numbers only. quick = county record only (no city violations, permits or footprint)."""
+    global QUICK
+    argv = ['check', row['address'], row['zip'], '--price', str(row['price']), '--json'] + (['--rehab', rehab] if rehab else [])
+    buf, QUICK = io.StringIO(), quick
+    try:
+        with contextlib.redirect_stdout(buf):
+            main(argv)
+        d = json.loads(buf.getvalue())
+    except SystemExit as e:
+        return dict(row, error=str(e).split('\n')[0][:220])
+    except Exception as e:        # a portal that will not answer should cost one row, not the whole screen
+        return dict(row, error=f'{type(e).__name__}: {e}'[:220])
+    finally:
+        QUICK = False
+    r, c, sub, S = d['result'], d['check'], d['subject'] or {}, d['inputs']
+    q, ib, viol = c.get('comp_quality') or {}, c.get('investor_buys') or {}, S.get('viol') or {}
+    flags = []
+    if not q.get('from_flips'):
+        flags.append('worth from the top-quarter line, fewer than 3 renovated flips nearby')
+    elif q.get('flips') and (q['newer_building'] + q['size_off']) * 2 > q['flips']:
+        flags.append(f"{q['newer_building']} of {q['flips']} flips are newer buildings, {q['size_off']} a very different size")
+    if (sub.get('size') or {}).get('flags'):
+        flags.append('records disagree on size or stories')
+    sl = c.get('story_lean')
+    if sl:
+        flags.append(f"county records {sl['stories'].lower()}: the worth number ran {abs(sl['lean']):g}% "
+                     f"{'high' if sl['lean'] > 0 else 'low'} on {sl['n']} such flips")
+    if c.get('renovated_since_sale'):
+        flags.append(f"renovation permits since the last sale ({c['renovated_since_sale']['latest'][:4]}): may already be renovated, "
+                     'so the asking price is the evidence of worth')
+    if S.get('danger'):
+        flags.append('cited as vacant or dangerous')
+    if viol.get('n_open'):
+        flags.append(f"{viol['n_open']} open violations" + (f" ({usd(viol['total'])} priced)" if viol.get('total') else ' (none priceable)'))
+    if ib.get('median') and row['price'] > 1.5 * ib['median']:
+        flags.append(f"price is {row['price'] / ib['median']:.1f}x what investors paid for the comps")
+    if r['arv'] > 2.5 * row['price']:
+        flags.append('priced under 40% of the worth number: on the open market that usually means it needs far more than '
+                     f"the {S['tier']} rehab assumed (see the gut column), the unit count is wrong, or the building is not like "
+                     'the comps (smaller, one story, a rear building, a legal problem)')
+    F = load('facts.json')['DEF']
+    yg = calc(dict(S, tier='gut', rehab_total=None, psf=(team().get('rehab_gut') or {}).get('value', F['rehab']['gut'])))
+    flags += [n for n in sub.get('notes', []) if 'records this address as' in n or 'Several parcels' in n or '4-unit sales were used' in n]
+    return dict(row, address=sub.get('address') or row['address'], pin=sub.get('pin'), area=sub.get('community_area'), units=S['units'], sf=S['sf'],
+                year_built=sub.get('year_built'), result=c['result'], arv=r['arv'], all_in=r['all_in'], value_created=r['value_created'],
+                value_pct=r['value_created'] / r['arv'] * 100 if r['arv'] else 0, keep=r['keep'], cash=r['cash'], rehab=r['rehab'],
+                break_even=c.get('break_even_loan'), investor_median=ib.get('median'), flags=flags, full=not quick,
+                value_gut=yg['value_created'], value_gut_pct=yg['value_created'] / yg['arv'] * 100 if yg['arv'] else 0)
+
+
+def cmd_screen(a):
+    """Rank many listings by value created as a share of worth. Every row gets the same assumptions, so it is a
+    screen, not an answer: the short list still needs the full check with each listing's real facts."""
+    if a.save and ROOT not in Path(a.save).resolve().parents:
+        raise SystemExit(f'--save writes only inside the skill folder ({ROOT}). Give a path there, or use --json and redirect it yourself.')
+    rows = read_listings(a.file)
+    if a.zips:
+        keep = set(re.findall(r'\d{5}', a.zips))
+        rows = [r for r in rows if r['zip'] in keep]
+    if a.max_price:
+        rows = [r for r in rows if r['price'] <= a.max_price]
+    if not rows:
+        raise SystemExit('No listings read. One per line: address | zip | price')
+    # progress is saved after every row, so a slow or dropped portal never costs the rows already done
+    today = dt.date.today().isoformat()
+    sig = f"{a.rehab or ''}|{json.dumps(team(), sort_keys=True)}|{load('comps.json')['meta'].get('built')}"
+    prog = dict(date=today, sig=sig, quick={}, full={})
+    out_path = Path(a.save).resolve() if a.save else None
+    if out_path and out_path.exists():
+        try:
+            old = json.loads(out_path.read_text())
+            if old.get('date') == today and old.get('sig') == sig:
+                prog['quick'], prog['full'] = old.get('quick', {}), old.get('full', {})
+                print(f"  resuming: {len(prog['quick'])} rows already screened today, {len(prog['full'])} already checked in full", file=sys.stderr)
+        except ValueError:
+            pass
+    temporary = lambda r: bool(r.get('error')) and not re.search('no unit count|no parcel recorded|No City of Chicago address|Not enough nearby sales|is not a', r['error'])
+
+    def one(r, quick):
+        k, bucket = f"{r['address']}|{r['zip']}|{r['price']:.0f}", prog['quick' if quick else 'full']
+        if k not in bucket or temporary(bucket[k]):        # a row that failed on the network is tried again on a resume
+            bucket[k] = screen_one(dict(address=r['address'], zip=r['zip'], price=r['price']), a.rehab, quick=quick)
+            if out_path:
+                out_path.write_text(json.dumps(prog))
+        return bucket[k]
+    out = []
+    for i, r in enumerate(rows):
+        out.append(dict(one(r, True), asked=r['address']))
+        print(f"  quick pass {i + 1}/{len(rows)}: {r['address']}", file=sys.stderr, flush=True)
+    good = sorted((r for r in out if not r.get('error') and r['result'] != 'no'), key=lambda r: -r['value_pct'])
+    top = []
+    for i, r in enumerate(good[:a.top]):
+        full = one(dict(address=r['asked'], zip=r['zip'], price=r['price']), False)
+        top.append(full if not full.get('error') else dict(r, flags=r['flags'] + ['full check failed: ' + full['error']]))
+        print(f"  full check {i + 1}/{min(a.top, len(good))}: {r['address']}", file=sys.stderr, flush=True)
+    ranked = sorted((r for r in top if r['result'] != 'no'), key=lambda r: -r['value_pct'])
+    dropped = [r for r in top if r['result'] == 'no']
+    rest = good[a.top:]
+    full = dict(ranked=ranked, dropped_after_full_check=dropped, not_checked_in_full=rest,
+                does_not_work=[r for r in out if not r.get('error') and r['result'] == 'no'],
+                could_not_screen=[r for r in out if r.get('error')])
+    if out_path:
+        out_path.write_text(json.dumps(dict(prog, result=full), indent=1))
+    if a.json:
+        print(json.dumps(full, indent=1))
+        return
+    F = load('facts.json')['DEF']
+    tier = a.rehab or F['start']['tier']
+    C = load('comps.json')['meta']
+    w = print
+    w(f"# Listing screen: {len(rows)} listings")
+    w('')
+    n_no = sum(1 for r in out if not r.get('error') and r['result'] == 'no') + len(dropped)
+    w(f"**{len(ranked)} of the {len(top)} checked in full still pass.** Of all {len(rows)}: {n_no} do not work at list price, "
+      f"{len(rest)} passed the quick pass but ranked below the top {a.top}, and {sum(1 for r in out if r.get('error'))} could not be screened "
+      '(reasons at the end).')
+    w('')
+    w(f"Every row uses the same assumptions: list price as the purchase price, a {tier} rehab at ${F['rehab'][tier]} a sq ft on the county's "
+      'size, Section 8 rents for a guessed bedroom mix, and the default loan. Ranked by value created as a share of worth, which is the '
+      'room for being wrong. **This is a screen, not an answer and not a recommendation:** the next step for any row is the full check with '
+      "the listing's real unit mix, condition and a walk-through. Basis of every number: Estimate, from county sales "
+      f"({C['window']}) and county and city records.")
+    w('')
+    w(f'| # | Listing | Price | County record | Worth after rehab | All in | Value created | Same, at a gut rehab | Kept each month | Cash at refinance | Check result | Look at first |')
+    w('|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|')
+    for i, r in enumerate(ranked):
+        be = r.get('break_even')
+        cash = (f"{usd(r['cash'])} back" if r['cash'] >= 0 else f"{usd(-r['cash'])} left in")
+        if be:
+            cash += f" (at a break-even loan: {usd(be['cash']) + ' back' if be['cash'] >= 0 else usd(-be['cash']) + ' left in'})"
+        w(f"| {i + 1} | {r['address']}, {r['zip']} ({r['area']}) | {usd(r['price'])} | {r['units']} units, {r['sf']:,.0f} sq ft"
+          + (f", built {r['year_built']}" if r.get('year_built') else '') + f" | {usd(r['arv'])} | {usd(r['all_in'])} | "
+          f"{usd(r['value_created'])} ({r['value_pct']:.0f}%) | {usd(r['value_gut'])} ({r['value_gut_pct']:.0f}%) | {usd(r['keep'])} | {cash} | "
+          f"{RANK[r['result']]} | {'; '.join(r['flags']) or 'nothing flagged'} |")
+    if dropped:
+        w('')
+        w('Dropped after the full check (the priced violations or the city records turned the result): '
+          + '; '.join(f"{r['address']} ({usd(r['price'])})" for r in dropped) + '.')
+    if rest:
+        w('')
+        w(f"Passed the quick pass, not checked in full ({len(rest)}): "
+          + '; '.join(f"{r['address']} {usd(r['price'])}, {r['value_pct']:.0f}%" for r in rest[:25]) + ('; ...' if len(rest) > 25 else '') + '.')
+    errs = collections.Counter()
+    for r in out:
+        if r.get('error'):
+            e = r['error']
+            errs['the county record has no unit count (get it from the listing, then run check with --units)' if 'has no unit count' in e
+                 else 'no parcel recorded at that address (use the PIN)' if 'no parcel recorded' in e or 'No City of Chicago address match' in e
+                 else 'too few nearby sales for a worth number' if 'Not enough nearby sales' in e else e[:80]] += 1
+    if errs:
+        w('')
+        w('Could not be screened: ' + '; '.join(f'{n} {k}' for k, n in errs.most_common()) + '.')
+    w('')
+    w('How to read it: a high value-created share with a flag beside it is a lead to check, not a find. The gut column is the same '
+      f"building if it needs everything new behind the walls (${(team().get('rehab_gut') or {}).get('value', F['rehab']['gut']):g} a sq ft): a row that still "
+      'creates 15% or more there has room for a bad surprise; a row that goes negative there depends on the building being in decent shape. '
+      "Cheap listings are usually cheap for a reason the records do not show. Open every row's closest sales before trusting its worth number.")
+
+
+def cmd_team(a):
+    """Show, set or clear the team's own numbers (data/team.json)."""
+    p = DATA / 'team.json'
+    d = json.loads(p.read_text()) if p.exists() else {}
+    nums = d.setdefault('numbers', {})
+    F = load('facts.json')['DEF']
+
+    def public(k):
+        return F['rehab'][k[6:]] if k.startswith('rehab_') else F['start'].get(k, F.get(k))
+    if a.action == 'set':
+        if not a.name or a.value is None:
+            raise SystemExit('Use: deal.py team set NAME VALUE --who "who said it" [--note "context"]. Names: deal.py team names')
+        if a.name not in TEAM_KEYS:
+            raise SystemExit(f'"{a.name}" is not a number the tool takes. Names: ' + ', '.join(TEAM_KEYS))
+        if a.name in TEAM_TEXT:
+            if a.value not in TEAM_TEXT[a.name]:
+                raise SystemExit(f'{a.name} must be one of: ' + ', '.join(TEAM_TEXT[a.name]))
+            val = a.value
+        else:
+            try:
+                val = float(a.value.replace('$', '').replace(',', '').replace('%', ''))
+            except ValueError:
+                raise SystemExit(f'"{a.value}" is not a number. Example: deal.py team set rate 7.5 --who "Arpan"')
+            if val < 0 or (a.name in ('ltv', 'vac', 'mgmt', 'mnt', 'capex', 'close', 'rc', 'cont') and val > 100):
+                raise SystemExit(f'{val:g} cannot be right for {a.name} ({TEAM_KEYS[a.name]}).')
+            if 0 < val < 1 and a.name in ('ltv', 'vac', 'mgmt', 'rate', 'hm'):
+                raise SystemExit(f'{a.name} is a percent: write {val * 100:g}, not {val:g}.')
+        nums[a.name] = dict(value=val, who=a.who or '', when=dt.date.today().isoformat(), note=a.note or '')
+        d['_how'] = ('Numbers the team gave. Each replaces the public default in every run and the report names who gave it. '
+                     'Written by: deal.py team set NAME VALUE --who "..." . Remove one: deal.py team clear NAME.')
+        p.write_text(json.dumps(d, indent=1) + '\n')
+        print(f"Saved: {a.name} = {val if isinstance(val, str) else format(val, 'g')} ({TEAM_KEYS[a.name]}), from {a.who or 'no name given'}. "
+              f"The public default was {public(a.name)}. Every run now uses it; the report tags it as a team number.")
+        return
+    if a.action == 'clear':
+        if a.name and a.name not in nums:
+            raise SystemExit(f'No team number named "{a.name}" is saved. See: deal.py team')
+        gone = [a.name] if a.name else list(nums)
+        for k in gone:
+            nums.pop(k, None)
+        if nums:
+            p.write_text(json.dumps(d, indent=1) + '\n')
+        elif p.exists():
+            p.unlink()
+        print('Cleared: ' + (', '.join(gone) or 'nothing was saved') + '. Those inputs are back to the public defaults.')
+        return
+    if a.action == 'names':
+        for k, h in TEAM_KEYS.items():
+            print(f'  {k:13} {h}  (public default: {public(k)})')
+        return
+    if not nums:
+        print('No team numbers saved: every run uses the public defaults.\n'
+              'After a meeting: deal.py team set NAME VALUE --who "Arpan" --note "what he said". Names: deal.py team names')
+        return
+    print('| Number | Team value | Public default | From | Note |\n|---|---:|---:|---|---|')
+    for k, v in nums.items():
+        val = v['value'] if isinstance(v['value'], str) else format(v['value'], 'g')
+        print(f"| {k}: {TEAM_KEYS.get(k, 'not used by the tool')} | {val} | {public(k) if k in TEAM_KEYS else ''} | {team_who(v)} | {v.get('note', '')} |")
 
 
 def cmd_comps(a):
@@ -1359,7 +1902,7 @@ def cmd_areas(a):
         print(f"{k:28s} 2-flats {seen[k][0]:4d}  3-flats {seen[k][1]:4d}  4-flats {seen[k][2]:4d}")
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
 
@@ -1386,6 +1929,9 @@ def main():
                      ('rate', 'refinance rate %'), ('term', 'loan years'), ('rc', 'refinance costs % of loan'),
                      ('dmin', 'lender minimum coverage ratio')):
             p.add_argument('--' + k.replace('_', '-'), dest=k, type=float, help=h.replace('%', '%%'))
+        p.add_argument('--drop-comps', dest='drop_comps',
+                       help='leave sales out of the worth number: "newer" (renovated resales built in the last 30 years), '
+                            'an address or part of one, or a PIN; several separated by commas')
         p.add_argument('--no-violation-costs', action='store_true', dest='no_violation_costs',
                        help='do not add priced open violations to the per-sq-ft rehab')
         p.add_argument('--json', action='store_true')
@@ -1403,6 +1949,7 @@ def main():
     l.add_argument('--pin')
     l.add_argument('--method', choices=['blend', 'mile', 'area'], default='blend')
     l.add_argument('--json', action='store_true')
+    l.add_argument('--drop-comps', dest='drop_comps')
     l.set_defaults(fn=cmd_check, lookup_only=True)
     r = sp.add_parser('run', help='deal numbers offline')
     r.add_argument('--area')
@@ -1416,7 +1963,23 @@ def main():
     k.add_argument('--json', action='store_true')
     k.set_defaults(fn=cmd_comps)
     sp.add_parser('areas', help='list areas').set_defaults(fn=cmd_areas)
-    a = ap.parse_args()
+    t = sp.add_parser('team', help="the team's own numbers: show, set NAME VALUE, clear [NAME], names")
+    t.add_argument('action', nargs='?', choices=['show', 'set', 'clear', 'names'], default='show')
+    t.add_argument('name', nargs='?')
+    t.add_argument('value', nargs='?')
+    t.add_argument('--who', help='who gave the number, e.g. "Arpan"')
+    t.add_argument('--note', help='what was said, in a few words')
+    t.set_defaults(fn=cmd_team)
+    n = sp.add_parser('screen', help='rank many listings: a fast county pass on all, the full check on the best')
+    n.add_argument('file', help='one listing per line: address | zip | price   (commas or tabs also work; # starts a comment)')
+    n.add_argument('--top', type=int, default=12, help='how many of the best rows get the full check (default 12)')
+    n.add_argument('--rehab', choices=['light', 'medium', 'full', 'gut'], help='rehab level used for every row (default medium)')
+    n.add_argument('--max-price', type=float, dest='max_price')
+    n.add_argument('--zips', help='only these ZIP codes, e.g. 60624,60612,60623')
+    n.add_argument('--json', action='store_true')
+    n.add_argument('--save', help='keep progress and every row in this JSON file (inside the skill folder); run the same command again to resume')
+    n.set_defaults(fn=cmd_screen)
+    a = ap.parse_args(argv)
     if a.cmd in ('check', 'lookup') and not (a.address or a.pin):
         ap.error('give an address, a Redfin link, or --pin')
     a.fn(a)

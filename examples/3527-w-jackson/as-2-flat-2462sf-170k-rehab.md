@@ -4,6 +4,8 @@
 
 **Check result: Does not work as entered: it loses money every month after the refinance.** Worth after rehab about $544,000, all in $488,934: the work creates $55,066 of value (10% of worth). Kept each month after the mortgage: -$556, with $115,750 of cash left in the deal.
 
+At the full loan of $380,800 the building loses $556 a month. The biggest loan the rent carries at break-even is about $301,000 (55% of worth). With that loan $193,714 of cash stays in the deal and the monthly cash is zero. Estimate.
+
 | What decides it | Number | Basis |
 |---|---:|---|
 | Value created (worth after rehab − all in) | $55,066 | Estimate (worth − all in) |
@@ -36,20 +38,20 @@ Income cross-check: yearly income after costs $25,276 at a 7.5% cap rate = $337,
 | Source | Living area | Basis |
 |---|---:|---|
 | Cook County Assessor record | 2,462 sq ft | Verified: living area above ground, recorded as "2 Story" |
-| City footprint 1,329 sq ft x 2 stories (county record) | 2,450 sq ft | Estimate: roof outline x stories x 0.92 (the usual share that is living area) |
-| City footprint 1,329 sq ft x 3 stories (city permit 2024-10-25) | 3,670 sq ft | Estimate: roof outline x stories x 0.92 (the usual share that is living area) |
+| City footprint 1,329 sq ft x 2 stories (county record) | 2,370 sq ft | Estimate: roof outline x stories x 0.89 (the usual share that is living area) |
+| City footprint 1,329 sq ft x 3 stories (city permit 2024-10-25) | 3,550 sq ft | Estimate: roof outline x stories x 0.89 (the usual share that is living area) |
 | **Used in this check** | **2,462 sq ft** | Verified (Cook County Assessor record) |
 
 Permit text (2024-10-25): "...TING MULTI-FAMILY (BASEMENT & 3 STORIES) ATTACHED RESIDENCE (OCCUPANC..."
 
 **SIZE FLAG: Sources disagree on the number of stories: county record says 2, city permit 2024-10-25 says 3. Count the floors in the listing photos or on Street View before trusting any size.**
 
-**SIZE FLAG: Size estimates run from 2,450 to 3,670 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both.**
+**SIZE FLAG: Size estimates run from 2,370 to 3,550 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both.**
 
 | If the living area is | Worth after rehab | Rehab at this level | Value created | Kept / month |
 |---:|---:|---:|---:|---:|
 | 2,462 sq ft (used) | $544,000 | $170,000 | $55,066 | -$556 |
-| 3,670 sq ft | $577,000 | $170,000 | $87,160 | -$873 |
+| 3,550 sq ft | $577,000 | $170,000 | $87,250 | -$863 |
 
 ## Open violations, priced (4 open)
 | Work | Cost | Basis |
@@ -74,6 +76,8 @@ Permit costs are what owners reported to the city, which tends to run low. Treat
 | Rehab (entered) | $170,000 | Unverified (a budget, not a bid) |
 | Holding costs (9 months: 10% short-term loan, today's tax $4,984/yr, insurance, utilities) | $40,834 | Estimate |
 | **All in** | **$488,934** | Estimate |
+
+Rehab for scale: on 786 city permits since 2025 for interior renovation of a 2 or 3 unit building, owners reported a middle cost of $125,000 (middle half $80,000 to $200,000; 1 in 10 above $350,000). The $170,000 used here is above the middle of them. Owners report these figures themselves and they tend to run low, and a permit can cover part of a building: a yardstick, not a price. Estimate (City of Chicago permits: scripts/studies.py rehab)
 
 ## Refinance
 | | | Basis |
@@ -100,7 +104,7 @@ Permit costs are what owners reported to the city, which tends to run low. Treat
 
 Rents come from: HUD Fair Market Rent for the Chicago metro (what a CHA voucher is built on).
 
-Property tax, two steps. Today's bill is about $4,984 a year (assessed value $24,000 (2026) × 3.03 state equalizer × 6.853% Chicago rate; Estimate (no exemptions counted): check the real bill by PIN at cookcountytreasurer.com). The assessment follows the sale and the rehab at the next citywide reassessment (2027, on the bill paid in 2028); in county data, Chicago 2-4 flats sold in 2023 were then assessed at a middle 95.5% of their sale price, and renovated flips resold in 2025 were still assessed at about 52% of their resale price in 2026. So until the reassessment reaches the bill, kept each month is about -$74; after it, the -$556 above.
+Property tax, two steps. Today's bill is about $4,984 a year (assessed value $24,000 (2026) × 3.03 state equalizer × 6.853% Chicago rate; Estimate (no exemptions counted): check the real bill by PIN at cookcountytreasurer.com). The assessment follows the sale and the rehab at the next citywide reassessment (2027, on the bill paid in 2028); in county data, Chicago 2-6 unit buildings sold in 2023 were then assessed at a middle 95.5% of their sale price, and renovated flips resold in 2025 were still assessed at about 52% of their resale price in 2026. So until the reassessment reaches the bill, kept each month is about -$74; after it, the -$556 above.
 
 ## What if we are wrong?
 | Case | Kept / month | Cash at refinance | Value created |
@@ -135,7 +139,7 @@ Top-quarter sales nearby ($440,000 and up; most likely renovated):
 
 ## Unverified: check these before relying on the result
 - Size: Sources disagree on the number of stories: county record says 2, city permit 2024-10-25 says 3. Count the floors in the listing photos or on Street View before trusting any size.
-- Size: Size estimates run from 2,450 to 3,670 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both.
+- Size: Size estimates run from 2,370 to 3,550 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both.
 - 4 open building-code violations: ask for the inspection report, whether there is a court case, and proof of any work already done.
 - The last recorded transfer was for almost nothing: a transfer between related parties, not a market sale.
 - Rehab cost: the total was entered. It is a budget until a contractor bids it.

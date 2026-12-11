@@ -1,6 +1,6 @@
 ---
 name: chicago-deal-check
-description: Underwrite a Chicago 2-4 unit rental building (two-flat, three-flat, four-flat) for a buy, renovate, rent and refinance plan. Gives the value the work creates (worth after rehab minus everything put in), what the building is worth after the rehab (from recorded Cook County sales and real flips nearby) and how much cash is kept each month after rent, costs and the new mortgage, with every fact tagged Verified, Estimate or Unverified, the building's size and unit count checked across county and city records, open violations priced, a what-if table and the sales behind the number. Use when the user gives a Chicago address, a Redfin or Zillow link, or a Cook County PIN and asks what it is worth after renovation (ARV), what it will cash flow or net per month, whether it is a good deal, what to offer, or asks for comps, a BRRRR or Section 8 analysis, or help with acquisitions homework on a Chicago multifamily.
+description: Underwrite a Chicago 2-4 unit rental building (two-flat, three-flat, four-flat) for a buy, renovate, rent and refinance plan. Gives the value the work creates (worth after rehab minus everything put in), what the building is worth after the rehab (from recorded Cook County sales and real flips nearby) and how much cash is kept each month after rent, costs and the new mortgage, with every fact tagged Verified, Estimate or Unverified, the building's size and unit count checked across county and city records, open violations priced, a what-if table and the sales behind the number. Use when the user gives a Chicago address, a Redfin or Zillow link, or a Cook County PIN and asks what it is worth after renovation (ARV), what it will cash flow or net per month, whether it is a good deal, what to offer, or asks for comps, a BRRRR or Section 8 analysis, to screen a list of listings for the best one, to be taught or quizzed on how the numbers work, to save what their team told them, or help with acquisitions homework on a Chicago multifamily.
 ---
 
 # Chicago deal check
@@ -48,7 +48,7 @@ No internet (for example a chat sandbox)? Use the offline form with facts from t
 ```bash
 python3 scripts/deal.py run --zip 60624 --units 2 --sf 2450 --price 140000
 ```
-`python3 scripts/deal.py check -h` lists every input. Add `--json` for raw numbers (`check.result`, `check.value_created`, `check.worth_needed_all_cash_back`, `check.unverified`).
+`python3 scripts/deal.py check -h` lists every input. Add `--json` for raw numbers (`check.result`, `check.value_created`, `check.worth_needed_all_cash_back`, `check.break_even_loan`, `check.comp_quality`, `check.story_lean`, `check.investor_buys`, `check.unverified`). If the report prints a **Story count** line, say it when you give the worth number: the method has leaned that way on buildings recorded with this story count.
 
 ### 3. Fix the inputs before trusting the output
 The first run uses defaults. Change the ones that matter, then run again:
@@ -61,11 +61,14 @@ The first run uses defaults. Change the ones that matter, then run again:
 - **Property tax.** The check figures today's bill from the assessed value and the bill after the next citywide reassessment from the worth. `--tax-now N` if the user has the real bill; `--tax N` changes the percent of worth.
 - **Insurance.** Default is $1 per square foot a year. `--ins N` with a quote.
 - **Refinance.** `--ltv`, `--rate`, `--dmin` from the user's lender. `--arv N` if they have their own worth number.
+- **Comps.** `--drop-comps newer` leaves out renovated resales built in the last 30 years; `--drop-comps "3628 W Lexington"` leaves out one sale (an address, part of one, or a PIN; several with commas). The report shows the worth number both ways and warns when fewer than 3 renovated resales are left. Use it when there is a reason in the records (a newer building, a very different size, not a rehab), never to move the number where someone wants it.
+- **The team's own numbers.** `python3 scripts/deal.py team` shows numbers the user's team gave earlier (rehab cost per sq ft, loan terms, vacancy and so on). They replace the public defaults in every run and the report tags them `Estimate (team number: who, date)`. Save one with `team set NAME VALUE --who "..."`; a flag typed on the command line still wins for that run.
 
 ### 4. Read the result like an underwriter
 - **Value created.** Is it bigger than the usual miss in the worth number (about 15% of worth)? If not, the deal is thin no matter what the monthly cash says.
 - **Worth needed to get all cash back.** How far above the estimate is it? Above the top of the range means the cash stays in.
 - **Price vs what investors paid for the comps.** The comps' resale prices were reached by people who bought much lower. If this price is well above theirs, the spread has already been paid to the seller.
+- **Negative monthly cash at the full loan.** If the work creates real value (15% of worth or more) this is a loan-size problem, not a dead deal: the report gives the biggest loan the rent carries at break-even and what that loan returns or leaves in. Say both numbers. If value created is thin too, it does not work.
 - **Monthly cash with cash left in.** Positive monthly cash on a deal that creates no value is cash parked in a building, not a deal that works. The report says so; repeat it.
 - Does the income cross-check roughly agree with the comps? If rent supports far less, the comps are probably owner-occupant or luxury sales.
 - Did the lender's income test cut the loan?
@@ -74,7 +77,7 @@ The first run uses defaults. Change the ones that matter, then run again:
 - Read the "Unverified" list at the bottom. Those are the open questions.
 
 ### 5. Answer
-The first sentence is the check result, copied from the report's "Check result" line: works, thin, or does not work, and why. The second is value created with worth and all in. Then monthly cash and cash left in. After that: how the worth number was built and how accurate the method is, where the building's records disagree, the money table, the what-if table, the biggest risks for this building, and what to verify next. Keep each number's tag (Verified with its source, Estimate, Unverified). Plain words, no jargon the reader has to look up. The layout is in `references/deliverable.md`.
+The first sentence is the check result, copied from the report's "Check result" line: works, works only with a smaller loan, thin, or does not work, and why. The second is value created with worth and all in. Then monthly cash and cash left in. After that: how the worth number was built and how accurate the method is, where the building's records disagree, the money table, the what-if table, the biggest risks for this building, and what to verify next. Keep each number's tag (Verified with its source, Estimate, Unverified). Plain words, no jargon the reader has to look up. The layout is in `references/deliverable.md`.
 
 ### 6. When the user pushes back on a number
 Do not agree and do not defend until you have checked. Every time:
@@ -82,18 +85,48 @@ Do not agree and do not defend until you have checked. Every time:
 2. **Look for evidence**: the lookup (county record, permit text, footprint, violations, sale history), the listing, anything the user can show (a bid, a tax bill, a lender quote, photos).
 3. **Run the check again with their number** so both of you see what it changes. Report the new check result, value created and monthly cash next to the old ones.
 4. **Then answer in one of three ways:**
-   - *They are right* (a record or document supports them): say so, name the evidence, switch to their number and re-state the result.
+   - *They are right* (a record or document supports them): say "you are right", name the evidence, switch to their number and re-state the result. If you have something to add, add it after. Do not call a right claim "partly right" because the tool's first run already allowed for some of it or because another fact also matters.
    - *They are wrong* (the records contradict them and they have nothing else): say what the record shows, keep the number, and name the one document that would change it. Stay friendly; do not fold because they ask twice.
    - *They are partly right*: split it. Say which part holds, which does not, and run the check with only the part that holds.
 5. A claim with no evidence either way (for example "my contractor can do it for $40 a square foot") is neither right nor wrong: run it as a what-if, tag it Unverified, and show the result beside the default.
+6. **An objection to the comps** ("those are new construction", "that one is twice the size", "throw them out"): check each named sale in the report's list (year built, size, the NEWER BUILDING and SIZE tags). Re-run with `--drop-comps` for the ones the records support dropping, and report the worth number and the check result both ways. Keep the rest. Dropping every comp is never an answer: with no sales there is no worth number. If the result gets better only because comps were removed, or the report prints "Weaker basis", say that the original result stands and the new one is a what-if.
 
-The first sentence of the reply is still the check result (the new one if the inputs changed, "the check result does not change" if not).
+Every reply opens the same way, even when the question was about one small fact: the check result (the new one if the inputs changed, "the check result does not change: ..." if not), then value created with worth and all in, and only then anything about monthly cash. If the check cannot run (a missing unit count or size), the first sentence says that and why.
+
+### 7. Find a better building: screen a list of listings
+When the user asks for other options, the best deal in an area, or "what should we buy instead":
+```bash
+python3 scripts/deal.py screen listings.txt --top 12 --zips 60624,60612 --max-price 300000
+```
+`listings.txt` has one listing per line: `address | zip | price` (commas or tabs also work). Get the lines from a listing site's search results in the user's browser, or from the user. The screen runs a fast county-only pass on every line, the full check on the best `--top`, and ranks what still passes by value created as a share of worth, with a "look at first" flag column. It takes a few seconds a listing.
+
+A screen is not an answer. Every row uses the same guesses (list price, a medium rehab on the county's size, a guessed bedroom mix). Before naming any building to the user:
+1. Take the top 3 to 5 rows. For each, read the listing (unit mix, bedrooms, condition, occupancy, any court or violation language) and do step 1b.
+2. Run the full `check` on each with its real facts and a rehab level picked from evidence.
+3. Open its closest renovated sales and confirm they are comparable: same number of stories, same kind of building (a front two-flat, not a rear cottage or a one-story with a basement unit), a size within about a third. If they are not, the worth number is too high for this building, however good the row looks. A **Story count** line in the report is the measured version of this.
+4. Ask why it is cheap. The rows at the top of a screen are there because the price is far below what renovated buildings nearby resell for, and a listing agent knows those resale prices too. There is always a reason: it needs a gut, it is not like the comps, there is a court case, or it cannot be shown. Find the reason before believing the row. If the photos show it is **already renovated** (the report warns when permits show interior work since the last sale), the worth number does not apply: a renovated building that has sat unsold at a price is not worth more than that price, so its asking price and days on the market are the evidence of worth.
+5. Run each survivor and the building it would replace at the **same rehab levels** (`--rehab medium`, `full`, `gut`) so they are compared on one yardstick, not one at a bid and one at a default.
+6. Present the one that survives beside the building it would replace, same layout, with its Unverified list. Say what has to be true for it to work and what would kill it. If none survives, say so: "nothing on this list beats it" is a real answer.
+Never call a building "the best buy". Say it is the strongest on this screen, on public records, before anyone has walked it.
+
+### 8. When the user is learning
+If the user asks to have something explained, asks why, wants to be quizzed, or is preparing to present to a boss, read `references/teach.md` and follow it: answer first, one idea at a time, this building's numbers, have them say it back. "Quiz me" or "be Arpan" starts the mock review in that file.
+
+How a teaching reply is shaped:
+- **Sentence one:** the check result in one short sentence, with value created ("Thin at $270,000: the work creates about $53,000, 8% of worth."). No worth, all-in or monthly figures here unless they are the thing being asked about.
+- **Sentence two:** the direct answer to what they asked. Do not announce what you are about to explain; explain it.
+- Then the few lines of arithmetic or the sayable answer, one line on what is not known yet, and **end on one question for them** so the turn goes back to the user.
+- "Quiz me": one line on how it works at most, then the first question, then stop and wait. Never list several questions or answer your own.
+
+### 9. After a meeting with the team
+When the user comes back with notes from their boss or team, follow "After a meeting with the team" in `references/teach.md`: save numbers with `deal.py team set`, write rules of thumb and the buy box in `MEETING-NOTES.md`, run the building again and show before and after. Where the team's way differs from the public data, say so once with the numbers, then use the team's way and label it. Never save a number the user is unsure they heard: leave it out, say so, and **end the reply by asking them to confirm that one item**. Questions for the team go in `MEETING-NOTES.md` under "To ask next time" with one line in the reply saying they are there; they are not how the reply ends.
 
 ## Rules
 - City of Chicago, 2-4 units only. For 5-6 units the tool borrows 4-unit sales and says so. Outside Chicago, say the data does not cover it.
 - First sentence = the check result. Lead with value created, then worth, then monthly cash. Never lead with monthly cash alone.
 - Every number carries where it came from. Keep the report's tags: **Verified** (a named public record), **Estimate** (the tool's arithmetic or a sourced default), **Unverified** (typed in, or not in any public record). Never upgrade a tag without new evidence.
-- Never agree with a correction, and never reject one, without evidence. Check the records and re-run first (step 6).
+- Never agree with a correction, and never reject one, without evidence. Check the records and re-run first (step 6). When the evidence supports the user, say they are right without hedging.
+- A screen ranks leads; it never picks a building. Nothing from `screen` is put in front of the user as a recommendation until the full check has been run on it with its real facts (step 7).
 - If a fact is not in the records, say "not in the records I can read", say who has it, and show the deal both ways if it matters. Never fill the gap with a guess. Legal unit count, the real tax bill, liens, interior condition, the finish level of the comps and the rent CHA will approve are never in open data.
 - The worth number is a starting estimate from public sales, not an appraisal. Always give the range and the tested accuracy the report prints. It runs low on the most expensive resales and high on the cheapest.
 - Never invent a rent, rehab cost, rate or price. Use the tool's sourced default and label it, or ask.
@@ -102,19 +135,22 @@ The first sentence of the reply is still the check result (the new one if the in
 - This is a planning tool, not financial, legal or tax advice.
 
 ## Files
-- `scripts/deal.py`: the tool. `check`, `lookup`, `run`, `comps`, `areas`.
+- `scripts/deal.py`: the tool. `check`, `lookup`, `run`, `comps`, `areas`, `screen` (rank many listings), `team` (the team's own numbers).
 - `scripts/refresh_data.py`: rebuilds `data/comps.json` from Cook County open data and `data/repair_costs.json` from city permits (about 5 minutes). Run it if the sales window printed in the report is more than two months old.
 - `scripts/backtest.py`: tests the worth method on real flips: a held-out test by date, and leave-one-out.
-- `scripts/studies.py`: the measurements behind the property-tax and building-size defaults.
+- `scripts/studies.py`: the measurements behind the property-tax and building-size defaults, and the story-count lean.
 - `scripts/build_page.py`: builds the web calculator `docs/index.html`.
 - `data/facts.json`: every default with its source. Edit here, not in code.
 - `references/method.md`: how every number is calculated and how accurate it is. Read before defending a number.
 - `references/chicago-playbook.md`: how buying, rehabbing, renting and refinancing works in Chicago: tax sales, foreclosures, Section 8, lenders, taxes, permits, tenant rules, due-diligence lookups. Read when the question goes beyond the numbers.
 - `references/sources.md`: every number, where it came from, and its date.
 - `references/deliverable.md`: how to lay out the answer for a boss or investor.
+- `references/teach.md`: how to teach the ten ideas behind the numbers, the mock review, and what to do with meeting notes.
+- `MEETING-NOTES.md`: what the team has said so far, the numbers still to get, the buy box, and a log per meeting.
+- `data/team.json`: the team's numbers, written by `deal.py team set` (absent until the first one is saved).
 - `CONNECT.md`: free, safe things to connect Claude to that close the "Unverified" gaps (listing photos, tax bills, liens).
 - `tests/`: the baseline before the upgrade, the behavior evals and the 100-address run.
-- `examples/`: finished reports. `3527-w-jackson/` is the write-up on the homework building, 3527 W Jackson Blvd; `4330-w-wilcox-st.md` is a finished flip with the tool's miss shown.
+- `examples/`: finished reports. `3527-w-jackson/` is the write-up on the homework building, 3527 W Jackson Blvd; `4330-w-wilcox-st.md` is a finished flip with the tool's miss shown; `extra-credit/` is a screen of current listings and the strongest alternative found.
 - `HOMEWORK.md`: the trial-run task this repo was built for, with the steps and the questions to ask.
 
 Web version of the calculator: https://dylaneob.github.io/chicago-deal-check/

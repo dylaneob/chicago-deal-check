@@ -1,0 +1,158 @@
+{
+ "pin": "20203110300000",
+ "address": "6832 S Loomis Blvd",
+ "zip": "60636",
+ "community_area": "West Englewood",
+ "units": null,
+ "bldg_sf": 2004.0,
+ "land_sf": 3125.0,
+ "beds_total": 4.0,
+ "full_baths": 2.0,
+ "half_baths": 0.0,
+ "year_built": 1906,
+ "exterior": "Frame",
+ "basement": "Slab",
+ "basement_finish": "Unfinished",
+ "attic": "None",
+ "heat": "Warm Air Furnace",
+ "garage": "1 cars",
+ "stories_county": 2,
+ "stories_county_text": "2 Story",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.7693978339,
+ "lon": -87.6594369277,
+ "assessed_value": 11001.0,
+ "assessed_year": "2026",
+ "assessed_stage": "certified",
+ "assessor_market_value": 110010.0,
+ "tax_now": 2284,
+ "sale_history": [
+  {
+   "date": "2025-03-10",
+   "price": 67000.0,
+   "deed": "Special Warranty Deed"
+  },
+  {
+   "date": "2013-09-24",
+   "price": 13299.0,
+   "deed": "Special Warranty Deed"
+  },
+  {
+   "date": "2005-11-01",
+   "price": 222000.0,
+   "deed": "Warranty"
+  }
+ ],
+ "notes": [
+  "The Assessor lists apartments as \"None\": check the unit count by hand."
+ ],
+ "city": {
+  "violations_total": 4,
+  "violations_open": 1,
+  "violations_open_list": [
+   {
+    "date": "2019-01-16",
+    "status": "OPEN",
+    "code": "CN193110",
+    "what": "VACANT BUILDING - REGISTER",
+    "note": ""
+   }
+  ],
+  "violations_latest": [
+   {
+    "date": "2025-08-08",
+    "status": "COMPLIED",
+    "what": "PLANS & PERMITS REQ - CONTRCTR"
+   },
+   {
+    "date": "2025-08-08",
+    "status": "COMPLIED",
+    "what": "BLANK-TEXT MUST CITE CODE SECT"
+   },
+   {
+    "date": "2025-08-08",
+    "status": "COMPLIED",
+    "what": "PLANS & PERMITS REQ - CONTRCTR"
+   },
+   {
+    "date": "2019-01-16",
+    "status": "OPEN",
+    "what": "VACANT BUILDING - REGISTER"
+   }
+  ],
+  "permits_total": 1,
+  "permits": [
+   {
+    "date": "2025-10-28",
+    "type": "PERMIT - RENOVATION/ALTERATION",
+    "number": "101071747",
+    "cost": 156844.0,
+    "what": "SPR 2019 CBRCINTERIOR ALTERATIONS AT EXISTING 2-STORYMASONRY, 2 DWELLING UNIT RESIDENCE IN ORDER TO DUPLEX 1ST FLOOR WITH BASEMENT. EXISTING REAR FRAME PORCH TO BE REPLACED WITH A NEW 2-STORY OPEN WOOD PORCH. NEW REAR CONCRETE STAIRS TO BASEMENT. MECHANICAL, ELECTRICAL AND PLUMBING PER PLANS.(OCCUPANCY GROUP R-2; TYPE III-A CONSTRUCTION)"
+   }
+  ],
+  "permits_latest": [
+   {
+    "date": "2025-10-28",
+    "type": "PERMIT - RENOVATION/ALTERATION",
+    "cost": 156844.0,
+    "what": "SPR 2019 CBRCINTERIOR ALTERATIONS AT EXISTING 2-STORYMASONRY, 2 DWELLING UNIT RESIDENCE IN ORDER TO "
+   }
+  ]
+ },
+ "zoning": "RT-4",
+ "footprint": {
+  "area": 1156,
+  "matched_by": "street number",
+  "bldg_id": "565843",
+  "stories_city": 2.0,
+  "units_city": 1,
+  "sf_city": 2004,
+  "year_built_city": 1907
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 2004.0,
+    "stories": 2,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"2 Story\""
+   },
+   {
+    "source": "City footprint 1,156 sq ft x 2 stories (county record and city footprint file)",
+    "sf": 2060.0,
+    "stories": 2,
+    "gross": 2312,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint file, building sq ft field",
+    "sf": 2004,
+    "tag": "Verified",
+    "note": "an older city figure, often copied from the county"
+   }
+  ],
+  "flags": [],
+  "footprint": 1156,
+  "stories": {
+   "county record": 2,
+   "city footprint file": 2.0
+  },
+  "permit_stories": null,
+  "permit_units": {
+   "units": 2,
+   "date": "2025-10-28",
+   "quote": "S AT EXISTING 2-STORYMASONRY, 2 DWELLING UNIT RESIDENCE IN ORDER TO DUPLEX"
+  },
+  "low": 2004.0,
+  "high": 2060.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/20203110300000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

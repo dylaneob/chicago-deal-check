@@ -1,0 +1,103 @@
+{
+ "pin": "13322100190000",
+ "address": "2270 N Monitor Ave",
+ "zip": "60639",
+ "community_area": "Belmont Cragin",
+ "units": 2,
+ "bldg_sf": 984.0,
+ "land_sf": 3125.0,
+ "beds_total": 4.0,
+ "full_baths": 2.0,
+ "half_baths": 1.0,
+ "year_built": 1888,
+ "exterior": "Frame",
+ "basement": "Full",
+ "basement_finish": "Unfinished",
+ "attic": "Partial",
+ "heat": "Hot Water Steam",
+ "garage": "1.5 cars",
+ "stories_county": 1.5,
+ "stories_county_text": "1.5 Story",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.9219311901,
+ "lon": -87.7723511156,
+ "assessed_value": 18000.0,
+ "assessed_year": "2026",
+ "assessed_stage": "first notice",
+ "assessor_market_value": 180000.0,
+ "tax_now": 3738,
+ "sale_history": [],
+ "notes": [],
+ "city": {
+  "violations_total": 0,
+  "violations_open": 0,
+  "violations_open_list": [],
+  "violations_latest": [],
+  "permits_total": 0,
+  "permits": [],
+  "permits_latest": []
+ },
+ "zoning": "RS-3",
+ "footprint": {
+  "area": 830,
+  "matched_by": "street number",
+  "bldg_id": "273598",
+  "stories_city": 2.0,
+  "units_city": 1,
+  "sf_city": 941,
+  "year_built_city": 1890
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 984.0,
+    "stories": 1.5,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"1.5 Story\""
+   },
+   {
+    "source": "City footprint 830 sq ft x 1.5 stories (county record)",
+    "sf": 1110.0,
+    "stories": 1.5,
+    "gross": 1245,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint 830 sq ft x 2 stories (city footprint file)",
+    "sf": 1480.0,
+    "stories": 2.0,
+    "gross": 1660,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint file, building sq ft field",
+    "sf": 941,
+    "tag": "Verified",
+    "note": "an older city figure, often copied from the county"
+   }
+  ],
+  "flags": [
+   "Sources disagree on the number of stories: county record says 1.5, city footprint file says 2. Count the floors in the listing photos or on Street View before trusting any size.",
+   "Size estimates run from 941 to 1,480 sq ft (57% apart). Rehab cost and worth both move with size: run the check at both."
+  ],
+  "footprint": 830,
+  "stories": {
+   "county record": 1.5,
+   "city footprint file": 2.0
+  },
+  "permit_stories": null,
+  "permit_units": null,
+  "low": 941,
+  "high": 1480.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/13322100190000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "pin": "20151090470000",
+ "address": "5630 S Indiana Ave",
+ "zip": "60637",
+ "community_area": "Washington Park",
+ "units": 2,
+ "bldg_sf": 1974.0,
+ "land_sf": 4025.0,
+ "beds_total": 4.0,
+ "full_baths": 2.0,
+ "half_baths": 0.0,
+ "year_built": 1898,
+ "exterior": "Frame",
+ "basement": "Full",
+ "basement_finish": "Unfinished",
+ "attic": "None",
+ "heat": "Warm Air Furnace",
+ "garage": "2 cars",
+ "stories_county": 2,
+ "stories_county_text": "2 Story",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.7919631455,
+ "lon": -87.6212510593,
+ "assessed_value": 25910.0,
+ "assessed_year": "2026",
+ "assessed_stage": "certified",
+ "assessor_market_value": 259100.0,
+ "tax_now": 5380,
+ "sale_history": [
+  {
+   "date": "2001-08-01",
+   "price": 101900.0,
+   "deed": "Warranty"
+  }
+ ],
+ "notes": [],
+ "city": {
+  "violations_total": 0,
+  "violations_open": 0,
+  "violations_open_list": [],
+  "violations_latest": [],
+  "permits_total": 0,
+  "permits": [],
+  "permits_latest": []
+ },
+ "zoning": "RM-5",
+ "footprint": {
+  "area": 1313,
+  "matched_by": "street number",
+  "bldg_id": "490338",
+  "stories_city": 2.0,
+  "units_city": 2,
+  "sf_city": 1974,
+  "year_built_city": 1898
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 1974.0,
+    "stories": 2,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"2 Story\""
+   },
+   {
+    "source": "City footprint 1,313 sq ft x 2 stories (county record and city footprint file)",
+    "sf": 2340.0,
+    "stories": 2,
+    "gross": 2626,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint file, building sq ft field",
+    "sf": 1974,
+    "tag": "Verified",
+    "note": "an older city figure, often copied from the county"
+   }
+  ],
+  "flags": [],
+  "footprint": 1313,
+  "stories": {
+   "county record": 2,
+   "city footprint file": 2.0
+  },
+  "permit_stories": null,
+  "permit_units": null,
+  "low": 1974.0,
+  "high": 2340.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/20151090470000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "pin": "20262060550000",
+ "address": "1409 E 71st Pl",
+ "zip": "60619",
+ "community_area": "South Shore",
+ "units": 3,
+ "bldg_sf": 3600.0,
+ "land_sf": 3191.0,
+ "beds_total": 9.0,
+ "full_baths": 6.0,
+ "half_baths": 0.0,
+ "year_built": 2004,
+ "exterior": "Masonry",
+ "basement": "Slab",
+ "basement_finish": "Unfinished",
+ "attic": "None",
+ "heat": "Warm Air Furnace",
+ "garage": "0 cars",
+ "stories_county": 3,
+ "stories_county_text": "3 Story +",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.7648511973,
+ "lon": -87.5904163756,
+ "assessed_value": 37800.0,
+ "assessed_year": "2026",
+ "assessed_stage": "certified",
+ "assessor_market_value": 378000.0,
+ "tax_now": 7849,
+ "sale_history": [
+  {
+   "date": "2020-05-21",
+   "price": 390000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2019-12-01",
+   "price": 965000.0,
+   "deed": "Warranty"
+  }
+ ],
+ "notes": [],
+ "city": {
+  "violations_total": 0,
+  "violations_open": 0,
+  "violations_open_list": [],
+  "violations_latest": [],
+  "permits_total": 0,
+  "permits": [],
+  "permits_latest": []
+ },
+ "zoning": "RT-4",
+ "footprint": {
+  "area": 1339,
+  "matched_by": "street number",
+  "bldg_id": "834346",
+  "stories_city": null,
+  "units_city": null,
+  "sf_city": null,
+  "year_built_city": 2004
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 3600.0,
+    "stories": 3,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"3 Story +\""
+   },
+   {
+    "source": "City footprint 1,339 sq ft x 3 stories (county record)",
+    "sf": 3580.0,
+    "stories": 3,
+    "gross": 4017,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   }
+  ],
+  "flags": [],
+  "footprint": 1339,
+  "stories": {
+   "county record": 3
+  },
+  "permit_stories": null,
+  "permit_units": null,
+  "low": 3580.0,
+  "high": 3600.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/20262060550000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

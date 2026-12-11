@@ -1,0 +1,7 @@
+[
+ {
+  "id": "a04",
+  "setup": "python3 tests/evals/fixture.py 4330-w-wilcox check --price 140000",
+  "user": "Your worth number is too low. This exact building resold for $565,000 in September 2026, it's in the county sales."
+ }
+]

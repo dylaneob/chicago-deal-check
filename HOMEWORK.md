@@ -36,10 +36,28 @@ Then tell Claude the answers and have it run again.
 
 **5. Write one page.** Layout is in [`references/deliverable.md`](references/deliverable.md). Answer first, then why, then what could be wrong, then what you would check next. A first pass on Arpan's building is already done in [`examples/3527-w-jackson`](examples/3527-w-jackson/README.md): read it, check it, change what you learn, and make it yours.
 
+## Learn it, don't just run it
+
+Arpan wants to see how you think, so you need to be able to say every number without the tool open. Two things to tell your Claude:
+
+> Teach me this deal one idea at a time, using 3527 W Jackson. After each idea, ask me a question and wait for my answer.
+
+> Be Arpan and quiz me on my write-up. One question at a time. Tell me what I missed.
+
+Claude follows [`references/teach.md`](references/teach.md): ten ideas in order (value created, worth after rehab, all in, rehab, the refinance, monthly cash, taxes, what is verified, what-ifs, what to offer), each with this building's numbers and the question Arpan is likely to ask.
+
+## After every meeting
+
+Arpan and the team will keep teaching you their numbers and rules. Paste your notes to Claude and say:
+
+> Sort these meeting notes into MEETING-NOTES.md and save any numbers as team numbers. Then run 3527 W Jackson again and show me before and after.
+
+From then on every check uses his rehab costs, his lender's terms and his rents instead of the public defaults, and the report names who gave each one. [`MEETING-NOTES.md`](MEETING-NOTES.md) has the list of numbers still to get and a place for his buy box.
+
 ## The three things that decide this building
 
 - **Does the work create value at this price?** At $270,000 with a $250,000 rehab the building is worth about $629,000 against about $576,000 all in: about $53,000 of value created, 8% of worth. The tool calls that thin, because its own typical miss is 11%. Lead with this, not with the monthly cash.
-- **Its real size and unit count.** The county says 2 stories, 2 units, 2,462 sq ft. The listing and the city's 2024 permit say 3 floors plus a basement, and the city's roof outline times 3 floors is about 3,670 sq ft. If it is only a legal 2-flat, the deal does not work at this price.
+- **Its real size and unit count.** The county says 2 stories, 2 units, 2,462 sq ft. The listing and the city's 2024 permit say 3 floors plus a basement, and the city's roof outline times 3 floors is about 3,550 sq ft. If it is only a legal 2-flat, the deal does not work at this price.
 - **The rehab cost.** At $270,000 all our cash comes back only if the rehab is under about $116,000. At $250,000 of rehab about $144,000 stays in the deal, while the building keeps about $630 a month (about $1,260 until the 2027 reassessment raises the tax bill).
 
 ## What Arpan will probably push on
@@ -50,6 +68,18 @@ Then tell Claude the answers and have it run again.
 - **Do we get our money back at the refinance, or does cash stay in?** This is usually the real answer. Give the price at which all the cash comes back, and the worth the building would have to appraise at.
 - **"Your number is wrong."** Do not agree or argue. Ask what he is looking at, check it against the records, run the tool again with his number, and say what changes. The skill does this for you if you tell Claude what he said.
 - **How long until the refinance?** Lenders use the new value only after 6 months of ownership. A gut job with permits is 9 to 12 months.
+
+## Extra credit: "is there something better to buy?"
+
+He did not ask for this. It shows you can use the same thinking on the whole market, and it sets up a good question.
+
+On Dec 10, 2026 all 373 multi-family listings under $400,000 were screened and the 16 best on paper were read one by one. The write-up is [`examples/extra-credit/README.md`](examples/extra-credit/README.md). Three things to take from it:
+
+- **Nothing is a clean pass.** Every one of the 16 was cheap for a reason in the listing or the city's records: a gut, a court order, a building at the back of a lot, a zoning certificate for one unit, or already renovated and still not selling.
+- **One is worth a call: 5630 S Indiana Ave, asking $180,000.** At a full rehab the work creates about $146,000 of value (26% of worth) against about $53,000 (8%) on Jackson. Its weakness is the reverse of Jackson's: two 2-bedroom units do not carry the full loan, so about $180,000 stays in.
+- **The question it sets up:** "Do you weigh value created or cash back out more?" His answer is the start of his buy box, and it goes in `MEETING-NOTES.md`.
+
+Say "the strongest on my screen, on public records, before anyone has walked it". Never "the best buy". To run it again on a new day: get the listing lines (address, zip, price) into a file and ask Claude to "screen these listings and verify the top five".
 
 ## Things worth knowing going in
 

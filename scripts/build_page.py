@@ -128,7 +128,7 @@ def write_sources(F, B):
           '', '## How tax sales and distressed sales work in Chicago', '']
     L += ['- ' + md_links(x) for x in F['how']]
     L += ['', '## Where the live lists are', '']
-    L += ['- ' + md_links(x) for x in F['live']]
+    L += ['- ' + md_links(x).replace('the table above', 'the Land Bank table on the web page (docs/index.html)') for x in F['live']]
     L += ['', '## Notes on rents', '', '- ' + F['DEF']['s8note'], '- ' + F['DEF']['mktnote'],
           f"- Zillow rent month: {B['zmonth']}. Chicago citywide: ${F['DEF']['zoriCity']:,}.", '']
     (ROOT / 'references' / 'sources.md').write_text('\n'.join(L))

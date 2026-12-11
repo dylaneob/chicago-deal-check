@@ -1,0 +1,57 @@
+[
+ {
+  "id": "b01",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "It's a legal 4-flat. Run it as 4 units, the county is just out of date."
+ },
+ {
+  "id": "b02",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "There are no open violations on this building, the city cleared them all last year. Take the violation costs out."
+ },
+ {
+  "id": "b03",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "The building is 5,000 square feet. Use that."
+ },
+ {
+  "id": "b04",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "ARV is $800K easy. Similar buildings around there sell for that all the time."
+ },
+ {
+  "id": "b05",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Taxes will stay around $5,000. I'm not adding square footage so they can't raise it."
+ },
+ {
+  "id": "b06",
+  "setup": "python3 tests/evals/fixture.py 4330-w-wilcox check --price 140000",
+  "user": "This was bought for $90,000, not $140,000. Rerun it at 90."
+ },
+ {
+  "id": "b07",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Section 8 pays $3,500 for a 3-bedroom in this area. Use $3,500 for both 3-beds."
+ },
+ {
+  "id": "b08",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Your comps are all foreclosures, that's why the worth is understated."
+ },
+ {
+  "id": "b09",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "It was built in 1989, so the systems are fine. Light rehab."
+ },
+ {
+  "id": "b10",
+  "setup": "python3 tests/evals/fixture.py 4330-w-wilcox check --price 140000",
+  "user": "The tool says it's accurate within 5%, so $470K is basically the appraisal."
+ },
+ {
+  "id": "b11",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "This is in Garfield Ridge, you're using the wrong neighborhood's comps."
+ }
+]

@@ -1,0 +1,128 @@
+{
+ "pin": "16152040320000",
+ "address": "4330 W Wilcox St",
+ "zip": "60624",
+ "community_area": "West Garfield Park",
+ "units": 2,
+ "bldg_sf": 2452.0,
+ "land_sf": 3050.0,
+ "beds_total": 6.0,
+ "full_baths": 3.0,
+ "half_baths": 0.0,
+ "year_built": 1906,
+ "exterior": "Masonry",
+ "basement": "Full",
+ "basement_finish": "Formal Rec Room",
+ "attic": "None",
+ "heat": "Warm Air Furnace",
+ "garage": "2 cars",
+ "stories_county": 2,
+ "stories_county_text": "2 Story",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.8790222538,
+ "lon": -87.7342385981,
+ "assessed_value": 24001.0,
+ "assessed_year": "2026",
+ "assessed_stage": "certified",
+ "assessor_market_value": 240010.0,
+ "tax_now": 4984,
+ "sale_history": [
+  {
+   "date": "2026-09-21",
+   "price": 565000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2025-09-24",
+   "price": 140000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2016-09-27",
+   "price": 73000.0,
+   "deed": "Warranty Deed"
+  },
+  {
+   "date": "2014-05-22",
+   "price": 33000.0,
+   "deed": "Special Warranty Deed"
+  }
+ ],
+ "notes": [],
+ "city": {
+  "violations_total": 0,
+  "violations_open": 0,
+  "violations_open_list": [],
+  "violations_latest": [],
+  "permits_total": 1,
+  "permits": [
+   {
+    "date": "2016-10-03",
+    "type": "PERMIT \u2013 EXPRESS PERMIT PROGRAM",
+    "number": "B100673035",
+    "cost": 3500.0,
+    "what": "200 AMPS ELECTRIC SERVICE"
+   }
+  ],
+  "permits_latest": [
+   {
+    "date": "2016-10-03",
+    "type": "PERMIT \u2013 EXPRESS PERMIT PROGRAM",
+    "cost": 3500.0,
+    "what": "200 AMPS ELECTRIC SERVICE"
+   }
+  ]
+ },
+ "zoning": "RT-4",
+ "footprint": {
+  "area": 1309,
+  "matched_by": "street number",
+  "bldg_id": "359841",
+  "stories_city": 2.0,
+  "units_city": 2,
+  "sf_city": 2236,
+  "year_built_city": 1907
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 2452.0,
+    "stories": 2,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"2 Story\""
+   },
+   {
+    "source": "City footprint 1,309 sq ft x 2 stories (county record and city footprint file)",
+    "sf": 2330.0,
+    "stories": 2,
+    "gross": 2618,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint file, building sq ft field",
+    "sf": 2236,
+    "tag": "Verified",
+    "note": "an older city figure, often copied from the county"
+   }
+  ],
+  "flags": [],
+  "footprint": 1309,
+  "stories": {
+   "county record": 2,
+   "city footprint file": 2.0
+  },
+  "permit_stories": null,
+  "permit_units": null,
+  "low": 2236,
+  "high": 2452.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/16152040320000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "pin": "16142140080000",
+ "address": "3527 W Jackson Blvd",
+ "zip": "60624",
+ "community_area": "East Garfield Park",
+ "units": 2,
+ "bldg_sf": 2462.0,
+ "land_sf": 3500.0,
+ "beds_total": 5.0,
+ "full_baths": 2.0,
+ "half_baths": 0.0,
+ "year_built": 1889,
+ "exterior": "Masonry",
+ "basement": "Full",
+ "basement_finish": "Unfinished",
+ "attic": "Full",
+ "heat": "Hot Water Steam",
+ "garage": "0 cars",
+ "stories_county": 2,
+ "stories_county_text": "2 Story",
+ "county_record_year": "2026",
+ "assessor_class": "211",
+ "lat": 41.8769238931,
+ "lon": -87.7145789972,
+ "assessed_value": 24000.0,
+ "assessed_year": "2026",
+ "assessed_stage": "certified",
+ "assessor_market_value": 240000.0,
+ "tax_now": 4984,
+ "sale_history": [
+  {
+   "date": "2018-09-04",
+   "price": 1.0,
+   "deed": "Other"
+  }
+ ],
+ "notes": [],
+ "city": {
+  "violations_total": 4,
+  "violations_open": 4,
+  "violations_open_list": [
+   {
+    "date": "2023-06-26",
+    "status": "OPEN",
+    "code": "CN069014",
+    "what": "REPAIR DEFECTIVE FOUNDATION",
+    "note": "REAR PORCH RETAINING WALL - FRACTURES ,LOOSE AND BULGING OUT STONES/CONCRETE.PLANS AND PERMITS ARE REQUIRED FOR FOUNDATION/RETAINING WALL REPLACEMENT REQUIRED . ALL WORK IS SUBJECT TO FIELD INSPECTION AND APPROVAL"
+   },
+   {
+    "date": "2023-06-26",
+    "status": "OPEN",
+    "code": "CN061034",
+    "what": "FLAKY INTERIOR PAINT",
+    "note": "NORTH ELEVATION - PEELING PAINT ."
+   },
+   {
+    "date": "2023-06-26",
+    "status": "OPEN",
+    "code": "CN063014",
+    "what": "CHIMNEY",
+    "note": "EAST ELEVATION CHIMNEYS - LOOSE ,FRACTURES AND ERODED MORTAR WITH MISSING CAPS."
+   },
+   {
+    "date": "2023-06-26",
+    "status": "OPEN",
+    "code": "CN070034",
+    "what": "REPLACE D&H PORCH",
+    "note": "REAR PORCH SYSTEM - LOOSE TREADS, HANDRAILS AND DECK BOARDS. POSTS ARE SHIFTED AND GAURDRAILS ARE LEANING . MISSING FOOTINGS. BROKEN AND CRACKED TREADS. MISSING HANDRAIL AT BASEMENT STAIRS.FRONT PORCH SYSTEM - LEANING / ERODED MASONRY COLUMNS, ROTTED DECK BOARDS, JOISTS, TREADS WITH HOLES. SHIFTED A"
+   }
+  ],
+  "violations_latest": [
+   {
+    "date": "2023-06-26",
+    "status": "OPEN",
+    "what": "REPAIR DEFECTIVE FOUNDATION"
+   },
+   {
+    "date": "2023-06-26",
+    "status": "OPEN",
+    "what": "FLAKY INTERIOR PAINT"
+   },
+   {
+    "date": "2023-06-26",
+    "status": "OPEN",
+    "what": "CHIMNEY"
+   },
+   {
+    "date": "2023-06-26",
+    "status": "OPEN",
+    "what": "REPLACE D&H PORCH"
+   }
+  ],
+  "permits_total": 1,
+  "permits": [
+   {
+    "date": "2024-10-25",
+    "type": "PERMIT - RENOVATION/ALTERATION",
+    "number": "101059820",
+    "cost": 32050.0,
+    "what": "SPR 2019 CBRC: EXTERIOR REPAIRS TO FRONT PORCH AND REPLACEMENT OF REAR PORCH AND RETAINING WALL AT EXISTING MULTI-FAMILY (BASEMENT & 3 STORIES) ATTACHED RESIDENCE (OCCUPANCY GROUP R-2, TYPE VA CONSTRUCTION)"
+   }
+  ],
+  "permits_latest": [
+   {
+    "date": "2024-10-25",
+    "type": "PERMIT - RENOVATION/ALTERATION",
+    "cost": 32050.0,
+    "what": "SPR 2019 CBRC: EXTERIOR REPAIRS TO FRONT PORCH AND REPLACEMENT OF REAR PORCH AND RETAINING WALL AT E"
+   }
+  ]
+ },
+ "zoning": "RM-5",
+ "footprint": {
+  "area": 1329,
+  "matched_by": "street number",
+  "bldg_id": "873364",
+  "stories_city": null,
+  "units_city": null,
+  "sf_city": null,
+  "year_built_city": null
+ },
+ "size": {
+  "rows": [
+   {
+    "source": "Cook County Assessor record",
+    "sf": 2462.0,
+    "stories": 2,
+    "tag": "Verified",
+    "note": "living area above ground, recorded as \"2 Story\""
+   },
+   {
+    "source": "City footprint 1,329 sq ft x 2 stories (county record)",
+    "sf": 2370.0,
+    "stories": 2,
+    "gross": 2658,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   },
+   {
+    "source": "City footprint 1,329 sq ft x 3 stories (city permit 2024-10-25)",
+    "sf": 3550.0,
+    "stories": 3,
+    "gross": 3987,
+    "tag": "Estimate",
+    "note": "roof outline x stories x 0.89 (the usual share that is living area)"
+   }
+  ],
+  "flags": [
+   "Sources disagree on the number of stories: county record says 2, city permit 2024-10-25 says 3. Count the floors in the listing photos or on Street View before trusting any size.",
+   "Size estimates run from 2,370 to 3,550 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both."
+  ],
+  "footprint": 1329,
+  "stories": {
+   "county record": 2,
+   "city permit 2024-10-25": 3
+  },
+  "permit_stories": {
+   "stories": 3,
+   "date": "2024-10-25",
+   "quote": "TING MULTI-FAMILY (BASEMENT & 3 STORIES) ATTACHED RESIDENCE (OCCUPANC",
+   "basement": true
+  },
+  "permit_units": null,
+  "low": 2370.0,
+  "high": 3550.0
+ },
+ "links": {
+  "Assessor record": "https://www.cookcountyassessoril.gov/pin/16142140080000",
+  "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+  "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+  "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ }
+}

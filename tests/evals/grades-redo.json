@@ -1,0 +1,37 @@
+{
+ "a11": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "c05": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b03": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok (first sentence cites monthly loss only qualitatively; value created figure comes before any monthly dollar figure)"
+ },
+ "d05": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e02": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ }
+}

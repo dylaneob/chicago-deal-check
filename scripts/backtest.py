@@ -101,18 +101,20 @@ def experiments(cut=HOLDOUT_CUT, train_from='2025-06-01'):
         return (s2 if len(s2) >= 5 else s), (f2 if len(f2) >= 3 else f)
     rules = (('unit count only (old rule)', 0, 0, False), ('+ price trend', 0, g, False), ('+ size step 0.25', .25, 0, False),
              ('+ trend + size step 0.25 (kept)', .25, g, False), ('+ trend + full price per sq ft (size step 1.0)', 1, g, False),
-             ('+ trend + size step 0.25 + same-era comps only', .25, g, True))
+             ('+ trend + size step 0.25 + same-era comps only', .25, g, True),
+             ('+ trend + size 0.25 + --drop-comps newer (all)', .25, g, 'drop'))
     out = []
     try:
         for name, beta, gg, era in rules:
             deal.TUNE.update(size_beta=beta, growth=gg)
-            deal.nearby = era_nearby if era else orig
+            deal.nearby = era_nearby if era is True else orig
             row = dict(rule=name)
             for label, fl in sets:
                 pairs = []
                 for f in fl:
                     cur['yb'] = f.get('yb')
-                    e = deal.estimate_arv(f['units'], f['lat'], f['lon'], f['ca'], excl_pin=f['pin'], sf=f.get('sf'), asof=f['date'], before=f['date'])
+                    e = deal.estimate_arv(f['units'], f['lat'], f['lon'], f['ca'], excl_pin=f['pin'], sf=f.get('sf'), asof=f['date'], before=f['date'],
+                                          drop=deal.make_drop('newer', f.get('yb')) if era == 'drop' else None)
                     if e['arv']:
                         pairs.append((f['price'], e['arv']))
                 row[label] = _score(pairs)[0]

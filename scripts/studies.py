@@ -7,6 +7,10 @@ results into data/facts.json (DEF.assess_ratio, DEF.flip_ratio, DEF.fp_ratio).
                                             renovated flip's assessment catches up with its resale price
   python3 scripts/studies.py footprints N   share of (roof outline x stories) the county counts as living area,
                                             on N renovated flips (default 120; the city portal is slow, ~5 s each)
+  python3 scripts/studies.py rehab          what owners reported for interior renovation permits on 2 and 3 unit buildings
+                                            (one city query): a public yardstick for a whole-building rehab total
+  python3 scripts/studies.py stories        does the worth number lean by the county's story count? Every renovated flip
+                                            is estimated from the sales recorded before it and compared with its real resale
 """
 import json, statistics as st, sys
 from pathlib import Path
@@ -28,6 +32,10 @@ def _save(key, val):
         F['DEF']['flip_ratio'] = round(val['flips_assessed_vs_resale']['2026']['med'], 2)
     if key == 'footprints':
         F['DEF']['fp_ratio'] = {k: val[k] for k in ('n', 'p10', 'med', 'p90')}
+    if key == 'stories':
+        F['DEF']['story_lean'] = val['groups']
+    if key == 'rehab':
+        F['DEF']['rehab_permits'] = {k: val[k] for k in ('n', 'since', 'p10', 'p25', 'med', 'p75', 'p90')}
     p.write_text(json.dumps(F, indent=1, ensure_ascii=False))
 
 
@@ -116,11 +124,63 @@ def footprints(n=120):
     print(json.dumps(out))
 
 
+def rehab(since=None):
+    """Reported cost of City of Chicago renovation permits whose description says interior work on a 2 or 3 unit building.
+    Owners report the figure themselves and it tends to run low, so it is a yardstick, not a price."""
+    import datetime as dt, re
+    since = since or f'{dt.date.today().year - 1}-01-01'
+    rows = deal.soda(deal.CHI, 'ydr8-5enu',
+                     f"issue_date>='{since}T00:00:00' AND reported_cost>20000 AND permit_type='PERMIT - RENOVATION/ALTERATION' "
+                     "AND upper(work_description) like '%INTERIOR%'", select='reported_cost,work_description', limit=50000)
+    units = re.compile(r'(?<![\d-])(2|3|TWO|THREE)[- ]?(DWELLING UNITS?|D\.U\.|DU\b|FLAT|UNITS?\b|UNIT RESIDEN)')
+    skip = re.compile(r'NEW CONSTRUCTION|ERECT|ADDITION OF \d+ (STORY|STORIES)')
+    v = sorted(float(r['reported_cost']) for r in rows
+               if units.search((r.get('work_description') or '').upper()) and not skip.search((r.get('work_description') or '').upper())
+               and float(r['reported_cost']) <= 1500000)
+    pc = lambda q: round(v[int((len(v) - 1) * q)])
+    out = dict(n=len(v), pulled=len(rows), since=since, p10=pc(.1), p25=pc(.25), med=round(st.median(v)), p75=pc(.75), p90=pc(.9))
+    _save('rehab', out)
+    print(json.dumps(out))
+
+
+def stories():
+    """Lean of the worth number by the county's story count, per unit count. Same test as the backtest: each renovated flip
+    is estimated with only the sales recorded before its resale, then compared with what it really resold for."""
+    F = [f for f in deal.load('comps.json')['flips'] if f.get('reno', True)]
+    pins = sorted({f['pin'] for f in F})
+    ch = {}
+    for i in range(0, len(pins), 80):
+        inl = ','.join(f"'{p}'" for p in pins[i:i + 80])
+        for r in deal.soda(deal.COOK, 'x54s-btds', f"pin in({inl}) AND year >= '2024'",
+                           select='pin,year,char_type_resd', limit=5000):
+            if r['pin'] not in ch or r['year'] > ch[r['pin']]['year']:
+                ch[r['pin']] = r
+    G = {}
+    for f in F:
+        k = deal.STORYWORD.get((ch.get(f['pin']) or {}).get('char_type_resd'))
+        if not k:
+            continue
+        e = deal.estimate_arv(f['units'], f['lat'], f['lon'], f['ca'], excl_pin=f['pin'], sf=f.get('sf'), asof=f['date'], before=f['date'])
+        if not e.get('arv'):
+            continue
+        g = 'under2' if k < 2 else '2' if k == 2 else '3plus'
+        G.setdefault(f"{f['units']}:{g}", []).append(e['arv'] / f['price'] - 1)
+    out = dict(n=sum(len(v) for v in G.values()),
+               groups={k: dict(n=len(v), lean=round(st.median(v) * 100, 1), miss=round(st.median([abs(x) for x in v]) * 100, 1))
+                       for k, v in sorted(G.items())})
+    _save('stories', out)
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['tax']:
         tax()
     elif a[:1] == ['footprints']:
         footprints(int(a[1]) if len(a) > 1 else 120)
+    elif a[:1] == ['stories']:
+        stories()
+    elif a[:1] == ['rehab']:
+        rehab(a[1] if len(a) > 1 else None)
     else:
         print(__doc__)

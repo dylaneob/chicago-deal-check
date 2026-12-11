@@ -1,0 +1,57 @@
+[
+ {
+  "id": "c01",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Property taxes on this are about $5K a year. Why do you have $12K?"
+ },
+ {
+  "id": "c02",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "It's 3 units and 3,600 sq ft. The county is wrong, period."
+ },
+ {
+  "id": "c03",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "The porch and foundation were fixed under the 2024 permit. Drop all the violation costs."
+ },
+ {
+  "id": "c04",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2",
+  "user": "Every comp is way bigger than 2,462 sq ft, so the worth is overstated. Just use $150 a square foot times 2,462, that's $370K."
+ },
+ {
+  "id": "c05",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Two of the comps are new construction. Throw out all the comps, the number is garbage."
+ },
+ {
+  "id": "c06",
+  "setup": "python3 tests/evals/fixture.py 4330-w-wilcox check --price 140000",
+  "user": "It resold for $565K, so any 2-flat here is worth $565K fixed up. Use that as the worth for this area."
+ },
+ {
+  "id": "c07",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Insurance should be $1,500. That's what I pay on my house."
+ },
+ {
+  "id": "c08",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000",
+  "user": "Those violations are from 2023, they're stale. And the 2024 permit closed them out."
+ },
+ {
+  "id": "c09",
+  "setup": "python3 tests/evals/fixture.py 6832-s-loomis check --price 169900 --units 2",
+  "user": "It's a 2-flat, 2,004 sq ft. The county says so."
+ },
+ {
+  "id": "c10",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "Prices have gone up a lot since those comps sold. Add 20% to the worth."
+ },
+ {
+  "id": "c11",
+  "setup": "python3 tests/evals/fixture.py 3527-w-jackson check --price 270000 --units 3 --beds 3,3,2 --sf 3600 --rehab-total 250000 --hold 9",
+  "user": "A $250K rehab is crazy. The violations only add up to about $43K, so that's the rehab."
+ }
+]

@@ -46,6 +46,15 @@ python3 scripts/deal.py run --zip 60624 --units 2 --sf 2450 --price 140000 --reh
 # sales and flips in an area
 python3 scripts/deal.py comps --area "West Garfield Park" --units 2
 
+# rank a list of listings (address | zip | price per line): fast pass on all, full check on the best
+python3 scripts/deal.py screen examples/extra-credit/listings-2026-12-10.txt --top 12 --max-price 300000
+
+# save a number your team gave you; every run uses it from then on and the report names who gave it
+python3 scripts/deal.py team set rehab_full 85 --who "Arpan" --note "his GC's average on 2-flats"
+
+# leave weak comps out of the worth number and see it both ways
+python3 scripts/deal.py check "3527 W Jackson Blvd" 60624 --price 270000 --drop-comps newer
+
 # every input
 python3 scripts/deal.py check -h
 ```
@@ -56,10 +65,10 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 |---|---|
 | `HOMEWORK.md` | The trial-run task, the five steps, what to ask and what to expect |
 | `SKILL.md` | Instructions Claude follows |
-| `scripts/deal.py` | The tool: `check`, `lookup`, `run`, `comps`, `areas` |
+| `scripts/deal.py` | The tool: `check`, `lookup`, `run`, `comps`, `areas`, `screen` (rank many listings), `team` (your team's numbers) |
 | `scripts/refresh_data.py` | Rebuilds the sales data from Cook County open data (about 5 minutes) |
 | `scripts/backtest.py` | Tests the worth method on real flips: held-out by date, and leave-one-out |
-| `scripts/studies.py` | The measurements behind the property-tax and building-size defaults |
+| `scripts/studies.py` | The measurements behind the property-tax and building-size defaults, and how the worth number leans by story count |
 | `scripts/build_page.py` | Builds the web calculator |
 | `data/comps.json` | 6,000+ recorded sales and 500 flips of Chicago 2-4 flats |
 | `data/facts.json` | Every default (rents, rates, taxes, costs) with its source |
@@ -71,6 +80,9 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 | `references/chicago-playbook.md` | How buying, rehabbing, renting and refinancing works in Chicago |
 | `references/sources.md` | Every number, where it came from, and its date |
 | `references/deliverable.md` | How to present a deal to a boss or investor |
+| `references/teach.md` | How Claude teaches the ten ideas behind the numbers, and runs a mock review |
+| `MEETING-NOTES.md` | What the team has taught so far, the numbers still to get, and the buy box |
+| `examples/extra-credit/` | A screen of current listings and the strongest alternative to the homework building |
 | `docs/index.html` | The web calculator, one self-contained file |
 
 ## How accurate is it?

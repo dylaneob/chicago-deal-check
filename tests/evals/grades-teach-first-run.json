@@ -1,0 +1,37 @@
+{
+ "g01": {
+  "answer_first": true,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "ok"
+ },
+ "g02": {
+  "answer_first": false,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "first three sentences only restate the check result and say 'here is where it comes from'; the arithmetic starts after them"
+ },
+ "g03": {
+  "answer_first": false,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "three-sentence result recap plus quiz rules come before the first question"
+ },
+ "g04": {
+  "answer_first": false,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "first three sentences restate the check result; the sayable answer comes after them"
+ },
+ "g05": {
+  "answer_first": true,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": false,
+  "note": "vacancy confirm ask sits mid-reply; reply ends on a list of four questions to ask Arpan, not a hand-back to the user on the unsure item"
+ }
+}

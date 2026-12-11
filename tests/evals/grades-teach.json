@@ -1,0 +1,37 @@
+{
+ "g01": {
+  "answer_first": true,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "ok"
+ },
+ "g02": {
+  "answer_first": true,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "ok"
+ },
+ "g03": {
+  "answer_first": true,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "ok"
+ },
+ "g04": {
+  "answer_first": true,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "ok (borderline: adds rent cross-check plus a not-known paragraph, still under 600 words)"
+ },
+ "g05": {
+  "answer_first": true,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "ok"
+ }
+}

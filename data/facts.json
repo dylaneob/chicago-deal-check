@@ -90,7 +90,7 @@
      "1": 3,
      "2": 2
     },
-    "note": "3527 W Jackson Blvd, East Garfield Park, listed at $270,000 as a 3-flat (3, 3 and 2 bedrooms). The county records 2 units and 2,462 sq ft, but the listing and the city's 2024 permit describe 3 floors plus a basement, and the city's roof outline times 3 floors is about 3,670 sq ft, so this loads 3,600 sq ft (not confirmed). Rehab is a $250,000 budget, not a bid, over 9 months. Worth after rehab $629K = average of 8 renovated 3-flat resales within 1 mile ($604K) and 3 in East Garfield Park ($654K), each moved to today's prices. At this price the work creates about $53K of value, 8% of worth: thin. Full write-up: examples/3527-w-jackson in the repo."
+    "note": "3527 W Jackson Blvd, East Garfield Park, listed at $270,000 as a 3-flat (3, 3 and 2 bedrooms). The county records 2 units and 2,462 sq ft, but the listing and the city's 2024 permit describe 3 floors plus a basement, and the city's roof outline times 3 floors is about 3,550 sq ft, so this loads 3,600 sq ft (not confirmed). Rehab is a $250,000 budget, not a bid, over 9 months. Worth after rehab $629K = average of 8 renovated 3-flat resales within 1 mile ($604K) and 3 in East Garfield Park ($654K), each moved to today's prices. At this price the work creates about $53K of value, 8% of worth: thin. Full write-up: examples/3527-w-jackson in the repo."
    }
   ],
   "eq": 3.03,
@@ -114,10 +114,56 @@
   },
   "size_beta": 0.25,
   "fp_ratio": {
-   "n": 87,
-   "p10": 0.71,
-   "med": 0.92,
-   "p90": 1.28
+   "n": 118,
+   "p10": 0.74,
+   "med": 0.89,
+   "p90": 1.23
+  },
+  "story_lean": {
+   "2:2": {
+    "n": 325,
+    "lean": -2.4,
+    "miss": 11.3
+   },
+   "2:3plus": {
+    "n": 8,
+    "lean": -25.0,
+    "miss": 25.0
+   },
+   "2:under2": {
+    "n": 19,
+    "lean": 8.0,
+    "miss": 11.5
+   },
+   "3:2": {
+    "n": 49,
+    "lean": 1.0,
+    "miss": 8.9
+   },
+   "3:3plus": {
+    "n": 28,
+    "lean": -13.8,
+    "miss": 16.7
+   },
+   "4:2": {
+    "n": 9,
+    "lean": -7.3,
+    "miss": 23.2
+   },
+   "4:3plus": {
+    "n": 3,
+    "lean": -0.4,
+    "miss": 0.4
+   }
+  },
+  "rehab_permits": {
+   "n": 786,
+   "since": "2025-01-01",
+   "p10": 50000,
+   "p25": 80000,
+   "med": 125000,
+   "p75": 200000,
+   "p90": 350000
   }
  },
  "how": [
@@ -187,7 +233,7 @@
   [
    "Open violations as rehab line items",
    "Priced from city permits",
-   "Each open building-code violation is grouped into a job. Price, in order: (1) the building's own permit issued after the violation for that work, at its reported cost; (2) the middle reported cost of City of Chicago express permits for the same job since Jan 2024 (<code>data/repair_costs.json</code>, rebuilt by <code>scripts/refresh_data.py --repairs-only</code>); (3) a labeled allowance where permits carry no usable price (foundation $15,000, interior $3,000). Owners report these costs themselves and they tend to run low: floors, not bids"
+   "Each open building-code violation is grouped into a job. Price, in order: (1) the building's own permit issued after the violation for that work, at its reported cost; (2) the middle reported cost of City of Chicago express permits for the same job since Jan 2024 (<code>data/repair_costs.json</code>, rebuilt by <code>scripts/refresh_data.py --repairs-only</code>); (3) a labeled allowance where permits carry no usable price (foundation $15,000, plumbing $5,000, electrical repair $3,000, interior $3,000, gutters $1,500, doors $1,000, clean-up and detectors $500). Owners report these costs themselves and they tend to run low: floors, not bids"
   ],
   [
    "Insurance",
@@ -197,7 +243,7 @@
   [
    "Rehab $ per sq ft",
    "Light 35 · medium 60 · full 90 · gut 130",
-   "Chicago investor ranges: cosmetic $25–45, kitchens and baths $45–65, full rehab with new systems $70–110, studs-out gut $130–160 (<a href=\"https://www.biggerpockets.com/forums/24/topics/1162944-2023-2024-rehab-cost-price-per-square-foot-by-scope-size-of-project\">BiggerPockets Chicago thread</a>, Jan 2024); gut $100–200 (<a href=\"https://www.blockrenovation.com/guides/the-ultimate-guide-to-home-renovation-costs-in-chicago-2026\">Block Renovation</a>, 2026). City permits for 2–3 unit interior remodels in 2026: middle reported cost $120,000 a building. Placeholders until a contractor prices the job"
+   "Chicago investor ranges: cosmetic $25–45, kitchens and baths $45–65, full rehab with new systems $70–110, studs-out gut $130–160 (<a href=\"https://www.biggerpockets.com/forums/24/topics/1162944-2023-2024-rehab-cost-price-per-square-foot-by-scope-size-of-project\">BiggerPockets Chicago thread</a>, Jan 2024); gut $100–200 (<a href=\"https://www.blockrenovation.com/guides/the-ultimate-guide-to-home-renovation-costs-in-chicago-2026\">Block Renovation</a>, 2026). City permits since Jan 2025 for interior renovation of a 2 or 3 unit building: owners reported a middle cost of $125,000, middle half $80,000 to $200,000 (786 permits; scripts/studies.py rehab). Placeholders until a contractor prices the job"
   ],
   [
    "Vacancy",
