@@ -11,7 +11,7 @@ Written 2026-12-11. Every accuracy number here is printed by a script in this re
 - **Real addresses:** 470 flips offline and 121 live addresses (80 flips in 55 neighborhoods; 41 current listings, of which 33 ran, in 15). The later listing screen ran 291 listings in 33 neighborhoods. No crashes and no impossible numbers at the end; every class of bug found is listed with its fix (section 1).
 - **New since the first pass:** screen a list of listings, leave comps out and see both answers, save the team's own numbers, a teaching guide and mock review, three measured cautions (story count, already renovated, rehab for scale), and four more public records in every lookup (who the tax bill goes to, City hearing fines, the scofflaw list, the historic rating). Section 5.
 - **Extra credit:** 373 live listings screened. Nothing is a clean pass; one building is worth a call (section 6).
-- **Honest gaps:** section 8. Sections 1 to 10 are on the public repo. Section 11 (the lead list) is not pushed.
+- **Honest gaps:** section 8, and the end of section 11. Everything through section 11 is on the public repo.
 
 `FABLE-UPGRADE-HANDOFF.md` was not in the repo or on any drive. The work followed the written brief and the failures found by running the tool on 3527 W Jackson Blvd.
 
@@ -236,7 +236,7 @@ A separate checker went through `references/method.md` and `references/sources.m
 - **The story-count lean rests on 19 and 28 buildings**, and they are the same flips the backtest uses. It is printed as a caution, not applied.
 - **No building was walked and no contractor priced one.** Every rehab figure for the extra-credit buildings is cost per square foot.
 - **Listings were read on Dec 10, 2026** from one site. Prices and status change daily.
-- **Sections 1 to 10 are pushed** (Dec 11, 2026): the public repo and its release ZIP hold that version. Section 11 was added after that push.
+- **Sections 1 to 11 are pushed** (Dec 11, 2026): the public repo and its release ZIP hold this version.
 
 ## 9. What changed, by file
 
