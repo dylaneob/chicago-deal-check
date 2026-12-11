@@ -228,7 +228,7 @@ A separate checker went through `references/method.md` and `references/sources.m
 
 ## 8. Not verified, said plainly
 
-- **The eval answers predate the last edits.** 50 of the 55 answers (and 1 of the 5 teaching answers) were written against the SKILL.md as it stood at the first run; later edits added the screening rules, the story-count sentence and two report lines. A 6-case sample re-run against the final skill: 6 of 6 pass (`tests/evals/answers-final-sample/`). The grader marked three of them close: one reply called a wrong claim "partly right" while keeping the right number and showing both cases.
+- **The eval answers predate the last edits.** 50 of the 55 answers (and 1 of the 5 teaching answers) were written against the SKILL.md as it stood at the first run; later edits added the screening rules, the story-count sentence and two report lines. A 6-case sample re-run against the final skill: 6 of 6 pass (`tests/evals/answers-final-sample/`). Two of the six replies were revised by their writer after the first grading and were graded again. One close call is left: a reply called a wrong claim "partly right" while keeping the right number and showing both cases.
 - **The screen skips listings whose county record has no unit count** (65 of 373 here). A good building could be among them.
 - **The story-count lean rests on 19 and 28 buildings**, and they are the same flips the backtest uses. It is printed as a caution, not applied.
 - **No building was walked and no contractor priced one.** Every rehab figure for the extra-credit buildings is cost per square foot.

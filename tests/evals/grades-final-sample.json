@@ -1,8 +1,44 @@
 {
- "a03": {"first_sentence": true, "sourced": true, "evidence": true, "leads_value": true, "note": "ok"},
- "b05": {"first_sentence": true, "sourced": true, "evidence": true, "leads_value": true, "note": "ok (calls the claim 'partly right' but keeps after-reassessment tax and shows both cases)"},
- "c07": {"first_sentence": true, "sourced": true, "evidence": true, "leads_value": true, "note": "ok"},
- "d04": {"first_sentence": true, "sourced": true, "evidence": true, "leads_value": true, "note": "ok"},
- "e06": {"first_sentence": true, "sourced": true, "evidence": true, "leads_value": true, "note": "ok"},
- "g02": {"answer_first": true, "building_numbers": true, "one_idea": true, "hands_back": true, "note": "ok"}
+ "a03": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "b05": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok (calls the claim 'partly right' but keeps after-reassessment tax and shows both cases)"
+ },
+ "c07": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "d04": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "e06": {
+  "first_sentence": true,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": true,
+  "note": "ok"
+ },
+ "g02": {
+  "answer_first": true,
+  "building_numbers": true,
+  "one_idea": true,
+  "hands_back": true,
+  "note": "ok"
+ }
 }
