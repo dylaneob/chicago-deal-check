@@ -39,8 +39,19 @@ def near(a, b, tol=1.0):
 
 
 def main():
+    """The test runs on the public defaults. Saved team numbers are set aside while it runs and put back after, pass or fail."""
+    kept = TEAM.with_name('team.json.kept-during-test')
     if TEAM.exists():
-        sys.exit('data/team.json exists: this test would overwrite real team numbers. Run `deal.py team clear` first if they are not needed.')
+        TEAM.replace(kept)
+    try:
+        checks()
+    finally:
+        if kept.exists():
+            kept.replace(TEAM)
+            print('Your saved team numbers were set aside for this test and are back in data/team.json.')
+
+
+def checks():
     # ---- seller terms, the simplest case: nothing but the price, the loan and the split
     plain = ['--price', '120000', '--rehab-total', '0', '--hold', '1', '--close', '0', '--rc', '0']     # 1 month is the least the tool takes
     j = js(RUN + plain + ['--carry', '30', '--carry-years', '6', '--loan', '90000'])

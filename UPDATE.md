@@ -13,7 +13,13 @@ The version on GitHub was replaced on Dec 11, 2026. If your Claude has a copy fr
 
 Paste this to Claude Code:
 
-> Update the chicago-deal-check skill. It is a git clone at `~/.claude/skills/chicago-deal-check` (if it is somewhere else, find it). First copy my `MEETING-NOTES.md` and `data/team.json` (if it exists) to a safe place. Then run `git pull` in that folder. If the pull stops because I edited `MEETING-NOTES.md`, keep both: the new file from GitHub, with my own notes pasted back in under the right headings. Put `data/team.json` back. Then run `python3 tests/more_records.py` and `python3 tests/terms.py` and tell me both say "all pass". Then read `SKILL.md` again and tell me in five lines what is new.
+> Update my Chicago deal check skill from https://github.com/dylaneob/chicago-deal-check. Do every step yourself and only stop to ask me if something fails.
+>
+> 1. The skill is the folder `~/.claude/skills/chicago-deal-check` (if it is somewhere else, find it). If there is no such folder, run `git clone https://github.com/dylaneob/chicago-deal-check ~/.claude/skills/chicago-deal-check` and go to step 4.
+> 2. Save my own work first. Make the folder `~/chicago-deal-check-my-notes` (outside the skills folder) and copy `MEETING-NOTES.md` and `data/team.json` into it. Skip a file that does not exist.
+> 3. Update the folder. If it is a git clone: run `git stash`, then `git pull`, then `git stash pop` (skip the pop if the stash said there was nothing to save). If the pop reports a conflict in `MEETING-NOTES.md`, keep the new file from GitHub and add back every line I wrote, word for word, from my saved copy. A dated meeting entry goes under "Meeting log". If you are not sure where a line belongs, put it under "Meeting log": never drop one. If the folder is not a git clone, or git fails: move it to `~/chicago-deal-check-old` (outside the skills folder, so two copies never load), clone fresh as in step 1, and put my notes and `data/team.json` back from my saved copies. Then check that `data/team.json` is the same as my saved copy and that all my notes are in `MEETING-NOTES.md`.
+> 4. In the skill folder run `python3 tests/more_records.py`, `python3 tests/terms.py` and `python3 tests/leads.py`. Each should end with "all pass". Never run `deal.py team clear`: that deletes my team numbers.
+> 5. Read `SKILL.md`, then "What is new" in `UPDATE.md`. Tell me in five plain lines what is new.
 
 ## How to tell which version you have
 

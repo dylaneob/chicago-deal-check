@@ -19,8 +19,19 @@ def run(cmd):
 
 
 def main():
+    """The test runs on the public defaults. Saved team numbers are set aside while it runs and put back after, pass or fail."""
+    kept = TEAM.with_name('team.json.kept-during-test')
     if TEAM.exists():
-        sys.exit('data/team.json exists: this test would overwrite real team numbers. Run `deal.py team clear` first if they are not needed.')
+        TEAM.replace(kept)
+    try:
+        checks()
+    finally:
+        if kept.exists():
+            kept.replace(TEAM)
+            print('Your saved team numbers were set aside for this test and are back in data/team.json.')
+
+
+def checks():
     bad = []
 
     def check(name, ok, detail=''):
