@@ -64,6 +64,9 @@ def main():
         'Indiana worth from 1 mile': usd(other('5630-s-indiana', 180000, '2,2', 'full', '--method', 'mile')['result']['arv']),
         'Ada at medium': vc(ada['medium']), 'Ada at full': vc(ada['full']), 'Ada cash left in': usd(-ada['medium']['result']['cash']),
         'Throop at medium': vc(thr['medium']), 'Throop at full': vc(thr['full']), 'Carpenter at medium': vc(car),
+        'Carpenter kept each month': usd(car['result']['keep']).replace('$-', 'loses $'),
+        'Throop kept at 3,2': usd(other('4808-s-throop', 149900, '3,2', 'medium')['result']['keep']),
+        'Carpenter kept with 3-bedroom units': usd(other('8626-s-carpenter', 149900, '3,3', 'medium')['result']['keep']),
     }
     bad = 0
     for path, want in docs.items():

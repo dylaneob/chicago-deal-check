@@ -8,7 +8,7 @@ Written 2026-12-11. Every accuracy number here is printed by a script in this re
 
 - **Worth number:** typical miss 12.9% to 11.2% on 153 resales the tool had never seen; within 15% from 56% to 63%; within 25% from 78% to 82%. The most expensive quarter is still predicted about 22% low: that is the floor (section 3).
 - **How it answers:** the old skill passed 0 of a 15-case sample of the behavior tests, because it never opened with a check result or led with value created (two of the four rules, and neither existed before); it already sourced its numbers and weighed evidence, 15 of 15 on both. The new one passed 53 of 55 on the first run and 55 of 55 after two fixes. Teaching cases: 1 of 5, then 5 of 5 (sections 1 and 5).
-- **Real addresses:** 470 flips offline and 121 live addresses in 55 neighborhoods. No crashes and no impossible numbers at the end; every class of bug found is listed with its fix (section 1).
+- **Real addresses:** 470 flips offline and 121 live addresses (80 flips in 55 neighborhoods; 41 current listings, of which 33 ran, in 15). The later listing screen ran 291 listings in 33 neighborhoods. No crashes and no impossible numbers at the end; every class of bug found is listed with its fix (section 1).
 - **New since the first pass:** screen a list of listings, leave comps out and see both answers, save the team's own numbers, a teaching guide and mock review, and three measured cautions (story count, already renovated, rehab for scale). Section 5.
 - **Extra credit:** 373 live listings screened. Nothing is a clean pass; one building is worth a call (section 6).
 - **Honest gaps:** section 8. Nothing has been pushed to the public repo.
@@ -76,6 +76,8 @@ By what the building really resold for:
 
 The old tool's main-case answer read as a deal that pays $923 a month. The new one says the same building is thin: the work creates about $53,000 of value on a number that is typically off by more than that.
 
+Old-tool figures are saved runs of the version on `main`: `tests/baseline/3527-w-jackson-before.md` (as recorded) and `tests/baseline/3527-w-jackson-before-as-listed.md` (as listed, run again on Dec 11 2026). The as-recorded rows use the default 6-month hold, the as-listed rows 9 months.
+
 ### Behavior evals (`tests/evals/`, 55 cases, answered by Opus at high effort, graded by a separate grader)
 
 | Situation | Old skill (15-case sample, 3 per situation) | New skill, first run | New skill, after two fixes |
@@ -106,7 +108,7 @@ How to read this honestly:
 
 | | Offline: every renovated flip, at the price the flipper paid | Live: full lookup on current listings and flips |
 |---|---:|---:|
-| Buildings run | 470 | 121 (41 listings read from Redfin on Dec 10 2026, 80 flips; 55 community areas) |
+| Buildings run | 470 | 121: 41 listings read from Redfin on Dec 10 2026 (33 ran, in 15 community areas; 8 stopped) and 80 flips (78 ran, in 55 community areas) |
 | Crashes | 0 | 0 |
 | Impossible or self-contradicting numbers | 0 | 0 |
 | Stopped with a plain reason instead of a number | 5 (too few nearby sales) | 10: 6 county record has no unit count; 3 too few nearby sales to estimate worth; 1 no parcel recorded at that address (nearest match is on a different street) |
@@ -193,7 +195,7 @@ After the first pass the tool was used the way it will really be used: on a list
 |---|---|---|
 | `check --drop-comps newer / PIN / address` | Re-runs the worth number without the comps a user objects to, prints both numbers, warns when the basis got weaker, and keeps the result with every comp in as the headline | Applied to every held-out flip: typical miss 11.0% against 11.2%, 80% against 82% within 25%; on the tuning flips 11.5% against 11.3%. Inside the noise, so it is offered per building, not made the default |
 | `deal.py team` | Saves the team's own rehab rates, loan terms and running costs; every report then uses them and tags the line as a team number with who gave it | `tests/team_numbers.py`: 14 checks (changes the result, loses to a typed flag, leaves no trace when cleared) |
-| `deal.py screen` | Runs a listings file: a county-only pass on every line, the full check on the best rows, a gut-rehab column, "look at first" flags, resumable | On 465 real flips at the flipper's own price 364 pass (78%). On 373 live listings: 82 could not be checked, 196 do not work, 42 thin, 53 pass on the defaults. All 16 top rows were cheap for a reason outside the county's records (section 6) |
+| `deal.py screen` | Runs a listings file: a county-only pass on every line, the full check on the best rows, a gut-rehab column, "look at first" flags, resumable | On 465 real flips at the flipper's own price 364 pass (78%). On 373 live listings: 82 could not be checked, 196 do not work, 40 thin, 55 pass on the quick pass with the defaults; after the full check on the top 16, 42 thin and 53 pass. All 16 top rows were cheap for a reason outside the county's records (section 6) |
 | Story-count note | Prints beside the worth number when the county's story count puts the building in a group the method leans on | `scripts/studies.py stories`: 2 units under 2 stories ran 8.0% high on 19 flips; 3 units at 3 stories or more ran 13.8% low on 28; 2 units at 2 stories 2.4% low on 325. Too few to correct by, so the number is not changed |
 | Already-renovated warning | When city permits show interior work since the last sale, says the asking price is then the evidence of worth | Found on the screen's top row (6835 S Champlain: renovated in 2020, unsold after 71 days and a $35,000 cut). Fires on 2 of the 11 saved buildings, both correctly; not on the homework building (its 2024 permit is a porch) |
 | Rehab for scale | One line under the rehab row: where this rehab sits among real permits | `scripts/studies.py rehab`: 786 city permits since 2025 for interior renovation of a 2 or 3 unit building, middle reported cost $125,000, middle half $80,000 to $200,000. Owner-reported, so a yardstick, not a price |
@@ -241,7 +243,7 @@ A separate checker went through `references/method.md` and `references/sources.m
 |---|---|
 | `scripts/deal.py` | Building size from every source side by side; worth = unit-count rule + price trend + a size step; current tax and the tax after reassessment; insurance by size; open violations priced; value created, worth needed and what investors paid; a tag on every line; the "works only with a smaller loan" result; plain stops for a missing unit count and a wrong-street match; a vacant-or-dangerous warning; `--drop-comps`; `screen` (rank many listings, resumable); `team` (the team's own numbers) |
 | `scripts/backtest.py` | Held-out test by date (train before March 2026, test after), every rule tried, error by price quarter |
-| `scripts/studies.py`, `data/studies.json` | The measurements behind the tax and building-size defaults |
+| `scripts/studies.py`, `data/studies.json` | The measurements behind the tax and building-size defaults. Second round: two new measurements (`stories`, `rehab`); the experiments table now scores the shipped `--drop-comps newer` rule |
 | `scripts/refresh_data.py`, `data/repair_costs.json` | Repair costs by job type from city permits since 2024; year built and size on every sale |
 | `data/facts.json` | New defaults with sources: reassessment year, insurance per sq ft, repair allowances, footprint share 0.89, size step 0.25 |
 | `SKILL.md` | Step 1b (reconcile the building), value created first, the push-back steps, the rules, and three new steps: screen a list, teach, after a meeting |
@@ -249,7 +251,6 @@ A separate checker went through `references/method.md` and `references/sources.m
 | `references/teach.md`, `MEETING-NOTES.md` | New: how to teach the ten ideas and run a mock review; where the team's numbers and buy box go |
 | `examples/` | The homework write-up and its four cases regenerated; `extra-credit/` added |
 | `tests/` | New: baseline, after, the address runs, 60 behavior cases with a scorer, and four small tests (page matches tool, team numbers, docs match tool, story note and renovated warning) |
-| `scripts/studies.py`, `scripts/backtest.py` | Two new measurements (`stories`, `rehab`); the experiments table now scores the shipped `--drop-comps newer` rule |
 | `HOMEWORK.md`, `README.md`, `CONNECT.md` | Updated numbers; how to learn it; what to do after each meeting; what to connect Claude to |
 | `docs/index.html` | Rebuilt from the same numbers; `tests/page_matches_cli.py` checks it against the tool |
 

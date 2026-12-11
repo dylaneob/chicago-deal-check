@@ -65,6 +65,8 @@ Full report: `5630-s-indiana-full-rehab.md`.
 
 8626 S Carpenter St ($149,900) creates $137,192 (31%) at a medium rehab but loses $319 a month at the full loan, and at a full rehab it does not work; the city cited it as vacant in 2019.
 
+How these three were run: the tool's full check at the asking price, the county's unit count and size, a 9-month hold, and two 2-bedroom units (`--beds 2,2`), for example `deal.py check "8626 S Carpenter St" 60620 --price 149900 --beds 2,2 --rehab medium --hold 9`. The mix comes from the bedroom total on each Redfin listing, split evenly: Ada and Carpenter list 4 bedrooms; Throop lists 5 and was run at the lower mix (as a 3-bedroom and a 2-bedroom it keeps $549 a month instead of $126). The tool's own guess when no mix is given is two 3-bedroom units, which reads better than the listings support: at that mix Carpenter would keep $526 a month. Nobody has counted the bedrooms in each unit.
+
 ## Why the top of the screen was not real
 
 The screen ranks by value created at the asking price. A listing agent knows what renovated buildings resell for too, so a building priced far below that number is cheap for a reason. All 16 carried the flag "priced under 40% of the worth number". The reasons, read from the listings and the city's records:
@@ -98,6 +100,7 @@ The screen ranks by value created at the asking price. A listing agent knows wha
 
 - No building here has been walked, and no contractor has priced one. Every rehab figure is the tool's cost per square foot.
 - Rents are HUD Fair Market Rents; the rent CHA approves for each address is not known.
+- The bedroom mix of 6237 S Ada, 4808 S Throop and 8626 S Carpenter is the listing's bedroom total split evenly, not a count of each unit.
 - Legal unit counts (zoning certificates), court cases, liens and unpaid taxes are not in open data.
 - Listings change daily. These were read on Dec 10, 2026; a listing may be under contract or repriced by the time it is called.
 - 82 of the 373 listings could not be screened (65 because the county record has no unit count). A good building could be among them.
