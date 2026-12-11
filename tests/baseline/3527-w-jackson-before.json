@@ -1,0 +1,189 @@
+{
+ "inputs": {
+  "close": 3,
+  "cont": 10,
+  "hold": 6,
+  "hm": 10,
+  "capr": 7.5,
+  "vac": 6,
+  "mgmt": 8,
+  "mnt": 8,
+  "capex": 5,
+  "tax": 2.08,
+  "ins": 3000,
+  "gal": 4000,
+  "other": 50,
+  "ltv": 70,
+  "rate": 7.5,
+  "term": 30,
+  "rc": 2,
+  "dmin": 1.0,
+  "units": 2,
+  "sf": 2462.0,
+  "price": 270000.0,
+  "arv": 488000.0,
+  "tier": "medium",
+  "psf": 60,
+  "rehab_total": null,
+  "beds": [
+   3,
+   3
+  ],
+  "basis": "s8",
+  "rents": [
+   2586,
+   2586
+  ],
+  "rent_source": "HUD Fair Market Rent for the Chicago metro (what a CHA voucher is built on)",
+  "area": "East Garfield Park",
+  "arv_manual": false,
+  "notes": []
+ },
+ "result": {
+  "arv": 488000.0,
+  "price": 270000.0,
+  "rehab": 162492.0,
+  "buy_closing": 8100.0,
+  "holding": 27432.600000000002,
+  "all_in": 468024.6,
+  "rent_month": 5172,
+  "gross": 62064,
+  "vacancy": 3723.8399999999997,
+  "collected": 58340.16,
+  "management": 4667.2128,
+  "repairs": 4965.12,
+  "reserve": 3103.2,
+  "tax": 10150.4,
+  "insurance": 3000,
+  "water": 1425.1200000000001,
+  "other": 600,
+  "costs": 27911.0528,
+  "noi": 30429.107200000002,
+  "loan": 341600.0,
+  "ltv_loan": 341600.0,
+  "dscr_capped": false,
+  "mortgage_year": 28662.201134595416,
+  "cash": -133256.59999999998,
+  "keep": 147.24217211704885,
+  "lender_dscr": 1.4843372169125528,
+  "rate": 7.5,
+  "income_value": 405721.4293333334
+ },
+ "worth_basis": {
+  "units_used": 2,
+  "mile": {
+   "value": 470000,
+   "basis": "flips",
+   "n_sales": 161,
+   "n_flips": 23
+  },
+  "area": {
+   "value": 507000.0,
+   "basis": "flips",
+   "n_sales": 62,
+   "n_flips": 10
+  },
+  "arv": 488000.0,
+  "method": "blend"
+ },
+ "scenarios": {
+  "As entered": {
+   "keep": 147.24217211704885,
+   "cash": -133256.59999999998
+  },
+  "Rents 10% lower": {
+   "keep": -232.79638788295082,
+   "cash": -133256.59999999998
+  },
+  "Rate 1 point higher": {
+   "keep": -90.84952659074982,
+   "cash": -133256.59999999998
+  },
+  "Worth 10% less": {
+   "keep": 470.68051490534407,
+   "cash": -166733.39999999997
+  },
+  "Vacancy 10%": {
+   "keep": -43.08742788295149,
+   "cash": -133256.59999999998
+  },
+  "All three bad": {
+   "keep": -123.64057393167452,
+   "cash": -166733.39999999997
+  }
+ },
+ "max_price_all_cash_back": 147791.0858400587,
+ "subject": {
+  "pin": "16142140080000",
+  "address": "3527 W Jackson Blvd",
+  "zip": "60624",
+  "community_area": "East Garfield Park",
+  "units": 2,
+  "bldg_sf": 2462.0,
+  "land_sf": 3500.0,
+  "beds_total": 5.0,
+  "full_baths": 2.0,
+  "year_built": 1889,
+  "exterior": "Masonry",
+  "basement": "Full",
+  "heat": "Hot Water Steam",
+  "assessor_class": "211",
+  "lat": 41.8769238931,
+  "lon": -87.7145789972,
+  "assessed_value": 24000.0,
+  "assessed_year": "2026",
+  "assessor_market_value": 240000.0,
+  "sale_history": [
+   {
+    "date": "2018-09-04",
+    "price": 1.0,
+    "deed": "Other"
+   }
+  ],
+  "notes": [
+   "Open building-code violations: ask for the inspection report and whether there is a court case.",
+   "The last recorded transfer was for almost nothing: a transfer between related parties, not a market sale."
+  ],
+  "city": {
+   "violations_total": 4,
+   "violations_open": 4,
+   "violations_latest": [
+    {
+     "date": "2023-06-26",
+     "status": "OPEN",
+     "what": "REPAIR DEFECTIVE FOUNDATION"
+    },
+    {
+     "date": "2023-06-26",
+     "status": "OPEN",
+     "what": "FLAKY INTERIOR PAINT"
+    },
+    {
+     "date": "2023-06-26",
+     "status": "OPEN",
+     "what": "CHIMNEY"
+    },
+    {
+     "date": "2023-06-26",
+     "status": "OPEN",
+     "what": "REPLACE D&H PORCH"
+    }
+   ],
+   "permits_total": 1,
+   "permits_latest": [
+    {
+     "date": "2024-10-25",
+     "type": "PERMIT - RENOVATION/ALTERATION",
+     "cost": "32050",
+     "what": "SPR 2019 CBRC: EXTERIOR REPAIRS TO FRONT PORCH AND REPLACEMENT OF REAR PORCH AND RETAINING WALL AT E"
+    }
+   ]
+  },
+  "links": {
+   "Assessor record": "https://www.cookcountyassessoril.gov/pin/16142140080000",
+   "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
+   "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
+   "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+  }
+ }
+}

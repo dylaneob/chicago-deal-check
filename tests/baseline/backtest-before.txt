@@ -1,0 +1,17 @@
+method    tested  typical miss  within 15%  within 25%    lean
+blend        468         12.1%         59%         79%   -0.9%
+mile         468         13.0%         57%         78%   -1.9%
+area         468         11.8%         60%         78%   -0.6%
+lean: + means the method guessed high, - means low (middle flip)
+
+blend, by what the building really resold for:
+  cheapest quarter         $  150,000 to $  375,000   117 flips  typical miss  17.2%  lean  +16.5%
+  second quarter           $  375,000 to $  458,000   117 flips  typical miss   9.3%  lean   -0.8%
+  third quarter            $  459,900 to $  580,000   117 flips  typical miss   8.4%  lean   -5.4%
+  most expensive quarter   $  580,000 to $3,125,000   117 flips  typical miss  18.4%  lean  -12.0%
+
+area, by what the building really resold for:
+  cheapest quarter         $  150,000 to $  375,000   117 flips  typical miss  17.1%  lean  +16.5%
+  second quarter           $  375,000 to $  458,000   117 flips  typical miss   9.3%  lean   +0.0%
+  third quarter            $  459,900 to $  580,000   117 flips  typical miss   8.3%  lean   -4.6%
+  most expensive quarter   $  580,000 to $3,125,000   117 flips  typical miss  15.9%  lean  -11.4%
