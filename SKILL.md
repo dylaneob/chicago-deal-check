@@ -31,11 +31,14 @@ Compare the sources side by side and say out loud where they disagree:
 | Stories | county record, permit text (`size.permit_stories`), city footprint file, listing photos or Street View |
 | Size | county living area, and footprint x stories x the usual living-area share (`size.rows`) |
 | Condition | open violations with inspector comments (`city.violations_open_list`), permits with reported cost (`city.permits`) |
+| Seller and legal trouble | who the tax bill goes to (`more.owner`: a person, a company, a lender, a trust, an estate), City hearing cases and fines (`more.hearings`), the scofflaw list (`more.scofflaw`), the historic survey rating (`more.historic`) |
 
 Then decide, and say which source you used and why:
 - If two sources agree against the county (for example the listing and a city permit both say 3 stories), use them: pass `--units N --sf N`. The size stays **Unverified** until someone counts floors or measures.
 - If only the listing disagrees with the records, run the check both ways and show both.
 - Never average two sizes or pick the one that makes the deal look better. The report prints the deal at each size; show that table.
+- Read the seller line and say it. A company as the taxpayer of record is usually an investor who already knows the resale prices; a lender sells as-is; an estate needs someone who can sign. The tool keeps the kind of owner and an organization's name, never a person's name: do not look one up or print one.
+- Hearing fines are a title question, not a rehab cost. Say the amount, say that whether it was paid is not in the data, and say that a title search answers it.
 - The legal unit count is not in open data. Say so every time the count matters, and name who has it (zoning certificate from the city).
 
 ### 2. Run the check
@@ -48,7 +51,7 @@ No internet (for example a chat sandbox)? Use the offline form with facts from t
 ```bash
 python3 scripts/deal.py run --zip 60624 --units 2 --sf 2450 --price 140000
 ```
-`python3 scripts/deal.py check -h` lists every input. Add `--json` for raw numbers (`check.result`, `check.value_created`, `check.worth_needed_all_cash_back`, `check.break_even_loan`, `check.comp_quality`, `check.story_lean`, `check.renovated_since_sale`, `check.investor_buys`, `check.unverified`). If the report prints a **Story count** line, say it when you give the worth number: the method has leaned that way on buildings recorded with this story count.
+`python3 scripts/deal.py check -h` lists every input. Add `--json` for raw numbers (`check.result`, `check.value_created`, `check.worth_needed_all_cash_back`, `check.break_even_loan`, `check.comp_quality`, `check.story_lean`, `check.renovated_since_sale`, `check.also_on_record`, `check.investor_buys`, `check.unverified`). If the report prints a **Story count** line, say it when you give the worth number: the method has leaned that way on buildings recorded with this story count.
 
 ### 3. Fix the inputs before trusting the output
 The first run uses defaults. Change the ones that matter, then run again:
@@ -104,7 +107,7 @@ A screen is not an answer. Every row uses the same guesses (list price, a medium
 1. Take the top 3 to 5 rows. For each, read the listing (unit mix, bedrooms, condition, occupancy, any court or violation language) and do step 1b.
 2. Run the full `check` on each with its real facts and a rehab level picked from evidence.
 3. Open its closest renovated sales and confirm they are comparable: same number of stories, same kind of building (a front two-flat, not a rear cottage or a one-story with a basement unit), a size within about a third. If they are not, the worth number is too high for this building, however good the row looks. A **Story count** line in the report is the measured version of this.
-4. Ask why it is cheap. The rows at the top of a screen are there because the price is far below what renovated buildings nearby resell for, and a listing agent knows those resale prices too. There is always a reason: it needs a gut, it is not like the comps, there is a court case, or it cannot be shown. Find the reason before believing the row. If the photos show it is **already renovated** (the report warns when permits show interior work since the last sale), the worth number does not apply: a renovated building that has sat unsold at a price is not worth more than that price, so its asking price and days on the market are the evidence of worth.
+4. Ask why it is cheap. The rows at the top of a screen are there because the price is far below what renovated buildings nearby resell for, and a listing agent knows those resale prices too. There is always a reason: it needs a gut, it is not like the comps, there is a court case, or it cannot be shown. Find the reason before believing the row. If the photos show it is **already renovated** (the report warns when permits show interior work since the last sale), the worth number does not apply: a renovated building that has sat unsold at a price is not worth more than that price, so its asking price and days on the market are the evidence of worth. The report's seller line (who the tax bill goes to) and its City hearing cases line are two reasons the records can give: a lender, an estate, or thousands in hearing fines each explain a low price.
 5. Run each survivor and the building it would replace at the **same rehab levels** (`--rehab medium`, `full`, `gut`) so they are compared on one yardstick, not one at a bid and one at a default.
 6. Present the one that survives beside the building it would replace, same layout, with its Unverified list. Say what has to be true for it to work and what would kill it. If none survives, say so: "nothing on this list beats it" is a real answer.
 Never call a building "the best buy". Say it is the strongest on this screen, on public records, before anyone has walked it.

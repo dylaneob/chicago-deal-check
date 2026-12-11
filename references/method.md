@@ -149,6 +149,29 @@ Each open building-code violation is grouped into a job (porch, masonry, chimney
 
 The total is added to the rehab when the rehab is figured per square foot. With `--rehab-total` (a bid or a budget) the violations are listed but not added, because a real scope should already include them. Owners report permit costs themselves and they tend to run low: treat every line as a floor.
 
+## 1d. Four more records: the seller, hearing fines, the scofflaw list, the historic rating
+
+Every live lookup also reads four small public records. None of them changes a number. They answer "why is it cheap" and "who am I dealing with" from records instead of from a guess.
+
+| Record | Data set | What the report says | What it cannot say |
+|---|---|---|---|
+| Who the tax bill goes to | County parcel addresses (`3723-97qp`), newest year | The kind of taxpayer (a person, a company, a bank or loan servicer, a trust, an estate, a public body) and whether the bill goes to the building or to another town | The mailing file lags a sale by months. A person's name is never kept or printed; an organization's is |
+| City hearing cases | Ordinance violations filed with the Department of Administrative Hearings (`6br9-quuz`), by street number, direction, name and type | How many cases, how many from the Department of Buildings, the years, how many were decided against the respondent, and the fines imposed | Whether a fine was paid, and whether a judgment was recorded against the building: that is a title search. Circuit Court cases are not in this data set |
+| Scofflaw list | Building Code Scofflaw List (`crg5-4zyp`), every twice-a-year list since September 2021 | On the newest list, or on an earlier one and since dropped, with the Circuit Court case number | Court cases that never reached the list |
+| Historic rating | Chicago Historic Resources Survey, Orange and Red buildings (`2u8t-236p`) | Orange or Red: a demolition permit is held for up to 90 days of review; renovation permits are not held | The city says this data set does not hold the whole survey, so "not rated" is not printed |
+
+Rules built in:
+- **A fine is counted once per case.** The city's file has one row per violation and carries the case's fine on every row. Checked on the Department of Buildings cases heard May 20 to 23, 2019 that carried a fine: 30 cases, 24 of them with two or more rows, and all 24 had one amount on every row (one 28-row case had $13,000 on each). Adding the rows overstates it several times over: on 6913 S Wabash the rows add to $133,300 and the three cases to $17,700. The tool takes one fine per docket number (`tests/more_records.py`).
+- **Fines are not added to the rehab or to all in.** They are owed by whoever was named in the case. What a buyer needs is a judgment and lien search, so the fines go to the Unverified list, and to the warnings at $10,000 or more.
+- **The street type must match.** A case on 71st St is not a case on 71st Pl.
+- **No person's name.** The kind of owner is read from the mailing name by pattern (LLC, INC, SAVINGS, TRUST, ESTATE OF and so on). The name itself is kept only for an organization, and only when it holds a word no person is called. Loan, Na, Co, Church and Bank are people's names too, so a name with only those reads as a person and is never printed (`tests/more_records.py`).
+- **The ZIP decides the state.** The county's file marks a Texas ZIP as IL on 6237 S Ada. A city name the county cut at 12 letters is left out rather than printed wrong.
+- **The scofflaw list gives address ranges** ("7945-7955 S DREXEL AVE"). A building matches when its number is inside the range on the same side of the street.
+
+Run on the 16 listings that got the full check on Dec 10, 2026 (`examples/extra-credit/also-on-record.json`, read Dec 11): the tax bill goes to 3 a company, 4 a bank or loan servicer, 9 a person (4 of them at the building). 7 of the 16 have City hearing fines on record, $38,400 in all; the largest is $17,700 at 6913 S Wabash Ave (3 cases, latest 2019). 0 are rated in the historic survey and 0 are on the scofflaw list.
+
+Limits: the owner kind is a pattern match on a name, so a person whose name looks like a company's word can be misread; the mailing file can still show the last owner; a building with no hearing cases can still have a Circuit Court case.
+
 ## 2. Kept each month
 
 All inputs have defaults in `data/facts.json`, each with its source in `references/sources.md`.

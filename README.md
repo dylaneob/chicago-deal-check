@@ -8,7 +8,7 @@ A Claude skill, a command-line tool and a web calculator that answer three quest
 2. **What is it worth after the rehab?** From recorded Cook County sales and real flips near the building.
 3. **How much do we keep each month?** After rent, vacancy, management, repairs, property tax, insurance, water and the refinance mortgage.
 
-It also shows the sales behind the worth number, a what-if table, the most you could pay and still get all your cash back at the refinance, and what the county and city have on file for the building (sale history, assessed value, zoning, permits, and open code violations priced as repair jobs). It checks the building's size and unit count across the county record, city permits and the city's building footprint, and tags every line Verified, Estimate or Unverified.
+It also shows the sales behind the worth number, a what-if table, the most you could pay and still get all your cash back at the refinance, and what the county and city have on file for the building (sale history, assessed value, zoning, permits, open code violations priced as repair jobs, who the tax bill goes to, City hearing fines, the scofflaw list and the historic rating). It checks the building's size and unit count across the county record, city permits and the city's building footprint, and tags every line Verified, Estimate or Unverified.
 
 Built for people learning acquisitions on buy, rehab, rent, refinance deals. No sign-up, no API key.
 
@@ -97,7 +97,7 @@ Rents, tax rates, water rates and lender terms live in `data/facts.json` with th
 
 ## Where the data comes from
 - Sales, building size, unit count, location: [Cook County Assessor open data](https://datacatalog.cookcountyil.gov/). Buyer and seller names are never downloaded.
-- Building violations, permits, building footprints and zoning: [City of Chicago data portal](https://data.cityofchicago.org/).
+- Building violations, permits, building footprints, zoning, hearing cases and fines, the Building Code Scofflaw List and the historic survey: [City of Chicago data portal](https://data.cityofchicago.org/).
 - Voucher rents: HUD Fair Market Rents. Market rents: Zillow Observed Rent Index (Zillow Research).
 - Land Bank buildings: Cook County Land Bank Authority public inventory.
 - Everything else: see [`references/sources.md`](references/sources.md).

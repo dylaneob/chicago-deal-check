@@ -83,6 +83,9 @@ Say "the strongest on my screen, on public records, before anyone has walked it"
 
 ## Things worth knowing going in
 
+- **Who is selling the homework building.** The county mails the tax bill for 3527 W Jackson to a company, an investment fund in Sugar Grove, not to a person at the building. So the seller is likely an investor who already knows what renovated three-flats resell for, which fits the price being 1.2x what investors paid for the comps. The report prints this line for every building (Verified, county mailing file).
+- **It is rated Orange in the city's historic survey.** That only matters if anyone talks about tearing it down: a demolition permit is held for up to 90 days of review. Renovation permits are not held.
+- **No City hearing cases or fines are on record at the address.** The four open violations have not gone to a hearing that shows in the data. A court case would not show there; ask.
 - The Instagram post Arpan sent (https://www.instagram.com/p/Dfn3rSFkbWB/) says to buy at county tax-deed auctions for about $18,000. That barely exists in Chicago: Cook County sells tax liens, the owner then gets 3 years to pay it off (2.5 years for liens sold before July 2026), and of about 21,400 recorded sales of Chicago 2-6 flats since mid-2022 only 3 are coded as tax deeds. What the county file does show: 146 of the 501 flips started on a special warranty deed (often a bank, fund or developer selling) or at a foreclosure auction, at a middle buy price of $135,500 against $165,800 for the rest. Cheaper, but most flips still start as an ordinary purchase. The calculator page lists all 146 (138 of them renovated). Saying this to Arpan shows you checked his source.
 - Arpan said he pays a private lender 9 to 10% while rehabbing. The tool uses 10%.
 - The three things that kill these deals: rehab costs more than planned, the unit count is not legal, and cash stays stuck after the refinance. Look for all three.

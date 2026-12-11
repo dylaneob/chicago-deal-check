@@ -92,5 +92,28 @@
   "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
   "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
   "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ },
+ "more": {
+  "historic": null,
+  "owner": {
+   "year": "2026",
+   "kind": "person",
+   "name": null,
+   "at_building": true,
+   "in_illinois": true,
+   "city": null,
+   "state": null
+  },
+  "scofflaw": null,
+  "hearings": {
+   "cases": 0,
+   "buildings": 0,
+   "fines": 0,
+   "costs": 0,
+   "latest": null,
+   "first": null,
+   "against": 0,
+   "list": []
+  }
  }
 }

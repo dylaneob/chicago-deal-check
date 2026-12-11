@@ -1,0 +1,464 @@
+{
+ "read": "2026-12-11",
+ "rows": {
+  "4333 S Ellis Ave|60653|335000": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": true,
+    "in_illinois": true,
+    "city": null,
+    "state": null
+   },
+   "hearings": {
+    "cases": 1,
+    "buildings": 1,
+    "fines": 1000.0,
+    "costs": 75.0,
+    "latest": "2023-02-07",
+    "first": "2023-02-07",
+    "against": 1,
+    "list": [
+     {
+      "dept": "Buildings",
+      "fine": 1000.0,
+      "costs": 75.0,
+      "date": "2023-02-07",
+      "result": "Liable"
+     }
+    ]
+   },
+   "scofflaw": null,
+   "historic": null
+  },
+  "2270 N Monitor Ave|60639|199500": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": true,
+    "in_illinois": true,
+    "city": null,
+    "state": null
+   },
+   "scofflaw": null,
+   "historic": null,
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   }
+  },
+  "6913 S Wabash Ave|60637|99900": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": false,
+    "in_illinois": true,
+    "city": "Bellwood",
+    "state": null
+   },
+   "historic": null,
+   "scofflaw": null,
+   "hearings": {
+    "cases": 3,
+    "buildings": 3,
+    "fines": 17700.0,
+    "costs": 120.0,
+    "latest": "2019-07-03",
+    "first": "2016-11-07",
+    "against": 3,
+    "list": [
+     {
+      "dept": "Buildings",
+      "fine": 6000.0,
+      "costs": 40.0,
+      "date": "2019-07-03",
+      "result": "Default"
+     },
+     {
+      "dept": "Buildings",
+      "fine": 7000.0,
+      "costs": 40.0,
+      "date": "2019-05-22",
+      "result": "Default"
+     },
+     {
+      "dept": "Buildings",
+      "fine": 4700.0,
+      "costs": 40.0,
+      "date": "2016-11-07",
+      "result": "Default"
+     }
+    ]
+   }
+  },
+  "2003 S Racine Ave|60608|300000": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": false,
+    "in_illinois": true,
+    "city": "Chicago",
+    "state": null
+   },
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   },
+   "scofflaw": null,
+   "historic": null
+  },
+  "6835 S Champlain Ave|60637|139900": {
+   "owner": {
+    "year": "2026",
+    "kind": "lender",
+    "name": "WILMINGTON SAVINGS FUN",
+    "at_building": false,
+    "in_illinois": false,
+    "city": null,
+    "state": "TX"
+   },
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   },
+   "historic": null,
+   "scofflaw": null
+  },
+  "5630 S Indiana Ave|60637|180000": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": true,
+    "in_illinois": true,
+    "city": null,
+    "state": null
+   },
+   "scofflaw": null,
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   },
+   "historic": null
+  },
+  "6835 S Green St|60621|69900": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": false,
+    "in_illinois": true,
+    "city": "Chicago",
+    "state": null
+   },
+   "scofflaw": null,
+   "hearings": {
+    "cases": 1,
+    "buildings": 1,
+    "fines": 400.0,
+    "costs": 75.0,
+    "latest": "2012-04-30",
+    "first": "2012-04-30",
+    "against": 1,
+    "list": [
+     {
+      "dept": "Buildings",
+      "fine": 400.0,
+      "costs": 75.0,
+      "date": "2012-04-30",
+      "result": "Liable"
+     }
+    ]
+   },
+   "historic": null
+  },
+  "8705 S Marquette Ave|60617|99900": {
+   "owner": {
+    "year": "2026",
+    "kind": "company",
+    "name": "VAV PROPERTY LLC",
+    "at_building": false,
+    "in_illinois": false,
+    "city": null,
+    "state": "AZ"
+   },
+   "scofflaw": null,
+   "historic": null,
+   "hearings": {
+    "cases": 2,
+    "buildings": 2,
+    "fines": 2700.0,
+    "costs": 150.0,
+    "latest": "2015-06-05",
+    "first": "2014-10-29",
+    "against": 2,
+    "list": [
+     {
+      "dept": "Buildings",
+      "fine": 200.0,
+      "costs": 75.0,
+      "date": "2015-06-05",
+      "result": "Liable"
+     },
+     {
+      "dept": "Buildings",
+      "fine": 2500.0,
+      "costs": 75.0,
+      "date": "2014-10-29",
+      "result": "Default"
+     }
+    ]
+   }
+  },
+  "4808 S Throop St|60609|149900": {
+   "owner": {
+    "year": "2026",
+    "kind": "company",
+    "name": "AG EQUITY GROUP LLC",
+    "at_building": false,
+    "in_illinois": true,
+    "city": "Elmhurst",
+    "state": null
+   },
+   "scofflaw": null,
+   "historic": null,
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   }
+  },
+  "8626 S Carpenter St|60620|149900": {
+   "owner": {
+    "year": "2026",
+    "kind": "company",
+    "name": "1878 INC",
+    "at_building": false,
+    "in_illinois": true,
+    "city": "Chicago",
+    "state": null
+   },
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   },
+   "scofflaw": null,
+   "historic": null
+  },
+  "7340 S Maryland Ave|60619|104700": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": false,
+    "in_illinois": true,
+    "city": "Northbrook",
+    "state": null
+   },
+   "historic": null,
+   "scofflaw": null,
+   "hearings": {
+    "cases": 1,
+    "buildings": 1,
+    "fines": 500.0,
+    "costs": 75.0,
+    "latest": "2010-05-27",
+    "first": "2010-05-27",
+    "against": 1,
+    "list": [
+     {
+      "dept": "Buildings",
+      "fine": 500.0,
+      "costs": 75.0,
+      "date": "2010-05-27",
+      "result": "Liable"
+     }
+    ]
+   }
+  },
+  "5658 S Loomis Blvd|60636|99900": {
+   "owner": {
+    "year": "2026",
+    "kind": "lender",
+    "name": "WILMINGTON SAVINGS FUN",
+    "at_building": false,
+    "in_illinois": false,
+    "city": null,
+    "state": "CA"
+   },
+   "historic": null,
+   "scofflaw": null,
+   "hearings": {
+    "cases": 2,
+    "buildings": 2,
+    "fines": 4500.0,
+    "costs": 40.0,
+    "latest": "2021-10-18",
+    "first": "2012-04-16",
+    "against": 1,
+    "list": [
+     {
+      "dept": "Buildings",
+      "fine": 4500.0,
+      "costs": 40.0,
+      "date": "2021-10-18",
+      "result": "Default"
+     },
+     {
+      "dept": "Buildings",
+      "fine": 0.0,
+      "costs": 0.0,
+      "date": "2012-04-16",
+      "result": "Not Liable"
+     }
+    ]
+   }
+  },
+  "2832 W 21st Pl|60623|175000": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": true,
+    "in_illinois": true,
+    "city": null,
+    "state": null
+   },
+   "scofflaw": null,
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   },
+   "historic": null
+  },
+  "6237 S Ada St|60636|129900": {
+   "owner": {
+    "year": "2026",
+    "kind": "lender",
+    "name": "CITIBANK NA NOT IN ITS",
+    "at_building": false,
+    "in_illinois": false,
+    "city": null,
+    "state": null
+   },
+   "historic": null,
+   "scofflaw": null,
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   }
+  },
+  "4815 S Winchester Ave|60609|144000": {
+   "owner": {
+    "year": "2026",
+    "kind": "person",
+    "name": null,
+    "at_building": false,
+    "in_illinois": true,
+    "city": "Elmhurst",
+    "state": null
+   },
+   "hearings": {
+    "cases": 2,
+    "buildings": 2,
+    "fines": 11600.0,
+    "costs": 115.0,
+    "latest": "2018-09-28",
+    "first": "2008-10-23",
+    "against": 2,
+    "list": [
+     {
+      "dept": "Buildings",
+      "fine": 10000.0,
+      "costs": 40.0,
+      "date": "2018-09-28",
+      "result": "Default"
+     },
+     {
+      "dept": "Buildings",
+      "fine": 1600.0,
+      "costs": 75.0,
+      "date": "2008-10-23",
+      "result": "Liable"
+     }
+    ]
+   },
+   "scofflaw": null,
+   "historic": null
+  },
+  "1251 W 101st Pl|60643|79900": {
+   "owner": {
+    "year": "2026",
+    "kind": "lender",
+    "name": "US BANK NATIONAL AS TR",
+    "at_building": false,
+    "in_illinois": false,
+    "city": null,
+    "state": "SC"
+   },
+   "historic": null,
+   "scofflaw": null,
+   "hearings": {
+    "cases": 0,
+    "buildings": 0,
+    "fines": 0,
+    "costs": 0,
+    "latest": null,
+    "first": null,
+    "against": 0,
+    "list": []
+   }
+  }
+ }
+}

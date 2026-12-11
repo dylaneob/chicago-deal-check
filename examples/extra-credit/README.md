@@ -89,6 +89,39 @@ The screen ranks by value created at the asking price. A listing agent knows wha
 
 6835 S Champlain is the lesson worth remembering: the tool said "works on paper, $192,000 of value created". The asking price of an already-renovated building that has not sold is better evidence of its worth than any comp. The tool now warns when permits show interior work since the last sale, and prints a story-count line (on 19 one-story two-units it ran 8% high). Its report is kept as `6835-s-champlain-screen-top-row.md`.
 
+## What four more public records show
+
+Read Dec 11, 2026, a day after the screen, for the same 16 buildings: who the county mails the tax bill to, City hearing cases and fines, the Building Code Scofflaw List and the historic survey. None of it changes a number. The tool now prints these lines in every report (`references/method.md` section 1d). A person's name is never shown; an organization's is.
+
+| Address | Tax bill goes to | City hearing cases |
+|---|---|---|
+| 4333 S Ellis Ave | A person, at the building | 1 (2023), $1,000 in fines |
+| 2270 N Monitor Ave | A person, at the building | None |
+| 6913 S Wabash Ave | A person, in Bellwood, IL | 3 (2016 to 2019), $17,700 in fines |
+| 2003 S Racine Ave | A person, in Chicago, IL | None |
+| 6835 S Champlain Ave | A bank or loan servicer (WILMINGTON SAVINGS FUN), out of state (TX) | None |
+| 5630 S Indiana Ave | A person, at the building | None |
+| 6835 S Green St | A person, in Chicago, IL | 1 (2012), $400 in fines |
+| 8705 S Marquette Ave | A company (VAV PROPERTY LLC), out of state (AZ) | 2 (2014 to 2015), $2,700 in fines |
+| 4808 S Throop St | A company (AG EQUITY GROUP LLC), in Elmhurst, IL | None |
+| 8626 S Carpenter St | A company (1878 INC), in Chicago, IL | None |
+| 7340 S Maryland Ave | A person, in Northbrook, IL | 1 (2010), $500 in fines |
+| 5658 S Loomis Blvd | A bank or loan servicer (WILMINGTON SAVINGS FUN), out of state (CA) | 2 (2012 to 2021), $4,500 in fines |
+| 2832 W 21st Pl | A person, at the building | None |
+| 6237 S Ada St | A bank or loan servicer (CITIBANK NA NOT IN ITS), out of state | None |
+| 4815 S Winchester Ave | A person, in Elmhurst, IL | 2 (2008 to 2018), $11,600 in fines |
+| 1251 W 101st Pl | A bank or loan servicer (US BANK NATIONAL AS TR), out of state (SC) | None |
+
+None of the 16 is on the scofflaw list, and none is rated Orange or Red in the historic survey.
+
+- **6835 S Champlain:** the tax bill goes to a bank or loan servicer, so the seller is most likely a lender (ask the agent to confirm). That would fit a renovated building that sits unsold while the price is cut: a lender sells as-is and on its own schedule.
+- **6913 S Wabash:** 3 Department of Buildings cases, 2016 to 2019, 3 of 3 decided against the respondent, $17,700 in fines. A title search question on top of the 52 open violations.
+- **4815 S Winchester:** 2 cases, $11,600 in fines, the latest in 2018. It fits the injunction the listing discloses.
+- **5630 S Indiana, the one worth a call:** the bill goes to a person at the building and there are no hearing cases. So the seller is likely an owner who lives there or runs it from there, not an investor or a lender. Ask whether anyone lives in it now: an owner or tenants in place change the timeline.
+- **3 more go to a bank or loan servicer:** 5658 S Loomis Blvd, 6237 S Ada St, 1251 W 101st Pl. Same question for the agent: is the lender the seller?
+
+A hearing fine is owed by whoever was named in the case. Whether it was paid, and whether a judgment sits on the building, is a title search. The mailing file can lag a sale.
+
 ## What Yana can say
 
 > "I checked whether anything on the market beats it. I screened all 373 multi-family listings under $400,000 and read the 16 that looked best. Every one was cheap for a reason: a gut, a court order, a rear building, a zoning certificate for one unit, or already renovated and not selling.

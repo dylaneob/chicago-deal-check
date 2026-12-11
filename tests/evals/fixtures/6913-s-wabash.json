@@ -474,5 +474,50 @@
   "Unpaid taxes (Treasurer, search this PIN)": "https://www.cookcountytreasurer.com/setsearchparameters.aspx",
   "Deeds and liens (Clerk recordings, search this PIN)": "https://crs.cookcountyclerkil.gov/Search",
   "Building permits and inspections": "https://webapps1.chicago.gov/buildingrecords/"
+ },
+ "more": {
+  "owner": {
+   "year": "2026",
+   "kind": "person",
+   "name": null,
+   "at_building": false,
+   "in_illinois": true,
+   "city": "Bellwood",
+   "state": null
+  },
+  "hearings": {
+   "cases": 3,
+   "buildings": 3,
+   "fines": 17700.0,
+   "costs": 120.0,
+   "latest": "2019-07-03",
+   "first": "2016-11-07",
+   "against": 3,
+   "list": [
+    {
+     "dept": "Buildings",
+     "fine": 6000.0,
+     "costs": 40.0,
+     "date": "2019-07-03",
+     "result": "Default"
+    },
+    {
+     "dept": "Buildings",
+     "fine": 7000.0,
+     "costs": 40.0,
+     "date": "2019-05-22",
+     "result": "Default"
+    },
+    {
+     "dept": "Buildings",
+     "fine": 4700.0,
+     "costs": 40.0,
+     "date": "2016-11-07",
+     "result": "Default"
+    }
+   ]
+  },
+  "historic": null,
+  "scofflaw": null
  }
 }

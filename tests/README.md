@@ -11,6 +11,7 @@ Everything here can be re-run. Python 3.9+, standard library only.
 | `evals/` | 55 behavior cases for `SKILL.md`: push-back that is right, wrong and partly right, missing facts, and deals with good monthly cash and no value created. See `evals/README.md` | `python3 tests/evals/grade.py` |
 | `team_numbers.py` | Checks that a saved team number changes the result, is named in the report, loses to a typed flag, and leaves no trace when cleared | `python3 tests/team_numbers.py` |
 | `docs_match_tool.py` | Checks that the figures quoted in `HOMEWORK.md`, `references/teach.md` and the homework write-up are the tool's figures today | `python3 tests/docs_match_tool.py` |
+| `more_records.py` | Checks the four smaller records (hearing fines, scofflaw list, historic rating, who the tax bill goes to): a fine counted once per case, street type matched, no person's name kept or printed, a failed lookup reported, no number changed | `python3 tests/more_records.py` |
 | `story_note.py` | Checks the story-count note: printed only where the measured lean is 5% or more on 15+ flips, never changes the worth number | `python3 tests/story_note.py` |
 | `page_matches_cli.py` (+ `.js`) | Checks that the web calculator and `deal.py` give the same numbers on the page's starting inputs (needs Node; optional) | `python3 tests/page_matches_cli.py` |
 

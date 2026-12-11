@@ -673,16 +673,18 @@ def lookup(address=None, zipc=None, pin=None):
                notes=notes)
     has_pt = out['lat'] is not None
     if QUICK:      # screening pass: county record only, the slower city portal is left for the short list
-        out.update(city={}, zoning=None, footprint={}, quick=True)
+        out.update(city={}, zoning=None, footprint={}, more={}, quick=True)
         out['size'] = size_evidence(out)
         return out
-    with ThreadPoolExecutor(3) as ex:      # city records, zoning and footprint at the same time
+    with ThreadPoolExecutor(4) as ex:      # city records, zoning, footprint and the smaller records at the same time
         jc = ex.submit(city_records, addr) if addr else None
+        jm = ex.submit(more_records, addr, pin)
         jz = ex.submit(zoning, out['lat'], out['lon']) if has_pt else None
         jf = ex.submit(footprint, out['lat'], out['lon'], addr) if has_pt else None
         out['city'] = jc.result() if jc else {}
         out['zoning'] = jz.result() if jz else None
         out['footprint'] = jf.result() if jf else {}
+        out['more'] = jm.result()
     out['size'] = size_evidence(out)
     out['links'] = {
         'Assessor record': f'https://www.cookcountyassessoril.gov/pin/{pin}',
@@ -731,6 +733,204 @@ def city_records(addr):
     except Exception as e:
         out['permits_error'] = str(e)[:120]
     return out
+
+
+GOV = re.compile(r'CITY OF CHICAGO|COOK COUNTY|LAND BANK|CCLBA|CHICAGO HOUSING AUTH|STATE OF ILLINOIS|BOARD OF ED|UNITED STATES')
+BANKY = re.compile(r'\b(OF|NA|N A|NATIONAL|SAVINGS|STATE|TRUST|FEDERAL|FSB|US|U S|FIRST|THIRD|COMMUNITY|AMERICA\w*|CHASE|PNC|HUNTINGTON|BMO|HARRIS)\b')
+LENDER = re.compile(r'CITIBANK|SAVINGS|MORTGAGE|\bMTG\b|LOAN SERVIC|HOME LOAN|\bLOANS\b|FANNIE MAE|FREDDIE MAC|FEDERAL NATIONAL|FEDERAL HOME|'
+                    r'SECRETARY OF|CREDIT UNION|SERVICING|SERVICER|TRUST COMPANY|WELLS FARGO|JPMORGAN|DEUTSCHE|NATIONAL ASS|\bFSB\b')
+ESTATE = re.compile(r'\bESTATE OF\b|\bEST OF\b|\bHEIRS\b|\bDECEASED\b|\bDECD\b')
+TRUSTY = re.compile(r'\bTRUST\b|\bTRUSTEE\b|\bTTEE\b|\bTRST\b|\bTR\b')
+COMPANY = re.compile(r'\b(LLC|L\.L\.C|INC|CORP|CORPORATION|COMPANY|LP|LLP|LTD|FUND|GROUP|HOLDINGS?|PROPERTY|PROPERTIES|INVEST\w*|CAPITAL|REALTY|'
+                     r'ENTERPRISES?|PARTNERS|VENTURES|MANAGEMENT|MGMT|DEVELOPMENT|HOMES|ASSOCIATES|CHURCH OF|BAPTIST|LUTHERAN|METHODIST|MINISTR\w+)\b')
+# a name is shown only when it holds a word no person is called: a first name like Loan or Na, or a surname like Church or Bank, never prints
+SURE = re.compile(r'\b(LLC|L\.L\.C|INC|CORP|CORPORATION|COMPANY|LLP|LTD|FUND|GROUP|HOLDINGS?|PROPERTIES|INVEST\w*|CAPITAL|REALTY|ENTERPRISES?|'
+                  r'PARTNERS|VENTURES|MANAGEMENT|MGMT|DEVELOPMENT|ASSOCIATES|ASSOCIATION|AUTHORITY|NATIONAL|FEDERAL|SAVINGS|MORTGAGE|SERVICING|'
+                  r'CITIBANK|JPMORGAN|DEUTSCHE|COUNTY|MINISTR\w+)\b|CITY OF|CREDIT UNION|FANNIE MAE|FREDDIE MAC|SECRETARY OF|LAND BANK|BANK OF')
+
+
+def owner_kind(name):
+    """Who the tax bill goes to, as a kind. A person's name is never shown or kept; an organization's is (see owner_name)."""
+    n = ' '.join((name or '').upper().split())
+    if not n:
+        return None
+    if ESTATE.search(n):
+        return 'estate'
+    if GOV.search(n):
+        return 'government'
+    if LENDER.search(n) or (re.search(r'\bBANK\b', n) and BANKY.search(n)):
+        return 'lender'
+    if TRUSTY.search(n):
+        return 'trust'
+    return 'company' if COMPANY.search(n) else 'person'
+
+
+def owner_name(name):
+    """The mailing name, only for an organization and only when the name holds a word that is never a person's."""
+    n = ' '.join((name or '').upper().split())
+    return n if owner_kind(n) in ('government', 'lender', 'company') and SURE.search(n) else None
+
+
+def mail_where(o):
+    """Where the tax bill goes, in words. The county's state field can be wrong (a Texas ZIP marked IL), so the ZIP decides."""
+    if not o:
+        return ''
+    if o.get('at_building'):
+        return 'at the building'
+    if o.get('in_illinois') is False:
+        return 'out of state' + (f" ({o['state']})" if o.get('state') else '')
+    return f"in {o['city']}, IL" if o.get('city') else 'at another address'
+
+
+def more_records(addr, pin=None):
+    """Four more public records, one small query each. None of them changes a number; any that fails is reported, never fatal.
+    hearings: City administrative-hearing cases at the address and the fine imposed in each (not whether it was paid).
+    scofflaw: the City's Building Code Scofflaw List (buildings in Circuit Court for serious, chronic violations).
+    historic: an Orange or Red rating in the Chicago Historic Resources Survey (a demolition permit is held for review).
+    owner:    who the county mails the tax bill to, as a kind (person, company, lender, trust, estate, government), and where."""
+    out, jobs = {}, []
+    m = re.match(r'(\d+)\s+([NSEW])\s+(.+?)\s+(\w+)$', (addr or '').upper())
+    if m:
+        num, d, name, suf = m.groups()
+        q = name.replace("'", "''")
+
+        def hearings():
+            try:
+                rows = soda(CHI, '6br9-quuz', f"street_number='{num}' AND street_direction='{d}' AND upper(street_name)='{q}'",
+                            'docket_number,issuing_department,hearing_date,case_disposition,imposed_fine,admin_costs,street_type',
+                            'hearing_date DESC', 1000)
+                cases = {}
+                for x in rows:
+                    if (x.get('street_type') or suf).upper() != suf:      # 71st Pl is not 71st St
+                        continue
+                    c = cases.setdefault(x.get('docket_number') or '?', dict(dept=(x.get('issuing_department') or '').title(), fine=0.0, costs=0.0,
+                                                                             date=(x.get('hearing_date') or '')[:10], result=x.get('case_disposition') or ''))
+                    # the fine is the case's, repeated on each of its violation rows: count it once
+                    c['fine'] = max(c['fine'], float(x.get('imposed_fine') or 0))
+                    c['costs'] = max(c['costs'], float(x.get('admin_costs') or 0))
+                cs = sorted(cases.values(), key=lambda c: c['date'], reverse=True)
+                out['hearings'] = dict(cases=len(cs), buildings=sum(1 for c in cs if c['dept'] == 'Buildings'), fines=sum(c['fine'] for c in cs),
+                                       costs=sum(c['costs'] for c in cs), latest=cs[0]['date'] if cs else None,
+                                       first=cs[-1]['date'] if cs else None, against=sum(1 for c in cs if c['result'] in ('Liable', 'Default')),
+                                       list=cs[:6])
+            except Exception as e:
+                out['hearings_error'] = str(e)[:120]
+
+        def scofflaw():
+            try:
+                # the list gives one address and often a range ("7945-7955 S DREXEL AVE"): match the number inside the range, same side of the street
+                rows = soda(CHI, 'crg5-4zyp', f"upper(address) like '% {d} {q} %' OR upper(secondary_address) like '% {d} {q} %' "
+                            f"OR upper(tertiary_address) like '% {d} {q} %'",
+                            'address,secondary_address,tertiary_address,circuit_court_case_number,building_list_date', 'building_list_date DESC', 200)
+                hits = []
+                for x in rows:
+                    for t in (x.get('address'), x.get('secondary_address'), x.get('tertiary_address')):
+                        g = re.match(rf'(\d+)(?:\s*-\s*(\d+))?\s+{d}\s+{re.escape(name)}\s+(\w+)', (t or '').upper())
+                        if not g or g.group(3) != suf:
+                            continue
+                        lo, hi = int(g.group(1)), int(g.group(2) or g.group(1))
+                        if lo <= int(num) <= max(lo, hi) and lo % 2 == int(num) % 2 and x not in hits:
+                            hits.append(x)
+                if hits:
+                    # the data set keeps every twice-a-year list since 2021: say whether the building is on the newest one
+                    day = lambda x: (x.get('building_list_date') or '')[:10]
+                    newest = max(day(x) for x in soda(CHI, 'crg5-4zyp', 'building_list_date is not null', 'building_list_date',
+                                                     'building_list_date DESC', 1))
+                    last = max(hits, key=day)
+                    out['scofflaw'] = dict(case=last.get('circuit_court_case_number'), first=min(day(x) for x in hits), latest=day(last),
+                                           current=day(last) == newest, newest_list=newest)
+                else:
+                    out['scofflaw'] = None
+            except Exception as e:
+                out['scofflaw_error'] = str(e)[:120]
+
+        def historic():
+            try:
+                rows = soda(CHI, '2u8t-236p', f"bldg_pre_d='{d}' AND upper(bldg_st_name)='{q}'", 'bldg_f_add,bldg_t_add,bldg_st_type,color,demolished', None, 3000)
+                hit = None
+                for x in rows:
+                    try:
+                        lo, hi = int(float(x.get('bldg_f_add') or 0)), int(float(x.get('bldg_t_add') or 0))
+                    except ValueError:
+                        continue
+                    if lo <= int(num) <= max(hi, lo) and (lo % 2 == int(num) % 2) and (x.get('bldg_st_type') or suf).upper() == suf \
+                            and (x.get('demolished') or 'N').upper() != 'Y':
+                        hit = (x.get('color') or '').title()
+                        break
+                out['historic'] = hit
+            except Exception as e:
+                out['historic_error'] = str(e)[:120]
+        jobs += [hearings, scofflaw, historic]
+    if pin:
+        def owner():
+            try:
+                rows = soda(COOK, '3723-97qp', f"pin='{pin}'", 'year,prop_address_full,mail_address_name,mail_address_full,mail_address_city_name,'
+                            'mail_address_state,mail_address_zipcode_1', 'year DESC', 1)
+                if rows:
+                    x = rows[0]
+                    first3 = lambda t: ' '.join(re.sub(r'[^A-Z0-9 ]', ' ', (t or '').upper()).split()[:3])
+                    same = bool(x.get('mail_address_full')) and first3(x.get('mail_address_full')) == first3(x.get('prop_address_full'))
+                    z, st = (x.get('mail_address_zipcode_1') or '').strip(), (x.get('mail_address_state') or '').strip().upper()
+                    in_il = (z[:2] in ('60', '61', '62')) if z[:2].isdigit() else (st == 'IL' if st else None)
+                    city = ' '.join((x.get('mail_address_city_name') or '').split())
+                    out['owner'] = dict(year=x.get('year'), kind=owner_kind(x.get('mail_address_name')), name=owner_name(x.get('mail_address_name')),
+                                        at_building=same, in_illinois=True if same else in_il,
+                                        # the county cuts city names at 12 letters: a cut name is left out rather than printed wrong
+                                        city=title(city) if in_il and not same and 0 < len(city) < 12 else None,
+                                        state=st if in_il is False and st and st != 'IL' else None)
+                else:
+                    out['owner'] = None
+            except Exception as e:
+                out['owner_error'] = str(e)[:120]
+        jobs.append(owner)
+    with ThreadPoolExecutor(4) as ex:      # four small queries at once: about 8 seconds, not 16
+        list(ex.map(lambda f: f(), jobs))
+    return out
+
+
+def more_lines(sub):
+    """The `more_records` facts as report lines: (text, tag kind, source)."""
+    m = (sub or {}).get('more') or {}
+    L = []
+    o = m.get('owner')
+    if o and o.get('kind'):
+        where = mail_where(o)
+        who = dict(person='a person', company='a company', lender='a bank or loan servicer', trust='a trust or land trust',
+                   estate='an estate', government='a public body')[o['kind']] + (f" ({o['name']})" if o.get('name') else '')
+        read = dict(person='The owner likely lives there or runs it from there' if o.get('at_building')
+                    else 'The bill is mailed away from the building, so the owner likely does not live in it',
+                    company='The seller is likely an investor, who knows what renovated buildings resell for',
+                    lender='It was likely taken back by a lender, or a lender pays its taxes; ask which. Lender sales are usually as-is',
+                    trust='Who is behind a trust is not in open data', estate='The owner has likely died; ask who can sign and whether a court must approve',
+                    government='A public owner sells by its own rules')[o['kind']]
+        L.append((f"Tax bill ({o.get('year')}) goes to {who} {where}. {read}.", 'V', 'Cook County Assessor mailing file; it can lag a sale'))
+    elif m.get('owner_error'):
+        L.append((f"Who the tax bill goes to: lookup failed ({m['owner_error']}).", 'U', 'not checked'))
+    h = m.get('hearings')
+    if h and h.get('cases'):
+        span = h['first'][:4] if h['first'][:4] == h['latest'][:4] else f"{h['first'][:4]} to {h['latest'][:4]}"
+        L.append((f"City hearing cases at this address: {h['cases']} ({h['buildings']} from the Department of Buildings), {span}; "
+                  f"{h['against']} decided against the respondent; fines imposed {usd(h['fines'])}"
+                  + (f" plus {usd(h['costs'])} costs" if h.get('costs') else '')
+                  + '. The fines are owed by whoever was named, but an unpaid judgment can be recorded against the building: '
+                  'ask the title company for a judgment and lien search. Whether they were paid is not in the data.',
+                  'V', 'City of Chicago, Department of Administrative Hearings'))
+    elif h is not None:
+        L.append(('City hearing cases at this address: none on record.', 'V', 'City of Chicago, Department of Administrative Hearings'))
+    elif m.get('hearings_error'):
+        L.append((f"City hearing cases: lookup failed ({m['hearings_error']}).", 'U', 'not checked'))
+    sc = m.get('scofflaw')
+    if sc and sc.get('current'):
+        L.append((f"On the City's Building Code Scofflaw List (the {sc['latest']} list, first listed {sc['first']}; Circuit Court case {sc['case']}): "
+                  'serious, chronic code violations, in court. Get the case file and the latest order before anything else.',
+                  'V', 'City of Chicago'))
+    elif sc:
+        L.append((f"Was on the City's Building Code Scofflaw List ({sc['first']} to {sc['latest']}; Circuit Court case {sc['case']}) and is not on the "
+                  f"newest list ({sc['newest_list']}). Ask how the case ended.", 'V', 'City of Chicago'))
+    if m.get('historic') in ('Orange', 'Red'):
+        L.append((f"Rated {m['historic']} in the Chicago Historic Resources Survey: a demolition permit is held for up to 90 days of review. "
+                  'Renovation permits are not held.', 'V', 'City of Chicago'))
+    return L
 
 
 def zoning(lat, lon):
@@ -1264,6 +1464,8 @@ def report(S, e, sub=None):
                 w(f"    - {p['date']} {p['type']}" + (f", reported cost {usd(p['cost'])}" if p.get('cost') else '') + f": {p['what'][:230]}")
         elif c.get('permits_error'):
             w(f"- City permits: lookup failed ({c['permits_error']}) · {U('not checked')}")
+        for text, kind, src in more_lines(sub):
+            w(f"- {text} · {V(src) if kind == 'V' else U(src)}")
         for n in sub.get('notes', []):
             w(f'- NOTE: {n}')
         sz = sub.get('size') or {}
@@ -1581,6 +1783,17 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
                              'the asking price and the days on the market are the evidence of what it is worth as it stands, and '
                              'the worth number here (what renovated buildings like the comps resell for) is only upside if this '
                              'building can be made like them. Ask why it has not sold at this price.')
+    more = (sub or {}).get('more') or {}
+    hear = more.get('hearings') or {}
+    if (more.get('scofflaw') or {}).get('current'):
+        S['warnings'].append(f"this building is on the City's Building Code Scofflaw List (Circuit Court case {more['scofflaw']['case']}, "
+                             f"the {more['scofflaw']['latest']} list): get the case file and the latest order before anything else.")
+    if hear.get('fines', 0) >= 10000:
+        S['warnings'].append(f"the City imposed {usd(hear['fines'])} of hearing fines at this address ({hear['cases']} cases, latest "
+                             f"{hear['latest']}). An unpaid judgment can be recorded against the building: get a title search first.")
+    if hear.get('fines'):
+        S['unverified'].append(f"City hearing fines of {usd(hear['fines'])} were imposed at this address (latest {hear['latest'][:4]}): "
+                               'whether they were paid, and whether a judgment is recorded against the building, is for a title search.')
     danger = [f"{v['date']} {v['what']}" for v in ((sub or {}).get('city') or {}).get('violations_open_list', [])
               if re.search(DANGER, (v.get('what') or '').upper())]
     if danger:
@@ -1617,6 +1830,7 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
                                          comp_quality=comp_quality(e, S.get('sf'), (sub or {}).get('year_built')) if e else None,
                                          story_lean=story_lean(sub, S.get('units'), y.get('arv')) if e else None,
                                          renovated_since_sale=renovated_since_sale(sub),
+                                         also_on_record=(sub or {}).get('more') or None,
                                          loan_cap_if_none=cap, investor_buys=investor_buys(e), warnings=S['warnings'],
                                          unverified=S['unverified']),
                               inputs=S, result=y, worth_basis={k: strip(v) for k, v in e.items()},
@@ -1680,6 +1894,14 @@ def screen_one(row, rehab=None, quick=True):
                      'so the asking price is the evidence of worth')
     if S.get('danger'):
         flags.append('cited as vacant or dangerous')
+    more = c.get('also_on_record') or {}
+    if more.get('scofflaw'):
+        flags.append("on the City's building code scofflaw list" if more['scofflaw'].get('current')
+                     else f"was on the City's building code scofflaw list ({more['scofflaw']['latest'][:4]})")
+    if (more.get('hearings') or {}).get('fines'):
+        flags.append(f"{more['hearings']['cases']} city hearing cases, {usd(more['hearings']['fines'])} in fines imposed")
+    if (more.get('owner') or {}).get('kind') in ('lender', 'estate', 'government'):
+        flags.append(dict(lender='tax bill goes to a lender', estate='tax bill goes to an estate', government='publicly owned')[more['owner']['kind']])
     if viol.get('n_open'):
         flags.append(f"{viol['n_open']} open violations" + (f" ({usd(viol['total'])} priced)" if viol.get('total') else ' (none priceable)'))
     if ib.get('median') and row['price'] > 1.5 * ib['median']:
