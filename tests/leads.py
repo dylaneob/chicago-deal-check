@@ -33,7 +33,7 @@ def A(n, addr, name, mail, city='CHICAGO', state='IL', z='60624'):
 ADDR = [A(1, '100 W TEST ST', PERSON, '100 W TEST ST'),                                   # lives there, nothing on record: no points
         A(2, '102 W TEST ST', 'EXAMPLE NATIONAL BANK NA', '1 BANK PLAZA', 'CHICAGO', 'IL', '60603'),   # a lender
         A(3, '104 W TEST ST 2', PERSON, '9 FAR AWAY RD', 'DALLAS', 'TX', '75001'),          # out of state, vacant report, violations
-        A(4, '106 W TEST ST', 'EXAMPLE HOLDINGS LLC', '55 ELM AVE', 'BELLWOOD', 'IL', '60104'),        # a company, mailed elsewhere
+        A(4, '106 W TEST ST HSE', 'EXAMPLE HOLDINGS LLC', '55 ELM AVE', 'BELLWOOD', 'IL', '60104'),    # a company, mailed elsewhere
         A(5, '108 W TEST ST', '', '', '', '', ''),                                        # no name and no mailing address on the bill
         A(6, '110 W TEST ST', 'CHICAGO HOUSING AUTHORITY', '60 E VAN BUREN ST', 'CHICAGO', 'IL', '60605'),
         A(9, '112 W TEST ST', 'EXAMPLE HOLDINGS LLC', '9 FAR AWAY RD', 'DALLAS', 'TX', '75001'),       # a company out of state that just bought
@@ -49,8 +49,9 @@ FAIL = set()
 def fake(base, ds, where, select=None, order=None, limit=500, group=None):
     if ds in FAIL:
         raise OSError('portal down')
-    if (select or '').startswith('max(year)'):
-        return [dict(y='2026')]
+    if (select or '').startswith('max(year)'):          # the portal answers with an empty row when nothing matches
+        known = UNIVERSE if ds == 'pabr-t5kh' else ADDR
+        return [dict(y='2026')] if 'pin in (' not in where or any(r['pin'] in where for r in known) else [{}]
     if ds == 'pabr-t5kh':
         return [r for r in UNIVERSE if (r['pin'] in where if 'pin in (' in where else "class='211'" in where and r['class'] == '211')]
     if ds == '3723-97qp':                       # the ZIP query misses one building, as a ZIP mismatch does: it is fetched by PIN
@@ -110,10 +111,15 @@ ok('ZIP list: the top building has the three strongest reasons', order[0] == '10
    and 'out of state (TX)' in row('104 W Test St'))
 ok('ZIP list: the other street type did not add its 9 violations', '2 building violations cited' in row('104 W Test St') and '9 building' not in out)
 ok('ZIP list: a building the ZIP query missed is fetched by parcel number', '106 W Test St' in out)
+ok('ZIP list: a unit left on the end of a county address ("ST 2", "ST HSE") is dropped', '106 W Test St 60624' in out and '104 W Test St 60624' in out
+   and 'Hse' not in out)
+nw = sum(1 for v in want.values() if v[0] > 0)
+ok('ZIP list: says how many are shown of how many', f'Shown: {nw} of {nw}, most points first' in out, [l for l in out.split('\n') if 'Shown' in l])
+ok('ZIP list: says what a PIN is', "PIN is the county's 14-digit parcel number" in out)
 ok('ZIP list: a company that just bought is left out, a lender that just took one back is kept', '112 W Test St' not in out and '114 W Test St' in order)
 ok("ZIP list: a person's name never comes out", PERSON not in out and 'PAT' not in out)
 ok('ZIP list: an organization is named, a person is "a person"', 'a lender (EXAMPLE NATIONAL BANK NA' in out and 'a person, out of state (TX)' in out)
-ok('ZIP list: long-time owners are marked and earn no points', 'no sale in the county sales file since 2000 (likely a long-time owner)' in row('104 W Test St')
+ok('ZIP list: long-time owners are marked and earn no points', 'no sale in the county sales file, which starts in 1999 (likely a long-time owner)' in row('104 W Test St')
    and 'last recorded sale 2001' in row('106 W Test St') and 'long-time owner' in row('106 W Test St') and 'long-time' not in row('114 W Test St'))
 ok('ZIP list: rough numbers for the top 2, and a failed one says why', '## Rough numbers for the top 2' in out and '$400,000' in out
    and 'no unit count on record' in out)
@@ -123,7 +129,12 @@ ok('--long-held: only owners with no recorded sale in 20+ years', '100 W Test St
    and '114 W Test St' not in lh and 'Rough numbers' not in lh)
 ok('--long-held: a long-time owner with no points is listed too, after the ones with points', '110 W Test St' in lh
    and 'none of the reasons that earn points' in lh and lh.index('104 W Test St') < lh.index('110 W Test St')
-   and 'are listed: 5.' in lh, [l for l in lh.split('\n') if 'are listed' in l])
+   and 'Buildings with no recorded sale in 20+ years: 5.' in lh and 'Shown: 5 of 5' in lh, [l for l in lh.split('\n') if 'Shown' in l or '20+' in l])
+ok('--long-held: its own title, and it says long-time owners are not more likely to sell', lh.startswith('# Long-time owners:')
+   and 'It is not a list of who is likely to sell.' in lh and 'give a reason the owner might sell' not in lh.split('\n')[0])
+l2 = run('--zip', '60624', '--long-held', '--top', '2', '--numbers', '0')
+ok('--long-held with fewer rows than owners: says 2 of 5 and how to see the rest', 'Shown: 2 of 5' in l2 and '`--top 5` lists them all.' in l2
+   and len([l for l in l2.split('\n') if l.startswith('| ') and '| 1614214' in l]) == 2, [l for l in l2.split('\n') if 'Shown' in l])
 
 # ---- a feed that fails
 FAIL.add('22u3-xenr')
@@ -151,6 +162,15 @@ with tempfile.TemporaryDirectory() as d:
        and 'none of the reasons that earn points' in pp)
     js = json.loads(run('--pins', str(f), '--numbers', '0', '--json'))
     ok('PIN file --json: parses, and holds no person name', len(js['shown']) == 4 and PERSON not in json.dumps(js), len(js.get('shown', [])))
+    g = Path(d) / 'first-unknown.txt'
+    g.write_text(f"99999999990000\n{P(3)}\n")
+    gg = run('--pins', str(g), '--numbers', '0')
+    ok('PIN file: an unknown first parcel number does not stop the rest', '104 W Test St' in gg and 'Found in the county parcel file: 1.' in gg,
+       gg[:200])
+    h = Path(d) / 'all-unknown.txt'
+    h.write_text('99999999990000\n')
+    ok('PIN file: no parcel number found is a plain message, not a crash',
+       run('--pins', str(h)).startswith('STOP: None of the 1 parcel numbers are in the county parcel file'), run('--pins', str(h))[:120])
     e = Path(d) / 'empty.txt'
     e.write_text('nothing here\n')
     ok('PIN file with no parcel numbers is stopped with a plain message', run('--pins', str(e)).startswith('STOP: No 14-digit parcel numbers'))

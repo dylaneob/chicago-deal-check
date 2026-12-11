@@ -120,7 +120,7 @@ Never call a building "the best buy". Say it is the strongest on this screen, on
 When the user asks where to find deals, for off-market buildings, who might sell, to work a ZIP, about auctions or tax sales, or brings a list of parcel numbers (a tax sale list, a list from a wholesaler or a bank):
 ```bash
 python3 scripts/deal.py leads --zip 60624 --top 25        # every 2 to 6 unit building in the ZIP, ranked by reasons the owner might sell
-python3 scripts/deal.py leads --zip 60624 --long-held     # every building with no recorded sale in 20+ years (where to look for seller terms)
+python3 scripts/deal.py leads --zip 60624 --long-held     # only buildings with no recorded sale in 20+ years (where to look for seller terms)
 python3 scripts/deal.py leads --pins list.txt             # a file of parcel numbers, one per line
 ```
 It reads five live county and city records (about 2 minutes a ZIP) for every 2 to 6 unit apartment building, the county class 2-4 flats are in, and ranks the buildings by points. It does not read auction sites. The points are measured, not guessed: the output prints the test under the table (how often buildings with each reason had a recorded sale afterwards). `references/deal-sources.md` covers the other places deals come from in Chicago (foreclosure sales, bank-owned sites, the tax sale), what each one really sells, and a weekly routine. Read it before answering any question about auctions, tax sales or "houses for the back taxes".
@@ -128,6 +128,7 @@ It reads five live county and city records (about 2 minutes a ZIP) for every 2 t
 How to present a lead list:
 - Open with what it is: "None of these is for sale. They are the buildings in 60624 whose records give a reason the owner might sell." Then the top rows, each with its reason in words.
 - Give the odds the output prints. Most buildings on the list will not sell, and a sale is not a sale to the user.
+- `--long-held` is a different list: long-time owners, with or without points, 25 at a time (`--top N` for more). They sell a little less often than other owners. It is for finding who could agree to seller terms, not who is likely to sell. Say that.
 - The rough numbers under the table are from before anyone has seen inside. Nothing from `leads` is called a deal until the full `check` has been run on it at a real offer price, the same rule as a screen.
 - Never give a person's name and never look one up. The list names organizations and shows people as "a person".
 - A "Not read" line means a record could not be reached. Say so. Silence is not a clean record.

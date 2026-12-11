@@ -421,10 +421,10 @@ def can_wait(sub):
     h = sub.get('sale_history') or []
     if h and h[0].get('date'):
         yrs = (dt.date.today() - dt.date.fromisoformat(h[0]['date'][:10])).days / 365.25
-        out.append(f"Last recorded sale or transfer: {h[0]['date'][:10]} ({yrs:.0f} years ago). " + ('A recent buyer usually still owes most of a mortgage.' if yrs < 7 else
-                   'A long-time owner has usually paid a mortgage down.'))
+        out.append(f"Last recorded sale or transfer: {h[0]['date'][:10]} ({yrs:.0f} years ago). " + ('A recent buyer may still owe most of a mortgage.' if yrs < 7 else
+                   'An owner this long may have little or no mortgage left.'))
     else:
-        out.append('No recorded sale in the county file (it starts in 1999): the same owner for 25 years or more, who has usually paid a mortgage down or off.')
+        out.append('No recorded sale in the county file (it starts in 1999): likely the same owner for 25 years or more, who may have little or no mortgage left.')
     out.append('Whether a mortgage is still owed, and how much, is not in open data: search the PIN at the Cook County Clerk recordings.')
     return out
 
@@ -2393,7 +2393,7 @@ def cmd_comps(a):
 STREET_END = {'AVE', 'AV', 'ST', 'BLVD', 'RD', 'DR', 'PL', 'CT', 'PKWY', 'TER', 'LN', 'WAY', 'HWY', 'SQ'}
 LEAD_MONTHS = 24                   # violations and vacant-building reports this recent count
 LEAD_HELD = 20                     # years since the last recorded sale that count as long-held
-SALES_FROM = 2000                  # the county sales file is complete for 2-4 flats from this year
+SALES_FROM = 1999                  # the county sales file starts in this year
 # Points come from a measurement (scripts/studies.py leads, saved in data/studies.json): how many times the usual rate
 # buildings with each reason had a recorded sale in the 23 months after. 3x or more = 3 points, 2x = 2, 1.25x = 1,
 # and nothing for a reason seen on fewer than 50 buildings.
@@ -2466,6 +2466,12 @@ def by_pins(ds, pins, select, extra='', group=None, n=150):
         return [r for rows in ex.map(one, chunks) for r in rows]
 
 
+def newest_year(ds, pins):
+    """The newest year a county data set holds for any of these parcel numbers, or None when it holds none of them."""
+    ys = [r.get('y') for r in by_pins(ds, pins[:600], 'max(year) as y') if r.get('y')]
+    return max(ys) if ys else None
+
+
 def lead_feeds(zipc, rows, today):
     """City records for one ZIP, by address: open building violations and vacant-building reports. Each fails by itself and says so."""
     out = dict(viol={}, vacant={}, errors=[])
@@ -2524,7 +2530,7 @@ def lead_score(b, today):
     if b.get('sales_read') and not recent:
         yrs = (today.year - int(b['last_sale'][:4])) if b.get('last_sale') else None
         if yrs is None:
-            held = f"no sale in the county sales file since {SALES_FROM} (likely a long-time owner)"
+            held = f"no sale in the county sales file, which starts in {SALES_FROM} (likely a long-time owner)"
         elif yrs >= LEAD_HELD:
             held = f"last recorded sale {b['last_sale'][:4]}, {yrs} years ago (long-time owner)"
     return sum(LEAD_POINTS.get(k, 0) for k in keys), keys, why, held
@@ -2555,7 +2561,10 @@ def find_leads(zips=None, pins=None, today=None):
     errors, note = [], {}
     sel = 'pin,class,lat,lon,chicago_community_area_name,census_zcta_geoid,cook_municipality_name'
     if pins is not None:
-        yr = soda(COOK, 'pabr-t5kh', f"pin='{pins[0]}'", 'max(year) as y')[0].get('y')
+        yr = newest_year('pabr-t5kh', pins)
+        if not yr:
+            raise SystemExit(f"None of the {len(pins):,} parcel numbers are in the county parcel file. Check them: a Cook County parcel number "
+                             '(PIN) has 14 digits, like 16-14-214-008-0000.')
         allrows = by_pins('pabr-t5kh', pins, sel, f" AND year='{yr}'")
         U = [r for r in allrows if r.get('class') == '211' and 'CHICAGO' in (r.get('cook_municipality_name') or '').upper()]
         note = dict(pins_read=len(pins), pins_found=len({r['pin'] for r in allrows}), flats=len(U))
@@ -2575,7 +2584,9 @@ def find_leads(zips=None, pins=None, today=None):
     # who gets the tax bill, and the street address
     fields = 'pin,prop_address_full,prop_address_zipcode_1,mail_address_name,mail_address_full,mail_address_city_name,mail_address_state,mail_address_zipcode_1'
     try:
-        ay = soda(COOK, '3723-97qp', f"pin='{plist[0]}'", 'max(year) as y')[0].get('y')
+        ay = newest_year('3723-97qp', plist)
+        if not ay:
+            raise LookupError('the county mailing file has none of these buildings')
         rows = []
         if pins is None:
             rows = soda(COOK, '3723-97qp', f"prop_address_zipcode_1 in ({inz}) AND year='{ay}'", fields, None, 50000)
@@ -2587,8 +2598,9 @@ def find_leads(zips=None, pins=None, today=None):
             b = B.get(r['pin'])
             if b is not None:
                 t = (r.get('prop_address_full') or '').upper().split()
-                while len(t) > 3 and t[-1].isdigit() and t[-2] in STREET_END:      # the county adds a unit number to some addresses
-                    t = t[:-1]
+                ends = [i for i in range(3, len(t)) if t[i] in STREET_END]
+                if ends:                                # the county adds a unit to some addresses: '3237 W HARRISON ST 2ND'
+                    t = t[:ends[-1] + 1]
                 b['address'] = title(' '.join(t))
                 b['zip'] = (r.get('prop_address_zipcode_1') or '').strip() or b.get('zcta')
                 b['key'] = addr_key(r.get('prop_address_full'))
@@ -2677,11 +2689,17 @@ def cmd_leads(a):
         return
     L, w = [], lambda s='': L.append(s)
     where = f"{len(pins):,} parcel numbers from {Path(a.pins).name}" if pins else ('ZIP ' if len(zips) == 1 else 'ZIPs ') + ', '.join(zips)
-    w(f"# Leads: 2 to 6 unit buildings whose records give a reason the owner might sell ({where})")
+    w((f"# Long-time owners: 2 to 6 unit buildings with no recorded sale in {LEAD_HELD}+ years ({where})" if a.long_held else
+       f"# Leads: 2 to 6 unit buildings whose records give a reason the owner might sell ({where})"))
     w(f"Read {R['read']} from Cook County and City of Chicago open data ({R['year']} parcel file).")
     w()
     w('**This is not a list of buildings for sale.** Nobody on it has offered to sell or asked to be contacted. It says where to look '
-      'first, and why: each reason is read from the public record named under "What each reason means". A person\'s name is never shown.')
+      'first, and why: each reason is read from the public record named under "What each reason means". A person\'s name is never shown. '
+      'PIN is the county\'s 14-digit parcel number.')
+    if a.long_held:
+        w()
+        w('Long-time owners sell a little less often than other owners, not more. This list is for finding an owner who could agree to be '
+          'paid part of the price later. It is not a list of who is likely to sell.')
     w()
     if pins:
         w(f"- Parcel numbers read from the file: {R['pins_read']:,}" + (f" ({bad} entr{'y' if bad == 1 else 'ies'} could not be read as a parcel number)" if bad else ''))
@@ -2692,9 +2710,9 @@ def cmd_leads(a):
         w(f"- 2 to 6 unit apartment buildings in the ZIP{'s' if len(zips) > 1 else ''} (county class 2-11, the class 2-4 flats are in): "
           f"{len(R['buildings']):,}")
     if a.long_held:
-        w(f"- Only buildings with no recorded sale in {LEAD_HELD}+ years are listed: {len(pool):,}. All of them are in the list, with or "
-          'without a reason that earns points.')
-    w(f"- With at least one reason that earns points: {sum(1 for b in pool if b['points'] > 0):,}. Shown: {len(top)}, most points first, then the longest held.")
+        w(f"- Buildings with no recorded sale in {LEAD_HELD}+ years: {len(pool):,}. They are listed with or without a reason that earns points.")
+    w(f"- With at least one reason that earns points: {sum(1 for b in pool if b['points'] > 0):,}. Shown: {len(top)} of {len(hits):,}, most points first, then the longest held."
+      + (f" `--top {len(hits)}` lists them all." if len(top) < len(hits) else ''))
     for e in R['errors']:
         w(f"- **Not read:** {e}. Buildings are scored without it.")
     w()
@@ -2760,7 +2778,7 @@ def cmd_leads(a):
         if rc:
             w(f"- **Changed hands in the last {LEAD_MONTHS} months: no points.** {rc['rate']:g}% of those {rc['n']:,} buildings sold again"
               + (f", at a middle price {rc['resale_ratio']:g} times what was paid" if rc.get('resale_ratio') else '')
-              + ". That is a rehab being resold, not a building to buy. They are left out unless the bill goes to a lender.")
+              + ". That pattern is a rehab being resold, so these are not treated as leads unless the bill goes to a lender.")
         if hd:
             w(f"- **Long-time owners: no points.** Buildings with no recorded sale in {LEAD_HELD}+ years sold at {hd['times']:g} times the usual "
               'rate. They are marked because an owner who has held for decades may have little or no mortgage left, and that is who '
@@ -2774,7 +2792,7 @@ def cmd_leads(a):
       'matched by street address.')
     w('- **Who the tax bill goes to, and where.** The Cook County mailing file for the tax bill. It can still show the last owner '
       'for some months after a sale.')
-    w(f"- **Last recorded sale.** Cook County Assessor sales file, sales of $10,000 or more, complete for these buildings from {SALES_FROM}. "
+    w(f"- **Last recorded sale.** Cook County Assessor sales file, sales of $10,000 or more. It starts in {SALES_FROM}. "
       'A transfer with no price (between relatives, into a company, by a court) is not in it, so "long-time owner" is likely, not certain.')
     w()
     w('A sale after one of these reasons is not a sale to you, and most buildings on the list will not sell. The points add up reasons '
@@ -2873,11 +2891,11 @@ def main(argv=None):
     t.add_argument('--who', help='who gave the number, e.g. "Arpan"')
     t.add_argument('--note', help='what was said, in a few words')
     t.set_defaults(fn=cmd_team)
-    g = sp.add_parser('leads', help='find 2-4 flats whose public records give a reason the owner might sell (these are not listings)')
+    g = sp.add_parser('leads', help='find 2 to 6 unit buildings whose public records give a reason the owner might sell (these are not listings)')
     g.add_argument('--zip', dest='zips', help='one to six ZIP codes, e.g. 60624 or 60624,60612')
     g.add_argument('--pins', help='a text file of parcel numbers (PINs), one per line, from any list: a tax sale, a foreclosure sale, a bank')
     g.add_argument('--top', type=int, default=25, help='how many to show (default 25)')
-    g.add_argument('--long-held', dest='long_held', action='store_true', help='list every building with no recorded sale in 20+ years: where to look first for an owner who could be paid part later')
+    g.add_argument('--long-held', dest='long_held', action='store_true', help='only buildings with no recorded sale in 20+ years, with or without points: where to look for an owner who could be paid part later (raise --top to see more)')
     g.add_argument('--numbers', type=int, default=5, help='how many of the top get rough worth and price numbers (default 5, 0 for none)')
     g.add_argument('--json', action='store_true')
     g.set_defaults(fn=cmd_leads)
