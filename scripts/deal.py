@@ -828,7 +828,9 @@ def more_records(addr, pin=None):
                 # the list gives one address and often a range ("7945-7955 S DREXEL AVE"): match the number inside the range, same side of the street
                 rows = soda(CHI, 'crg5-4zyp', f"upper(address) like '% {d} {q} %' OR upper(secondary_address) like '% {d} {q} %' "
                             f"OR upper(tertiary_address) like '% {d} {q} %'",
-                            'address,secondary_address,tertiary_address,circuit_court_case_number,building_list_date', 'building_list_date DESC', 200)
+                            'address,secondary_address,tertiary_address,circuit_court_case_number,building_list_date', 'building_list_date DESC', 2000)
+                if len(rows) >= 2000:
+                    raise ValueError('too many scofflaw rows on this street to read')
                 hits = []
                 for x in rows:
                     for t in (x.get('address'), x.get('secondary_address'), x.get('tertiary_address')):
@@ -842,10 +844,10 @@ def more_records(addr, pin=None):
                     # the data set keeps every twice-a-year list since 2021: say whether the building is on the newest one
                     day = lambda x: (x.get('building_list_date') or '')[:10]
                     newest = max([day(x) for x in soda(CHI, 'crg5-4zyp', 'building_list_date is not null', 'building_list_date',
-                                                      'building_list_date DESC', 1)] or [''])      # no date back: never call it current
+                                                      'building_list_date DESC', 1)] or [''])      # no date back: current is unknown
                     last = max(hits, key=day)
                     out['scofflaw'] = dict(case=last.get('circuit_court_case_number'), first=min(day(x) for x in hits), latest=day(last),
-                                           current=day(last) == newest, newest_list=newest)
+                                           current=(day(last) == newest) if newest else None, newest_list=newest or None)
                 else:
                     out['scofflaw'] = None
             except Exception as e:
@@ -920,6 +922,8 @@ def more_lines(sub):
         L.append((f"Tax bill ({o.get('year')}) goes to {who} {where}. {read}.", 'V', 'Cook County Assessor mailing file; it can lag a sale'))
     elif m.get('owner_error'):
         L.append((f"Who the tax bill goes to: lookup failed ({m['owner_error']}).", 'U', 'not checked'))
+    elif o:
+        L.append(('Who the tax bill goes to: the county record has no mailing name.', 'U', 'not in the data'))
     elif 'owner' in m:
         L.append(('Who the tax bill goes to: no record for this PIN in the county mailing file.', 'U', 'not in the data'))
     h = m.get('hearings')
@@ -940,6 +944,9 @@ def more_lines(sub):
         L.append((f"On the City's Building Code Scofflaw List (the {sc['latest']} list, first listed {sc['first']}; Circuit Court case {sc['case']}): "
                   'serious, chronic code violations, in court. Get the case file and the latest order before anything else.',
                   'V', 'City of Chicago'))
+    elif sc and sc.get('current') is None:
+        L.append((f"On a City Building Code Scofflaw List ({sc['first']} to {sc['latest']}; Circuit Court case {sc['case']}). Whether it is on the "
+                  'newest list could not be read: look it up on the City data portal, and get the case file.', 'U', 'newest list not read'))
     elif sc:
         L.append((f"Was on the City's Building Code Scofflaw List ({sc['first']} to {sc['latest']}; Circuit Court case {sc['case']}) and is not on the "
                   f"newest list ({sc['newest_list']}). Ask how the case ended.", 'V', 'City of Chicago'))
@@ -1818,6 +1825,9 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
     if (more.get('scofflaw') or {}).get('current'):
         S['warnings'].append(f"this building is on the City's Building Code Scofflaw List (Circuit Court case {more['scofflaw']['case']}, "
                              f"the {more['scofflaw']['latest']} list): get the case file and the latest order before anything else.")
+    elif more.get('scofflaw') and more['scofflaw'].get('current') is None:
+        S['unverified'].append(f"The building was on a City Building Code Scofflaw List ({more['scofflaw']['latest']}); whether it is on the newest "
+                               'list could not be read.')
     if hear.get('fines', 0) >= 10000:
         S['warnings'].append(f"the City imposed {usd(hear['fines'])} of hearing fines at this address ({hear['cases']} cases, latest "
                              f"{hear['latest']}). An unpaid judgment can be recorded against the building: get a title search first.")
@@ -1917,6 +1927,8 @@ def screen_one(row, rehab=None, quick=True):
     more = c.get('also_on_record') or {}
     if more.get('scofflaw'):
         flags.append("on the City's building code scofflaw list" if more['scofflaw'].get('current')
+                     else f"on a City building code scofflaw list in {more['scofflaw']['latest'][:4]} (newest list not read)"
+                     if more['scofflaw'].get('current') is None
                      else f"was on the City's building code scofflaw list ({more['scofflaw']['latest'][:4]})")
     if (more.get('hearings') or {}).get('fines'):
         flags.append(f"{more['hearings']['cases']} city hearing cases, {usd(more['hearings']['fines'])} in fines imposed")

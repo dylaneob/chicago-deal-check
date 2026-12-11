@@ -144,7 +144,19 @@ NEWEST_keep, NEWEST = NEWEST, None
 ROWS['crg5-4zyp'] = [dict(address='7945 S DREXEL AVE', secondary_address='7945-7955 S DREXEL AVE', circuit_court_case_number='24-M1-401672',
                           building_list_date='2026-09-01T00:00:00.000')]
 x = deal.more_records('7945 S DREXEL AVE', None).get('scofflaw') or {}
-ok('scofflaw: with no newest-list date back, the building is not called current', x.get('current') is False and x.get('latest') == '2026-09-01', x)
+said = deal.more_lines(dict(more=dict(scofflaw=x)))
+ok('scofflaw: with no newest-list date back, neither "on" nor "not on" the newest list is claimed, and the line is Unverified',
+   x.get('current') is None and x.get('latest') == '2026-09-01' and len(said) == 1 and said[0][1] == 'U'
+   and 'could not be read' in said[0][0] and '()' not in said[0][0] and 'is not on the newest' not in said[0][0], (x, said))
+ROWS['crg5-4zyp'] = [dict(address='1 S DREXEL AVE', building_list_date='2026-09-01T00:00:00.000')] * 2000
+m = deal.more_records('7945 S DREXEL AVE', None)
+ok('scofflaw: a row limit is reported, never silent', 'scofflaw' not in m and 'too many scofflaw rows' in ' '.join(t for t, k, _ in deal.more_lines(dict(more=m)) if k == 'U'), sorted(m))
+ROWS['crg5-4zyp'] = []
+ROWS['3723-97qp'] = [dict(year='2026', prop_address_full='7945 S DREXEL AVE', mail_address_name='', mail_address_full='', mail_address_city_name='',
+                          mail_address_state='', mail_address_zipcode_1='')]
+m = deal.more_records('7945 S DREXEL AVE', '20000000000000')
+ok('a county record with a blank mailing name says so', [t for t, k, _ in deal.more_lines(dict(more=m)) if k == 'U' and 'no mailing name' in t] != []
+   and not any('no record for this PIN' in t for t, _, _ in deal.more_lines(dict(more=m))), m.get('owner'))
 NEWEST = NEWEST_keep
 ROWS.update(keep)
 ROWS['6br9-quuz'] = [dict(docket_number='21BT99999A', issuing_department='Buildings', hearing_date='2021-01-01T00:00:00.000', case_disposition='Default',

@@ -170,7 +170,7 @@ Rules built in:
 
 Run on the 16 listings that got the full check on Dec 10, 2026 (`examples/extra-credit/also-on-record.json`, read Dec 11): the tax bill goes to 3 a company, 4 a bank or loan servicer, 9 a person (4 of them at the building). 7 of the 16 have City hearing fines on record, $38,400 in all; the largest is $17,700 at 6913 S Wabash Ave (3 cases, latest 2019). 0 are rated in the historic survey and 0 are on the scofflaw list.
 
-What silence means: a report with no scofflaw line or no historic line means that lookup ran and found nothing. A lookup that fails, or hits its row limit (1,000 violation rows at one address, 3,000 survey rows on one street), prints "lookup failed" tagged Unverified (not checked). The same goes for the other two.
+What silence means: in a full live report, no scofflaw line or no historic line means that lookup ran and found nothing. (The screen's quick pass and a report built from an old saved lookup do not run these four at all and print none of them.) A lookup that fails, or hits its row limit (1,000 violation rows at one address, 3,000 survey rows or 2,000 scofflaw rows on one street), prints "lookup failed" tagged Unverified (not checked). The same goes for the other two.
 
 Limits: the owner kind is a pattern match on a name, so a person whose name looks like a company's word can be misread; the mailing file can still show the last owner; a building with no hearing cases can still have a Circuit Court case; a company named after a person ("JOHN SMITH LLC") prints, because it is the company's name; the county cuts mailing names at 22 letters.
 
