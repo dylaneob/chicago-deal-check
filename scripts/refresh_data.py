@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild data/comps.json from Cook County open data. Python 3.9+, standard library only, no API key.
+"""Rebuild data/comps.json from Cook County open data and data/repair_costs.json from City of Chicago permits. Python 3.9+, standard library only, no API key.
 Takes about 5 minutes. Run it every month or two so the sales stay current.
 
   python3 scripts/refresh_data.py                 # last 24 months of sales, flips bought up to 30 months before that
@@ -15,8 +15,12 @@ What it does
   4. Finds flips: the same parcel bought and then resold 90-730 days later for at least 1.35x and $60,000 more,
      where the resale is a market sale. A flip that resold in the bottom quarter of its area's prices is
      marked as a wholesale flip, not a renovation, and is left out of the worth estimate.
-  5. Looks up street addresses, runs the backtest, writes data/comps.json.
+  5. Looks up street addresses, measures the yearly price trend, runs the backtest, writes data/comps.json.
+  6. Builds data/repair_costs.json: the reported cost of common repair jobs on City of Chicago express permits.
 Then run: python3 scripts/build_page.py
+
+  python3 scripts/refresh_data.py --repairs-only   # just step 6
+  python3 scripts/refresh_data.py --recompute      # keep the sales, redo the price trend and the backtest
 """
 import argparse, collections, datetime as dt, json, statistics as st, sys, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -45,6 +49,82 @@ def q(ds, where, select=None, order=None, limit=50000, offset=0):
     raise err
 
 
+CHI = 'https://data.cityofchicago.org/resource/'
+
+
+def growth(market, before=None):
+    """Yearly price trend in the market sales, percent. A straight line through log price over time, fitted
+    inside each (community area, unit count) group so a change in which areas are selling cannot fake a trend."""
+    import math
+    G = collections.defaultdict(list)
+    for r in market:
+        if not before or r['date'] < before:
+            G[(r['ca'], r['units'])].append(r)
+    num = den = 0.0
+    for g in G.values():
+        if len(g) < 8:
+            continue
+        xs = [dt.date.fromisoformat(r['date']).toordinal() / 365.0 for r in g]
+        ys = [math.log(r['price']) for r in g]
+        mx, my = st.mean(xs), st.mean(ys)
+        num += sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+        den += sum((x - mx) ** 2 for x in xs)
+    return round((math.exp(num / den) - 1) * 100, 1) if den else 0.0
+
+
+JOBS = {   # job -> test on the first words of a City of Chicago express-permit description
+    'porch_rebuild': lambda d: d.startswith('FULL REBUILD') and 'PORCH' in d[:70],
+    'porch_repair': lambda d: d.startswith(('LIMITED REPAIR', 'REPAIR (26%')) and 'PORCH' in d[:70],
+    'stairs': lambda d: d.startswith(('FULL REBUILD', 'LIMITED REPAIR', 'REPAIR (26%')) and 'STAIRWAY' in d[:80],
+    'masonry': lambda d: d.startswith('TUCKPOINTING AND UNIT MASONRY') and 'CHIMNEY' not in d,
+    'chimney': lambda d: d.startswith('TUCKPOINTING AND UNIT MASONRY') and 'CHIMNEY' in d,
+    'parapet': lambda d: d.startswith('PARAPET REBUILDING'),
+    'roof': lambda d: d.startswith('SCOPE: ROOF REPLACEMENT'),
+    'windows': lambda d: d.startswith('IN-KIND REPLACEMENT OF EXTERIOR WINDOWS'),
+    'garage': lambda d: d.startswith('NEW DETACHED WOOD FRAME GARAGE'),
+    'fence': lambda d: d.startswith('PURPOSE: NEW/REPLACEMENT') and 'FENCE' in d[:90],
+    'electric_repair': lambda d: d.startswith('LINE VOLTAGE ELECTRICAL WORK. REPAIR OR ALTER'),
+    'plumbing': lambda d: d.startswith('REPAIR OR IN-KIND REPLACEMENT OF') and 'PLUMBING FIXTURES' in d[:70],
+    'heating': lambda d: d.startswith('REPAIR/REPLACEMENT AFFECTING') and ('FURNACE' in d or 'BOILER' in d),
+}
+
+
+def repair_costs(today):
+    """What owners told the city common repair jobs cost: the reported cost on express permits (single-job
+    permits with a fixed description) since January two years back. Writes data/repair_costs.json."""
+    import re
+    start = dt.date(today.year - 2, 1, 1)
+    rows, off = [], 0
+    while True:
+        p = {'$select': 'reported_cost,work_description', '$order': 'id', '$limit': '50000', '$offset': str(off),
+             '$where': f"issue_date>='{start.isoformat()}T00:00:00' AND reported_cost>0 AND permit_type like '%EXPRESS%'"}
+        url = CHI + 'ydr8-5enu.json?' + urllib.parse.urlencode(p)
+        part = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180))
+        rows += part
+        off += len(part)
+        if len(part) < 50000:
+            break
+    pc = lambda v, q: sorted(v)[int((len(v) - 1) * q)]
+    jobs = {}
+    for k, f in JOBS.items():
+        v = [float(x['reported_cost']) for x in rows
+             if f((x.get('work_description') or '').upper().strip()) and 100 <= float(x['reported_cost']) <= 500000]
+        if len(v) >= 30:
+            jobs[k] = dict(n=len(v), p25=round(pc(v, .25)), med=round(st.median(v)), p75=round(pc(v, .75)))
+    psf = []
+    for x in rows:
+        d = (x.get('work_description') or '').upper().strip()
+        m = re.search(r'AREA: (\d+) SQ', d)
+        if JOBS['roof'](d) and m and float(m.group(1)) >= 100 and 100 <= float(x['reported_cost']) <= 500000:
+            psf.append(float(x['reported_cost']) / float(m.group(1)))
+    out = dict(built=today.isoformat(), window=f'{MONTHS[start.month - 1]} {start.year} to {MONTHS[today.month - 1]} {today.year}',
+               n_permits=len(rows), jobs=jobs,
+               roof_psf=dict(n=len(psf), p25=round(pc(psf, .25), 2), med=round(st.median(psf), 2), p75=round(pc(psf, .75), 2)))
+    (ROOT / 'data' / 'repair_costs.json').write_text(json.dumps(out, indent=1))
+    print('repair costs from', len(rows), 'express permits:', ', '.join(f"{k} ${v['med']:,}" for k, v in jobs.items()), flush=True)
+    return out
+
+
 def month_start(d, back):
     y, m = d.year, d.month - back
     while m <= 0:
@@ -61,7 +141,21 @@ def main():
     today = dt.date.today()
     ap.add_argument('--cut', help='first sale date counted as a comp (default: 24 months back)')
     ap.add_argument('--history', help='first sale date pulled, to catch flip purchases (default: 30 months before --cut)')
+    ap.add_argument('--repairs-only', action='store_true', help='only rebuild data/repair_costs.json from city permits')
+    ap.add_argument('--recompute', action='store_true', help='keep the sales, recompute the price trend and the backtest')
     a = ap.parse_args()
+    if a.repairs_only:
+        repair_costs(today)
+        return
+    if a.recompute:
+        p = ROOT / 'data' / 'comps.json'
+        out = json.loads(p.read_text())
+        out['meta']['growth'] = growth(out['market'])
+        p.write_text(json.dumps(out, separators=(',', ':')))
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import backtest
+        backtest.store()
+        return
     cut = dt.date.fromisoformat(a.cut) if a.cut else month_start(today, 24)
     hist = dt.date.fromisoformat(a.history) if a.history else month_start(cut, 30)
     print('comps from', cut, '| sales pulled from', hist, flush=True)
@@ -176,7 +270,7 @@ def main():
         n_flip_distressed=sum(f['buy_deed'] in DIS for f in flips),
         flip_med_buy=round(st.median(f['buy_price'] for f in flips)),
         flip_med_sell=round(st.median(f['price'] for f in flips)),
-        flip_med_days=round(st.median(f['days'] for f in flips)))
+        flip_med_days=round(st.median(f['days'] for f in flips)), growth=growth(market))
     out = dict(meta=meta, zip={z: ' '.join(w.capitalize() for w in c.most_common(1)[0][0].split()) for z, c in zipca.items()},
                addr=addr, market=market, flips=flips)
     (ROOT / 'data').mkdir(exist_ok=True)
@@ -184,9 +278,8 @@ def main():
     print('wrote data/comps.json', (ROOT / 'data' / 'comps.json').stat().st_size, 'bytes')
 
     import backtest
-    out['meta']['backtest'] = {m: backtest.run(m) for m in ('blend', 'mile', 'area')}
-    (ROOT / 'data' / 'comps.json').write_text(json.dumps(out, separators=(',', ':')))
-    print('backtest', out['meta']['backtest']['blend'])
+    print('backtest', backtest.store()['blend'])
+    repair_costs(today)
 
 
 if __name__ == '__main__':

@@ -42,13 +42,16 @@ def bundle():
                 continue
             pr = [r['price'] for r in g]
             ps = [r['price'] / r['sf'] for r in g if r['sf'] and r['sf'] > 400]
-            arv, basis = deal.one_estimate(g, f)
+            mid = deal.pct([r['sf'] for r in g if r['sf']], .5)
+            arv, basis = deal.one_estimate(g, f, sf=mid, asof=C['meta']['built'])   # shown until the visitor types a size
+            # every sale behind the number as [price moved to today's level, sq ft]: the page does the size step itself
+            adj = [[round(deal.comp_value(r, None, C['meta']['built'])), r['sf']] for r in (f if basis == 'flips' else g)]
             top = deal.pct(pr, .75)
             cell[u] = dict(
                 n=len(g), p25=rnd(deal.pct(pr, .25)), p50=rnd(deal.pct(pr, .5)), p75=rnd(top), p90=rnd(deal.pct(pr, .9)),
                 psf50=rnd(deal.pct(ps, .5)), psf75=rnd(deal.pct(ps, .75)), sf50=rnd(deal.pct([r['sf'] for r in g if r['sf']], .5)),
                 nf=len(f), fb50=rnd(st.median(x['buy_price'] for x in f)) if f else None,
-                fs50=rnd(st.median(x['price'] for x in f)) if f else None, arv=round(arv, -3) if arv else None, basis=basis,
+                fs50=rnd(st.median(x['price'] for x in f)) if f else None, arv=round(arv, -3) if arv else None, basis=basis, adj=adj,
                 flips=[[name(x['pin']), x['sf'], x['buy_date'], x['buy_price'], x['buy_deed'], x['date'], x['price']]
                        for x in sorted(f, key=lambda x: x['date'], reverse=True)[:6]],
                 comps=[[name(r['pin']), r['sf'], r['date'], r['price']]
@@ -78,7 +81,7 @@ def tokens(B):
         'n_taxdeed': str(m['n_taxdeed']), 'n_flip_distressed': str(m['n_flip_distressed']),
         'flip_buy': k(m['flip_med_buy']), 'flip_sell': k(m['flip_med_sell']),
         'flip_months': str(round(m['flip_med_days'] / 30.4)), 'n_lb': str(len(B['lb'])),
-        'n_reno': f"{m['n_reno']:,}", 'n_tested': f"{m['backtest']['area']['n']:,}", 'window': m['window'],
+        'n_reno': f"{m['n_reno']:,}", 'n_tested': f"{m['backtest']['holdout']['after']['n']:,}", 'growth': f"{m['growth']:g}", 'window': m['window'],
     }
 
 
@@ -119,7 +122,9 @@ def write_sources(F, B):
           '| Address points | datacatalog.cookcountyil.gov | `78yw-iddh` |',
           '| Assessed values | datacatalog.cookcountyil.gov | `uzyt-m557` |',
           '| Building violations | data.cityofchicago.org | `22u3-xenr` |',
-          '| Building permits | data.cityofchicago.org | `ydr8-5enu` |',
+          '| Building permits (also the repair price list) | data.cityofchicago.org | `ydr8-5enu` |',
+          '| Building footprints (roof outline, for the size cross-check) | data.cityofchicago.org | `syp8-uezg` |',
+          '| Zoning districts | data.cityofchicago.org | `dj47-wfun` |',
           '', '## How tax sales and distressed sales work in Chicago', '']
     L += ['- ' + md_links(x) for x in F['how']]
     L += ['', '## Where the live lists are', '']
@@ -134,14 +139,15 @@ def main():
     B = bundle()
     F = fill(deal.load('facts.json'), tokens(B))
     m = B['meta']
-    bt = m['backtest']['area']   # the page works by community area
+    bt = m['backtest']['holdout_area']['after']   # the page works by community area; held-out flips only
+    cut = m['backtest']['holdout_area']['cut']
     li = lambda items: ''.join(f'<li>{x}</li>' for x in items)
     src = ''.join(f'<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td><td>{c}</td></tr>' for a, b, c in F['src'])
     last = m['window'].split(' to ')[1].split()
     rep = {
         '__NMARKET__': f"{m['n_market']:,}", '__NFLIPS__': f"{m['n_flips']:,}", '__WINDOW__': m['window'],
         '__FLIPWIN__': f"resold {m['cut_label']}–{last[0]} {last[2]}", '__BTN__': f"{bt['n']:,}",
-        '__BTMISS__': f"{bt['med_abs']:.0f}", '__BT15__': str(bt['in15']), '__BT25__': str(bt['in25']),
+        '__BTMISS__': f"{bt['med_abs']:.0f}", '__BTCUT__': f"{MONTHS[int(cut[5:7]) - 1]} {cut[:4]}", '__GROWTH__': f"{m['growth']:g}", '__BT15__': str(bt['in15']), '__BT25__': str(bt['in25']),
         '__HOW__': li(F['how']), '__LIVE__': li(F['live']), '__SRC__': src, '__REPO_SHORT__': REPO.split('//')[1],
         '__REPO__': REPO, '__BUILT__': f"{MONTHS[int(m['built'][5:7]) - 1]} {int(m['built'][8:])}, {m['built'][:4]}",
         '__DEF__': json.dumps(F['DEF']), '__DATA__': json.dumps(B, separators=(',', ':')).replace('</', '<\\/'),

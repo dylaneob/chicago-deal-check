@@ -1,0 +1,36 @@
+HELD-OUT TEST: flips resold on or after 2026-03-01, predicted from earlier sales only
+(price trend measured before the cut: 4.9% a year; size step: 0.25)
+                                       flips  typical miss  within 15%  within 25%    lean
+before: unit count only                  153         12.9%         56%         78%   -6.7%
+after: + price trend + size step         153         11.2%         63%         82%   -4.9%
+  before, by what the building really resold for:
+    cheapest quarter         $  168,540 to $  402,000    38 flips  typical miss  11.1%  lean   +5.3%
+    second quarter           $  405,000 to $  492,500    38 flips  typical miss   8.6%  lean   -3.7%
+    third quarter            $  495,000 to $  615,000    38 flips  typical miss  10.4%  lean  -10.2%
+    most expensive quarter   $  620,000 to $3,125,000    39 flips  typical miss  24.1%  lean  -21.2%
+  after, by what the building really resold for:
+    cheapest quarter         $  168,540 to $  402,000    38 flips  typical miss  10.6%  lean   +7.1%
+    second quarter           $  405,000 to $  492,500    38 flips  typical miss   6.8%  lean   -3.0%
+    third quarter            $  495,000 to $  615,000    38 flips  typical miss   8.4%  lean   -7.0%
+    most expensive quarter   $  620,000 to $3,125,000    39 flips  typical miss  23.6%  lean  -21.6%
+
+LEAVE-ONE-OUT: every renovated flip, predicted from all the other sales
+                                       flips  typical miss  within 15%  within 25%    lean
+old rule (unit count only), blend        468         12.1%         59%         79%   -0.9%
+current rule, blend                      468         11.4%         63%         82%   -0.5%
+current rule, mile                       468         11.5%         62%         81%   -1.1%
+current rule, area                       468         10.9%         63%         82%   -0.5%
+lean: + means the method guessed high, - means low (middle flip)
+
+current rule, blend, by what the building really resold for:
+  cheapest quarter         $  150,000 to $  375,000   117 flips  typical miss  16.6%  lean  +13.9%
+  second quarter           $  375,000 to $  458,000   117 flips  typical miss   7.7%  lean   +0.0%
+  third quarter            $  459,900 to $  580,000   117 flips  typical miss   7.6%  lean   -4.3%
+  most expensive quarter   $  580,000 to $3,125,000   117 flips  typical miss  17.9%  lean  -11.8%
+
+current rule, area, by what the building really resold for:
+  cheapest quarter         $  150,000 to $  375,000   117 flips  typical miss  15.7%  lean  +14.0%
+  second quarter           $  375,000 to $  458,000   117 flips  typical miss   7.5%  lean   +0.2%
+  third quarter            $  459,900 to $  580,000   117 flips  typical miss   8.0%  lean   -4.0%
+  most expensive quarter   $  580,000 to $3,125,000   117 flips  typical miss  16.6%  lean  -11.9%
+stored in data/comps.json

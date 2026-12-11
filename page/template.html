@@ -97,7 +97,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px}
 <label>Repairs % of rent<input id="mnt" type="number" min="0" step="1"></label>
 <label>Big-ticket reserve % of rent<input id="capex" type="number" min="0" step="1"></label>
 <label>Property tax % of value / yr<input id="tax" type="number" min="0" step="0.05"></label>
-<label>Insurance $ / yr<input id="ins" type="number" min="0" step="50"></label>
+<label>Insurance $ / yr (blank = by size)<input id="ins" type="number" min="0" step="50" placeholder="auto"></label>
 <label>Water use, gallons / unit / mo<input id="gal" type="number" min="0" step="250"></label>
 <label>Common electric and other $ / mo<input id="other" type="number" min="0" step="10"></label>
 </div></fieldset>
@@ -133,7 +133,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px}
 <table class="stack" id="ftab"></table>
 <h3>Top-quarter sales (most likely renovated)</h3>
 <table class="stack" id="ttab"></table>
-<p class="note" style="margin-top:22px"><b>How good is the comps number?</b> We tested it on __BTN__ renovated Chicago 2–4 flat flips __FLIPWIN__, predicting each one's resale price without peeking at it. (Of the __NFLIPS__ flips, the ones that resold in the bottom quarter of their neighborhood's prices are wholesale flips, not renovations, and are left out.) The typical miss was about __BTMISS__%. About __BT15__ in 100 landed inside the ±15% range shown above, and __BT25__ in 100 inside ±25%.  It runs high on the cheapest resales and low on the most expensive ones. So it is a starting point, not the answer: the finish level of this exact rehab and the 3–5 closest sales decide the rest.</p>
+<p class="note" style="margin-top:22px"><b>How good is the comps number?</b> We tested it on the __BTN__ renovated Chicago 2–4 flat flips that resold from __BTCUT__ on, predicting each one's resale price only from sales recorded before it. (Of the __NFLIPS__ flips, the ones that resold in the bottom quarter of their neighborhood's prices are wholesale flips, not renovations, and are left out.) The typical miss was about __BTMISS__%. About __BT15__ in 100 landed inside the ±15% range shown above, and __BT25__ in 100 inside ±25%.  It runs high on the cheapest resales and low on the most expensive ones. So it is a starting point, not the answer: the finish level of this exact rehab and the 3–5 closest sales decide the rest.</p>
 </div></section>
 
 <section class="band" id="post"><div class="wrap">
@@ -168,7 +168,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px}
 <li>Do we pay water and heat, or do tenants?</li></ol></div>
 <div><h3>What Arpan will probably push on</h3><ol>
 <li>Why this worth-after-rehab number: which 3–5 sales prove it, and are they really renovated?</li>
-<li>Property taxes after the rehab: a renovated building can be reassessed higher, so the tax line here already uses the after-rehab value.</li>
+<li>Property taxes after the rehab: today's bill follows the old assessed value. The tax line here is the bill after the next citywide reassessment (2027, paid in 2028), when the assessment catches up with the sale and the rehab.</li>
 <li>What happens if rents come in 10% low or the rate is a point higher (see the table under the answers).</li>
 <li>Does the refinance cover everything we put in, or does cash stay in the deal?</li></ol></div></div>
 </div></section>
@@ -199,18 +199,20 @@ const cas=Object.keys(B.ca).sort();
 $('ca').innerHTML=cas.map(c=>`<option>${esc(c)}</option>`).join('');
 function cell(ca,u){const c=B.ca[ca]||{};if(c[u])return [c[u],u];for(const v of [2,3,4])if(c[v])return [c[v],v];return [null,u]}
 function defaults(){const d=DEF.start;return Object.assign({},d,{psf:DEF.rehab[d.tier]})}
-function load(){try{const s=JSON.parse(localStorage.getItem('dealcheck.v2')||'null');if(s&&s.S){S=Object.assign(defaults(),s.S);rentEd=s.rentEd||{};beds=s.beds||{};return}}catch(e){}S=defaults()}
-function save(){try{localStorage.setItem('dealcheck.v2',JSON.stringify({S,rentEd,beds}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('dealcheck.v3')||'null');if(s&&s.S){S=Object.assign(defaults(),s.S);rentEd=s.rentEd||{};beds=s.beds||{};return}}catch(e){}S=defaults()}
+function save(){try{localStorage.setItem('dealcheck.v3',JSON.stringify({S,rentEd,beds}))}catch(e){}}
 function toForm(){for(const k of NUM){const el=$(k);if(el)el.value=S[k]??''}}
 function rentFor(b){return S.basis==='s8'?DEF.s8[b]:Math.round((B.zori[S.ca]||DEF.zoriCity)*DEF.bf[b]/25)*25}
 function units(){const n=+S.units;let h='';for(let i=0;i<n;i++){const b=beds[i]??DEF.beds;const r=rentEd[i]!=null?rentEd[i]:rentFor(b);h+=`<div class="urow"><b>Unit ${i+1}</b><label>Bedrooms<select data-b="${i}">${[1,2,3,4].map(x=>`<option ${x==b?'selected':''}>${x}</option>`).join('')}</select></label><label>Rent $ / mo<input type="number" min="0" step="25" data-r="${i}" value="${Math.round(r)}"></label></div>`}
  $('ul').innerHTML=h;$('rhint').textContent=S.basis==='s8'?DEF.s8note:(B.zori[S.ca]?`Zillow typical rent in ${S.ca}: ${money(B.zori[S.ca])} (${B.zmonth}). `:`No Zillow rent for ${S.ca}; using the Chicago figure ${money(DEF.zoriCity)}. `)+DEF.mktnote}
 function rents(){const n=+S.units,a=[];for(let i=0;i<n;i++){const b=beds[i]??DEF.beds;a.push({b,r:rentEd[i]!=null?+rentEd[i]:rentFor(b)})}return a}
+function worth(c){if(!c)return 0;if(!c.adj||!c.adj.length)return c.arv||0;const b=DEF.size_beta||0,sf=+S.sf;const v=c.adj.map(([p,s])=>p*(b&&sf&&s?Math.pow(Math.min(1.5,Math.max(.67,sf/s)),b):1)).sort((x,y)=>x-y),n=v.length;let w;if(c.basis==='flips')w=n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2;else{const i=(n-1)*.75,lo=Math.floor(i),hi=Math.min(lo+1,n-1);w=v[lo]+(v[hi]-v[lo])*(i-lo)}return Math.round(w/1000)*1000}
+function insOf(){return S.ins===''||S.ins==null?Math.max(DEF.ins_min,DEF.ins_psf*(+S.sf)):+S.ins}
 function pmt(L,r,y){const m=r/1200,n=y*12;return m?L*m/(1-Math.pow(1+m,-n)):L/n}
 function calc(o={}){
- const [c,uu]=cell(S.ca,+S.units);const arvAuto=c?c.arv:0;let arv=(+S.arvo>0?+S.arvo:arvAuto)*(o.arvF||1);
+ const [c,uu]=cell(S.ca,+S.units);const arvAuto=worth(c);let arv=(+S.arvo>0?+S.arvo:arvAuto)*(o.arvF||1);
  const P=+S.price,R=(+S.sf)*(+S.psf)*(1+S.cont/100),cc=P*S.close/100;
- const rate=+S.rate+(o.rateAdd||0),tax=arv*S.tax/100,ins=+S.ins;
+ const rate=+S.rate+(o.rateAdd||0),tax=arv*S.tax/100,ins=insOf();
  const hold=(+S.hold)*((P+R)*S.hm/1200+(P*S.tax/100+ins)/12+DEF.holdUtil);
  const allIn=P+cc+R+hold;
  const rr=rents().map(x=>x.r*(o.rentF||1));const gm=rr.reduce((a,b)=>a+b,0),gross=gm*12;
@@ -221,7 +223,7 @@ function calc(o={}){
  const loan=Math.max(0,Math.min(ltvLoan,dscrLoan)),capped=dscrLoan<ltvLoan;
  const ds=pmt(loan,rate,+S.term)*12,cash=loan*(1-S.rc/100)-allIn,keep=(noi-ds)/12;
  const ldscr=loan?gm/(pmt(loan,rate,+S.term)+(tax+ins)/12):0;
- return {c,uu,arv,arvAuto,P,R,cc,hold,allIn,gm,gross,vac,egi,mg,mn,cx,tax,ins,wa,ot,opex,noi,loan,ltvLoan,capped,ds,cash,keep,ldscr,rate,rr}}
+ return {vc:arv-allIn,c,uu,arv,arvAuto,P,R,cc,hold,allIn,gm,gross,vac,egi,mg,mn,cx,tax,ins,wa,ot,opex,noi,loan,ltvLoan,capped,ds,cash,keep,ldscr,rate,rr}}
 function render(){
  const x=calc(),c=x.c;
  $('oarv').textContent=x.arv?kf(x.arv):'—';
@@ -235,17 +237,17 @@ function render(){
  $('bldg').innerHTML=h;
  const g=x.gm||1,W=[['Rent',x.gm,'in'],['Vacancy',-x.vac/12],['Management',-x.mg/12],['Repairs + reserve',-(x.mn+x.cx)/12],['Property tax',-x.tax/12],['Insurance',-x.ins/12],['Water + other',-(x.wa+x.ot)/12],['Before mortgage',x.noi/12,'sum'],['Mortgage',-x.ds/12],['We keep',x.keep,x.keep<0?'neg':'sum']];
  $('wf').innerHTML=W.map(([l,v,t])=>`<div class="wr ${t||''}"><span>${l}</span><div><div class="bar" style="width:${Math.min(100,Math.abs(v)/g*100).toFixed(1)}%"></div></div><span class="v">${money(v)}</span></div>`).join('');
- const kv=[['Purchase + closing',money(x.P+x.cc)],['Rehab with contingency',money(x.R)],['Holding while we rehab',money(x.hold)],['All in',money(x.allIn)],['Refinance loan'+(x.capped?' (capped by DSCR)':` (${S.ltv}% of worth)`),money(x.loan)],[x.cash>=0?'Cash back out after refi':'Cash left in the deal',`<span class="${x.cash>=0?'pos':'neg'}">${money(Math.abs(x.cash))}</span>`],['Equity after refi',money(x.arv-x.loan)],['Return on value (cap rate)',x.arv?(x.noi/x.arv*100).toFixed(1)+'%':'—'],['Yearly cash ÷ cash left in',x.cash>=0?'none left in':((x.keep*12)/(-x.cash)*100).toFixed(1)+'%']];
+ const kv=[['Value created (worth − all in)',`<span class="${x.vc>=0?'pos':'neg'}">${money(x.vc)}</span>`],['Purchase + closing',money(x.P+x.cc)],['Rehab with contingency',money(x.R)],['Holding while we rehab',money(x.hold)],['All in',money(x.allIn)],['Refinance loan'+(x.capped?' (capped by DSCR)':` (${S.ltv}% of worth)`),money(x.loan)],[x.cash>=0?'Cash back out after refi':'Cash left in the deal',`<span class="${x.cash>=0?'pos':'neg'}">${money(Math.abs(x.cash))}</span>`],['Equity after refi',money(x.arv-x.loan)],['Return on value (cap rate)',x.arv?(x.noi/x.arv*100).toFixed(1)+'%':'—'],['Yearly cash ÷ cash left in',x.cash>=0?'none left in':((x.keep*12)/(-x.cash)*100).toFixed(1)+'%']];
  $('kv').innerHTML=kv.map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
  const tierW={light:'light',medium:'medium',full:'full',gut:'gut'}[S.tier];
- $('one').textContent=`After a ${tierW} rehab, this ${S.units}-flat in ${S.ca} should be worth about ${kf(x.arv)} (likely ${kf(x.arv*.85)}–${kf(x.arv*1.15)}). At ${S.basis==='s8'?'Section 8':'market'} rents of ${money(x.gm)} a month, after vacancy, management, repairs, taxes, insurance and water, it nets ${money(x.noi/12)} a month; after a ${money(x.loan)} refinance at ${S.rate}%, ${x.keep<0?'we lose about '+money(-x.keep):'we keep about '+money(x.keep)} a month${x.cash>=0?', with all our cash back out':', with '+money(-x.cash)+' left in the deal'}.`;
+ $('one').textContent=`After a ${tierW} rehab, this ${S.units}-flat in ${S.ca} should be worth about ${kf(x.arv)} (likely ${kf(x.arv*.85)}–${kf(x.arv*1.15)}) against ${kf(x.allIn)} all in: the work ${x.vc>=0?'creates':'destroys'} about ${kf(Math.abs(x.vc))} of value. At ${S.basis==='s8'?'Section 8':'market'} rents of ${money(x.gm)} a month, after vacancy, management, repairs, taxes, insurance and water, it nets ${money(x.noi/12)} a month; after a ${money(x.loan)} refinance at ${S.rate}%, ${x.keep<0?'we lose about '+money(-x.keep):'we keep about '+money(x.keep)} a month${x.cash>=0?', with all our cash back out':', with '+money(-x.cash)+' left in the deal'}.`;
  const sc=[['As entered',{}],['Rents 10% lower',{rentF:.9}],['Rate 1 point higher',{rateAdd:1}],['Worth 10% less',{arvF:.9}],['Vacancy 10%',{vac:10}],['All three bad',{rentF:.9,rateAdd:1,arvF:.9}]];
- $('sens').innerHTML='<thead><tr><th>Case</th><th class="n">Keep / mo</th><th class="n">Cash in or out</th></tr></thead>'+sc.map(([l,o])=>{const y=calc(o);return `<tr><td>${l}</td><td class="n ${y.keep<0?'neg':''}">${money(y.keep)}</td><td class="n ${y.cash<0?'neg':'pos'}">${money(Math.abs(y.cash))} ${y.cash<0?'in':'out'}</td></tr>`}).join('');
+ $('sens').innerHTML='<thead><tr><th>Case</th><th class="n">Keep / mo</th><th class="n">Cash in or out</th><th class="n">Value created</th></tr></thead>'+sc.map(([l,o])=>{const y=calc(o);return `<tr><td>${l}</td><td class="n ${y.keep<0?'neg':''}">${money(y.keep)}</td><td class="n ${y.cash<0?'neg':'pos'}">${money(Math.abs(y.cash))} ${y.cash<0?'in':'out'}</td><td class="n ${y.vc<0?'neg':''}">${money(y.vc)}</td></tr>`}).join('');
  comps(x);save()}
 function comps(x){const c=x.c,u=x.uu;if(!c){$('ch').textContent='No sales recorded here';return}
  $('ch').textContent=`${S.ca}: renovated ${u}-flats resell around ${kf(c.arv)}`;
  $('cstats').innerHTML=[['Sales since '+B.meta.cut_label,c.n],['Middle price',kf(c.p50)],['Top quarter starts',kf(c.p75)],['Top tenth',kf(c.p90)],['Flips',c.nf],['Typical flip: buy → sell',c.nf?kf(c.fb50)+' → '+kf(c.fs50):'—']].map(([a,b])=>`<div><b>${esc(b)}</b>${a}</div>`).join('');
- $('cbasis').textContent=c.basis==='flips'?`The worth-after-rehab number is the middle resale price of the ${c.nf} flips here resold since ${B.meta.cut_label} (the latest ${c.flips.length} are below). Middle sq ft of a ${u}-flat here: ${c.sf50?c.sf50.toLocaleString():'—'}; top-quarter sales run about $${c.psf75} per sq ft.`:`Fewer than 3 flips here, so the number is where the top quarter of ${c.n} sales starts (renovated buildings sell at the top). Top-quarter sales run about $${c.psf75} per sq ft.`;
+ $('cbasis').textContent=c.basis==='flips'?`The worth-after-rehab number is the middle resale price of the ${c.nf} flips here resold since ${B.meta.cut_label} (the latest ${c.flips.length} are below), each moved to today's prices at ${B.meta.growth}% a year and scaled part of the way to the size you entered. Middle sq ft of a ${u}-flat here: ${c.sf50?c.sf50.toLocaleString():'—'}; top-quarter sales run about $${c.psf75} per sq ft.`:`Fewer than 3 flips here, so the number is where the top quarter of ${c.n} sales starts (renovated buildings sell at the top). Top-quarter sales run about $${c.psf75} per sq ft.`;
  $('ftab').innerHTML='<thead><tr><th>Address</th><th class="n">Sq ft</th><th>Bought</th><th>Sold</th><th class="n">Gain</th></tr></thead><tbody>'+(c.flips.length?c.flips.map(f=>`<tr><td>${esc(f[0])}</td><td class="n">${f[1]?Math.round(f[1]).toLocaleString():'—'}</td><td>${md(f[2])} · ${kf(f[3])} · ${esc(deed(f[4]))}</td><td>${md(f[5])} · ${kf(f[6])}</td><td class="n">${kf(f[6]-f[3])}</td></tr>`).join(''):'<tr><td colspan="5">No flips of this size here in the window.</td></tr>')+'</tbody>';
  $('ttab').innerHTML='<thead><tr><th>Address</th><th class="n">Sq ft</th><th>Sold</th><th class="n">Price</th><th class="n">$ / sq ft</th></tr></thead><tbody>'+c.comps.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]?Math.round(r[1]).toLocaleString():'—'}</td><td>${md(r[2])}</td><td class="n">${kf(r[3])}</td><td class="n">${r[1]?'$'+Math.round(r[3]/r[1]):'—'}</td></tr>`).join('')+'</tbody>'}
 // feed

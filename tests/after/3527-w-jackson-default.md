@@ -1,0 +1,145 @@
+# Deal check: 3527 W Jackson Blvd, East Garfield Park
+
+**Check result: Does not work as entered: it loses money every month after the refinance.** Worth after rehab about $544,000, all in $512,800: the work creates $31,200 of value (6% of worth). Kept each month after the mortgage: -$134, with $139,616 of cash left in the deal.
+
+| What decides it | Number | Basis |
+|---|---:|---|
+| Value created (worth after rehab − all in) | $31,200 | Estimate (worth − all in) |
+| Worth needed to get all cash back at the refinance | $747,521 (37% above the estimate) | Estimate |
+| This price vs what investors paid for the comps | $270,000 ($110/sq ft) vs $159,000, $75/sq ft: the middle purchase price of the 23 renovated flips within 1 mile (they paid $58,000 to $333,000). This price is 1.7x theirs | Verified (county sales) |
+| Worth after rehab | $544,000 (likely $462,000 to $626,000) | Estimate (county sales, method below) |
+| Kept each month after the mortgage | -$134 | Estimate |
+| Cash left in the deal after the refinance | $139,616 | Estimate |
+
+Basis: **Verified** = read from a public record (named). **Estimate** = the tool's arithmetic on records, or a sourced default. **Unverified** = typed in, or not in any public record: check it before relying on it.
+
+## How the worth number was built
+Average of: $524,257 = middle resale price of 23 renovated-and-resold buildings within 1 mile; and $564,648 = middle resale price of 10 renovated-and-resold buildings in the community area. Before those sums: each sale moved to 2026-12 prices at 7.5% a year (the trend measured in these sales); each sale scaled part of the way to this building's 2,462 sq ft of county living area (a building 10% bigger counts 2.4% higher). Without them the number would be $488,000.
+
+Accuracy, tested on 153 real flips resold after 2026-03-01 using only sales recorded before each one: typical miss 11.2%, 63% landed within 15%, 82% within 25%. It runs about 22% low on the most expensive quarter of resales and about 7% high on the cheapest. A starting point, not an appraisal.
+
+Income cross-check: yearly income after costs $30,346 at a 7.5% cap rate = $404,617 (rent supports less than the comps: a buyer who only cares about rent would pay less). Estimate
+
+## The building
+- 3527 W Jackson Blvd, 60624 · East Garfield Park · PIN 16142140080000 · Verified (county address file)
+- County record: 2 units, 2,462 sq ft, 2 Story, built 1889, Masonry exterior, 5 bedrooms total, basement: Full (Unfinished) · Verified (Cook County Assessor, 2026 record)
+- Zoning: RM-5 (multi-unit residential; the lot size sets how many units) · Verified (City of Chicago zoning map). The legal unit count for THIS building is on its zoning certificate: Unverified (not in open data)
+- Assessor's market value (2026, certified): $240,000 (assessed value $24,000) · Verified (Cook County Assessor)
+- Sold 2018-09-04 for $1 (other) · Verified (county sales)
+- City building violations on record: 4 (4 open) · Verified (City of Chicago)
+- City permits on record: 1 · Verified (City of Chicago)
+    - 2024-10-25 PERMIT - RENOVATION/ALTERATION, reported cost $32,050: SPR 2019 CBRC: EXTERIOR REPAIRS TO FRONT PORCH AND REPLACEMENT OF REAR PORCH AND RETAINING WALL AT EXISTING MULTI-FAMILY (BASEMENT & 3 STORIES) ATTACHED RESIDENCE (OCCUPANCY GROUP R-2, TYPE VA CONSTRUCTION)
+
+## How big is it? Every source
+| Source | Living area | Basis |
+|---|---:|---|
+| Cook County Assessor record | 2,462 sq ft | Verified: living area above ground, recorded as "2 Story" |
+| City footprint 1,329 sq ft x 2 stories (county record) | 2,450 sq ft | Estimate: roof outline x stories x 0.92 (the usual share that is living area) |
+| City footprint 1,329 sq ft x 3 stories (city permit 2024-10-25) | 3,670 sq ft | Estimate: roof outline x stories x 0.92 (the usual share that is living area) |
+| **Used in this check** | **2,462 sq ft** | Verified (Cook County Assessor record) |
+
+Permit text (2024-10-25): "...TING MULTI-FAMILY (BASEMENT & 3 STORIES) ATTACHED RESIDENCE (OCCUPANC..."
+
+**SIZE FLAG: Sources disagree on the number of stories: county record says 2, city permit 2024-10-25 says 3. Count the floors in the listing photos or on Street View before trusting any size.**
+
+**SIZE FLAG: Size estimates run from 2,450 to 3,670 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both.**
+
+| If the living area is | Worth after rehab | Rehab at this level | Value created | Kept / month |
+|---:|---:|---:|---:|---:|
+| 2,462 sq ft (used) | $544,000 | $205,692 | $31,200 | -$134 |
+| 3,670 sq ft | $577,000 | $285,420 | -$20,118 | -$450 |
+
+## Open violations, priced (4 open)
+| Work | Cost | Basis |
+|---|---:|---|
+| Foundation or retaining wall: 2023-06-26 REPAIR DEFECTIVE FOUNDATION | $32,050 | Verified: city permit 101059820 issued 2024-10-25 for this work, reported cost $32,050. The violation is still open in city records, so the work is unfinished or was never re-inspected |
+| Rebuild or tuckpoint the chimney: 2023-06-26 CHIMNEY | $8,150 (likely $4,000 to $17,000) | Estimate: middle reported cost of 240 city permits for this job Jan 2024 to Dec 2026 (middle half $4,000 to $17,000) |
+| Interior walls, ceilings, paint, floors: 2023-06-26 FLAKY INTERIOR PAINT | $3,000 | Estimate: allowance: no public price for this work, replace with a bid |
+| Rebuild the porch: 2023-06-26 REPLACE D&H PORCH | $0 | Verified: city permit 101059820 issued 2024-10-25 for this work, reported cost $32,050 (counted once, on the line above). The violation is still open in city records, so the work is unfinished or was never re-inspected |
+| **Total** | **$43,200** | added to the rehab below |
+- Inspector, foundation or retaining wall: REAR PORCH RETAINING WALL - FRACTURES ,LOOSE AND BULGING OUT STONES/CONCRETE.PLANS AND PERMITS ARE REQUIRED FOR FOUNDATION/RETAINING WALL REPLACEMENT REQUIRED . ALL WORK IS SUBJECT TO FIELD INSPECTION AND APPROVAL
+- Inspector, rebuild or tuckpoint the chimney: EAST ELEVATION CHIMNEYS - LOOSE ,FRACTURES AND ERODED MORTAR WITH MISSING CAPS.
+- Inspector, interior walls, ceilings, paint, floors: NORTH ELEVATION - PEELING PAINT .
+- Inspector, rebuild the porch: REAR PORCH SYSTEM - LOOSE TREADS, HANDRAILS AND DECK BOARDS. POSTS ARE SHIFTED AND GAURDRAILS ARE LEANING . MISSING FOOTINGS. BROKEN AND CRACKED TREADS. MISSING HANDRAIL AT BASEMENT STAIRS.FRONT PORCH SYSTEM - LEANING / ERODED MASONRY COLUMNS, ROTTED DECK BOARDS, JOISTS, TREADS WITH HOLES. SHIFTED A
+
+Permit costs are what owners reported to the city, which tends to run low. Treat these as floors until a contractor bids.
+
+## Money in
+| | | Basis |
+|---|---:|---|
+| Purchase price | $270,000 | Unverified (entered: the asking or offer price) |
+| Buy closing costs (3%) | $8,100 | Estimate (sourced default) |
+| Rehab (medium: $60/sq ft × 2,462 sq ft + 10% cushion) | $162,492 | Estimate (placeholder until a contractor walks it) |
+| Open violations (priced above) | $43,200 | Estimate (city permits) |
+| Holding costs (6 months: 10% short-term loan, today's tax $4,984/yr, insurance, utilities) | $29,008 | Estimate |
+| **All in** | **$512,800** | Estimate |
+
+## Refinance
+| | | Basis |
+|---|---:|---|
+| New loan (70% of worth) | $380,800 | Estimate (lender terms are defaults: get a quote) |
+| Refinance costs (2%) | $7,616 | Estimate (sourced default) |
+| Cash left in the deal | $139,616 | Estimate |
+| Lender coverage ratio (rent ÷ loan payment + taxes + insurance; lender wants 1+) | 1.37 | Estimate |
+
+## Each month, once rented
+| | | Basis |
+|---|---:|---|
+| Rent (3-bed $2,586, 3-bed $2,586) | $5,172 | Verified (HUD FY2027 Fair Market Rent); the rent CHA will approve for this address is Unverified |
+| Empty units (6%) | -$310 | Estimate (sourced default) |
+| Management (8%) | -$389 | Estimate (sourced default) |
+| Repairs (8%) + big-ticket reserve (5%) | -$672 | Estimate (sourced default) |
+| Property tax after the next reassessment (1.98% of worth = $10,771 a year) | -$898 | Estimate (assessment level measured on county sales) |
+| Insurance ($2,462 a year) | -$205 | Estimate ($1 per sq ft a year, $2,000 minimum: get a quote) |
+| Water, sewer, garbage (owner pays) | -$119 | Estimate (city rates × default use) |
+| Common electric and other | -$50 | Estimate (default) |
+| **Income after costs** | **$2,529** | Estimate |
+| Mortgage (7.5%, 30 years) | -$2,663 | Estimate (default rate: get a quote) |
+| **Kept each month** | **-$134** | Estimate |
+
+Rents come from: HUD Fair Market Rent for the Chicago metro (what a CHA voucher is built on).
+
+Property tax, two steps. Today's bill is about $4,984 a year (assessed value $24,000 (2026) × 3.03 state equalizer × 6.853% Chicago rate; Estimate (no exemptions counted): check the real bill by PIN at cookcountytreasurer.com). The assessment follows the sale and the rehab at the next citywide reassessment (2027, on the bill paid in 2028); in county data, Chicago 2-4 flats sold in 2023 were then assessed at a middle 95.5% of their sale price, and renovated flips resold in 2025 were still assessed at about 52% of their resale price in 2026. So until the reassessment reaches the bill, kept each month is about $349; after it, the -$134 above.
+
+## What if we are wrong?
+| Case | Kept / month | Cash at refinance | Value created |
+|---|---:|---:|---:|
+| As entered | -$134 | $139,616 left in | $31,200 |
+| Rents 10% lower | -$514 | $139,616 left in | $31,200 |
+| Rate 1 point higher | -$399 | $139,616 left in | $31,200 |
+| Worth 10% less | $222 | $176,934 left in | -$23,200 |
+| Vacancy 10% | -$324 | $139,616 left in | $31,200 |
+| All three bad | -$397 | $176,934 left in | -$23,200 |
+
+## Price guides
+- Most we could pay and still get every dollar back at the refinance: $140,726 · Estimate
+- 70% rule (70% of worth minus rehab): $175,108 · Estimate
+- Price at which the value created is 15% of worth (the usual miss in the worth number): $223,334 · Estimate
+
+## Sales behind the worth number · Verified (Cook County Assessor sales, Dec 1 2024 to Oct 28 2026)
+Renovated and resold nearby (same unit count):
+  - 3516 W Polk St (0.40 mi): bought 2025-07 for $180,000 = $88/sq ft (regular sale), resold 2026-06 for $499,000, 2,052 sq ft, built 1909
+  - 3445 W Walnut St (0.58 mi): bought 2025-04 for $135,000 = $94/sq ft (regular sale), resold 2026-02 for $527,000, 1,440 sq ft, built 1888 (SIZE: 0.6x this building)
+  - 3107 W Flournoy St (0.63 mi): bought 2025-04 for $180,000 = $76/sq ft (special warranty deed), resold 2026-03 for $575,000, 2,360 sq ft, built 1914
+  - 25 S Albany Ave (0.65 mi): bought 2023-05 for $122,500 = $75/sq ft (special warranty deed), resold 2025-05 for $435,000, 1,624 sq ft, built 1878 (SIZE: 0.7x this building)
+  - 4047 W Adams St (0.66 mi): bought 2024-02 for $138,000 = $59/sq ft (quit claim), resold 2025-09 for $410,000, 2,320 sq ft, built 1908
+  - 1141 S Saint Louis Ave (0.70 mi): bought 2026-01 for $202,000 = $91/sq ft (special warranty deed), resold 2026-06 for $430,000, 2,222 sq ft, built 1900
+Top-quarter sales nearby ($440,000 and up; most likely renovated):
+  - 3530 W Van Buren St (0.09 mi): sold 2026-05 for $610,000, 1,952 sq ft, built 1891
+  - 3516 W Polk St (0.40 mi): sold 2026-06 for $499,000, 2,052 sq ft, built 1909
+  - 3923 W Van Buren St (0.50 mi): sold 2024-12 for $490,000, 2,454 sq ft, built 1912
+  - 3916 W Wilcox St (0.50 mi): sold 2025-11 for $469,900, 2,422 sq ft, built 1908
+  - 3220 W Polk St (0.56 mi): sold 2025-06 for $490,000, 3,268 sq ft, built 1903
+  - 3218 W Polk St (0.57 mi): sold 2025-12 for $630,000, 3,268 sq ft, built 1903
+
+## Unverified: check these before relying on the result
+- Size: Sources disagree on the number of stories: county record says 2, city permit 2024-10-25 says 3. Count the floors in the listing photos or on Street View before trusting any size.
+- Size: Size estimates run from 2,450 to 3,670 sq ft (50% apart). Rehab cost and worth both move with size: run the check at both.
+- 4 open building-code violations: ask for the inspection report, whether there is a court case, and proof of any work already done.
+- The last recorded transfer was for almost nothing: a transfer between related parties, not a market sale.
+- Rehab cost: $60/sq ft is a placeholder until a contractor walks it. It is the weakest input in every deal.
+- Finish level of the comps: the worth assumes this rehab matches the renovated buildings nearby. Open the 3 to 5 closest and compare.
+- Rent: CHA must approve each rent as "reasonable" for the address, and it drops if tenants pay utilities.
+- Unpaid taxes, liens and the real tax bill: search the PIN at the Treasurer and the Clerk (links in the lookup).
+
+Sales data: Cook County Assessor, Dec 1 2024 to Oct 28 2026. Every default and its source: references/sources.md. Not an appraisal; not financial, legal or tax advice.

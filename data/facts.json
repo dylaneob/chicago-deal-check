@@ -17,8 +17,8 @@
    "mgmt": 8,
    "mnt": 8,
    "capex": 5,
-   "tax": 2.08,
-   "ins": 3000,
+   "tax": 1.98,
+   "ins": "",
    "gal": 4000,
    "other": 50,
    "ltv": 70,
@@ -80,7 +80,7 @@
      "units": "3",
      "sf": 3600,
      "price": 270000,
-     "arvo": 585000,
+     "arvo": 629000,
      "tier": "full",
      "psf": 63.13,
      "hold": 9
@@ -90,9 +90,35 @@
      "1": 3,
      "2": 2
     },
-    "note": "3527 W Jackson Blvd, East Garfield Park, listed at $270,000 as a 3-flat (3, 3 and 2 bedrooms). The county records 2 units and 2,462 sq ft, but the listing and the city's 2024 permit describe 3 floors plus a basement, so this loads about 3,600 sq ft (not confirmed). Rehab is a $250,000 budget, not a bid, over 9 months. Worth after rehab $585K = average of 8 renovated 3-flat resales within 1 mile ($570K) and 3 in East Garfield Park ($600K). Full write-up: examples/3527-w-jackson in the repo."
+    "note": "3527 W Jackson Blvd, East Garfield Park, listed at $270,000 as a 3-flat (3, 3 and 2 bedrooms). The county records 2 units and 2,462 sq ft, but the listing and the city's 2024 permit describe 3 floors plus a basement, and the city's roof outline times 3 floors is about 3,670 sq ft, so this loads 3,600 sq ft (not confirmed). Rehab is a $250,000 budget, not a bid, over 9 months. Worth after rehab $629K = average of 8 renovated 3-flat resales within 1 mile ($604K) and 3 in East Garfield Park ($654K), each moved to today's prices. At this price the work creates about $53K of value, 8% of worth: thin. Full write-up: examples/3527-w-jackson in the repo."
    }
-  ]
+  ],
+  "eq": 3.03,
+  "taxrate": 6.853,
+  "assess_ratio": 0.955,
+  "flip_ratio": 0.52,
+  "reassess": {
+   "year": 2027,
+   "bill": 2028
+  },
+  "ins_psf": 1.0,
+  "ins_min": 2000,
+  "allow": {
+   "foundation": 15000,
+   "interior": 3000,
+   "gutters": 1500,
+   "doors": 1000,
+   "housekeeping": 500,
+   "electric_repair": 3000,
+   "plumbing": 5000
+  },
+  "size_beta": 0.25,
+  "fp_ratio": {
+   "n": 87,
+   "p10": 0.71,
+   "med": 0.92,
+   "p90": 1.28
+  }
  },
  "how": [
   "Cook County's tax sales sell a <b>lien</b>, not the house. The owner then has <b>3 years</b> to pay it off on a 1–6 unit building (for certificates from the Dec 15–18, 2026 sale on; 2.5 years before that). Only if they never pay can the lien buyer ask for a deed. <a href=\"https://ilga.gov/ftp/ILCS/Ch%200035/Act%200200/003502000K21-350.html\">35 ILCS 200/21-350</a>",
@@ -117,6 +143,11 @@
    "Worth after rehab",
    "Middle resale of nearby renovated flips, or the top-quarter line of nearby sales",
    "Cook County Assessor sales, building data and parcel data (open data portal), [[window]]; tested on [[n_tested]] renovated flips"
+  ],
+  [
+   "Building size",
+   "County living area, cross-checked",
+   "The Cook County Assessor's living area is used for the subject and every comp, so they are measured the same way. It is cross-checked against the city's building footprint (roof outline) × stories × the share that is usually living area, with stories taken from the county record, from permit text and from the city footprint file. Disagreements are flagged and the deal is shown at each size"
   ],
   [
    "Section 8 rent by bedroom",
@@ -145,8 +176,8 @@
   ],
   [
    "Property tax",
-   "2.08% of value a year",
-   "10% assessment level for class 2 × 3.0300 equalizer (<a href=\"https://tax.illinois.gov/research/news/2025-cook-multiplier-news.html\">IDOR, tax year 2025</a>) × 6.853% Chicago composite rate (<a href=\"https://www.cookcountyclerkil.gov/sites/default/files/pdfs/2025-tax-rate-report_2.pdf\">Cook County Clerk 2025 tax rate report</a>) = 2.08%. No homeowner exemption for investors. Applied to the after-rehab value on purpose; a single building's rate can differ a little by tax code"
+   "Today's bill from the assessed value; 1.98% of worth a year after the next reassessment",
+   "Today's bill = assessed value (Cook County Assessor) × 3.0300 state equalizer (<a href=\"https://tax.illinois.gov/research/news/2025-cook-multiplier-news.html\">IDOR, tax year 2025</a>) × 6.853% Chicago composite rate (<a href=\"https://www.cookcountyclerkil.gov/sites/default/files/pdfs/2025-tax-rate-report_2.pdf\">Cook County Clerk 2025 tax rate report</a>), no exemptions counted. After the 2027 citywide reassessment (bill paid in 2028): worth × 10% assessment level × 0.955 × 3.03 × 6.853% = 1.98% of worth. The 0.955 is measured, not assumed: 3,705 Chicago 2-6 unit apartment buildings that sold in 2023 were valued in the 2024 reassessment, after appeals, at a middle 95.5% of their sale price (middle half 86–107%). Between reassessments a rehab alone rarely moves the bill: 288 renovated flips resold Dec 2024–2025 were still assessed at a middle 52% of their resale price in 2026, and only 9% had been raised more than 10% since 2024. Re-run with <code>scripts/studies.py tax</code>. A single building's rate differs a little by tax code"
   ],
   [
    "Water and sewer",
@@ -154,9 +185,14 @@
    "$4.98 water + $4.98 sewer (<a href=\"https://www.chicago.gov/city/en/depts/fin/supp_info/utility-billing/water-and-sewer-rates.html\">City of Chicago rates</a>, from June 1, 2026) + $2.51 water-sewer tax (<a href=\"https://civicfed.org/sites/default/files/2026-05/ChicagoConsumerTaxReport2026_0.pdf\">Civic Federation, May 2026</a>) = $12.47; <a href=\"https://www.chicago.gov/city/en/depts/fin/provdrs/city-of-chicago-garbage-fee-webpage.html\">garbage fee</a> (buildings of 4 units or fewer). Owner pays. Gallons are an assumption: use the seller's real bill"
   ],
   [
+   "Open violations as rehab line items",
+   "Priced from city permits",
+   "Each open building-code violation is grouped into a job. Price, in order: (1) the building's own permit issued after the violation for that work, at its reported cost; (2) the middle reported cost of City of Chicago express permits for the same job since Jan 2024 (<code>data/repair_costs.json</code>, rebuilt by <code>scripts/refresh_data.py --repairs-only</code>); (3) a labeled allowance where permits carry no usable price (foundation $15,000, interior $3,000). Owners report these costs themselves and they tend to run low: floors, not bids"
+  ],
+  [
    "Insurance",
-   "$3,000 a year",
-   "<a href=\"https://www.wexfordins.com/post/how-much-does-duplex-property-insurance-cost-in-illinois\">One Illinois agency: $1,900–4,500 for a duplex</a>. Reported Chicago bills 2024–25: 4-flats $3,300–4,800, one non-owner-occupied 3-flat about $8,000 (<a href=\"https://insurancenewsnet.com/oarticle/wave-of-rising-insurance-costs-swamp-chicago-homeowners\">InsuranceNewsNet</a>). Plan $2,500–5,000 and get a quote"
+   "$1.00 per sq ft a year, $2,000 minimum",
+   "About $3,500 a year for a 3,500 sq ft three-flat. A rule of thumb, not a quote. Built from: the Illinois average homeowner (HO-3) premium of $1,480 in 2023 (NAIC, published by the <a href=\"https://www.iii.org/fact-statistic/facts-statistics-homeowners-and-renters-insurance\">Insurance Information Institute</a>); landlord policies cost about 25% more than homeowner policies (<a href=\"https://www.steadily.com/faq/landlord/costs/more-expensive-homeowners/\">Steadily, citing III</a>); State Farm raised Illinois home rates 27.2% in 2025 (<a href=\"https://insurancenewsnet.com/oarticle/state-farm-to-raise-illinois-homeowners-insurance-rates-by-27-2-in-august\">InsuranceNewsNet</a>); and a 2-4 flat costs more to rebuild than the average house. Reported Chicago bills 2024–25: 4-flats $3,300–4,800, one non-owner-occupied 3-flat about $8,000 (<a href=\"https://insurancenewsnet.com/oarticle/wave-of-rising-insurance-costs-swamp-chicago-homeowners\">InsuranceNewsNet</a>). Expect $2,400–5,500 and get a quote"
   ],
   [
    "Rehab $ per sq ft",

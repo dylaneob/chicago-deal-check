@@ -2,12 +2,13 @@
 
 **Yana: start with [HOMEWORK.md](HOMEWORK.md).** First pass on Arpan's building, 3527 W Jackson Blvd: [examples/3527-w-jackson](examples/3527-w-jackson/README.md).
 
-A Claude skill, a command-line tool and a web calculator that answer two questions about any 2-4 unit building in Chicago:
+A Claude skill, a command-line tool and a web calculator that answer three questions about any 2-4 unit building in Chicago:
 
-1. **What is it worth after the rehab?** From recorded Cook County sales and real flips near the building.
-2. **How much do we keep each month?** After rent, vacancy, management, repairs, property tax, insurance, water and the refinance mortgage.
+1. **Does the work create value?** Worth after rehab minus everything put in. The report opens with this.
+2. **What is it worth after the rehab?** From recorded Cook County sales and real flips near the building.
+3. **How much do we keep each month?** After rent, vacancy, management, repairs, property tax, insurance, water and the refinance mortgage.
 
-It also shows the sales behind the worth number, a what-if table, the most you could pay and still get all your cash back at the refinance, and what the county and city have on file for the building (sale history, assessed value, open code violations, permits).
+It also shows the sales behind the worth number, a what-if table, the most you could pay and still get all your cash back at the refinance, and what the county and city have on file for the building (sale history, assessed value, zoning, permits, and open code violations priced as repair jobs). It checks the building's size and unit count across the county record, city permits and the city's building footprint, and tags every line Verified, Estimate or Unverified.
 
 Built for people learning acquisitions on buy, rehab, rent, refinance deals. No sign-up, no API key.
 
@@ -57,18 +58,23 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 | `SKILL.md` | Instructions Claude follows |
 | `scripts/deal.py` | The tool: `check`, `lookup`, `run`, `comps`, `areas` |
 | `scripts/refresh_data.py` | Rebuilds the sales data from Cook County open data (about 5 minutes) |
-| `scripts/backtest.py` | Tests the worth method against every real flip |
+| `scripts/backtest.py` | Tests the worth method on real flips: held-out by date, and leave-one-out |
+| `scripts/studies.py` | The measurements behind the property-tax and building-size defaults |
 | `scripts/build_page.py` | Builds the web calculator |
 | `data/comps.json` | 6,000+ recorded sales and 500 flips of Chicago 2-4 flats |
 | `data/facts.json` | Every default (rents, rates, taxes, costs) with its source |
-| `references/method.md` | How both numbers are calculated |
+| `data/repair_costs.json` | What common repair jobs cost on City of Chicago permits since 2024 |
+| `CONNECT.md` | Free, safe things to connect Claude to (Chrome, a data token) |
+| `tests/` | Baseline before the upgrade, behavior evals, the 100-address run |
+| `UPGRADE-REPORT.md` | What the December 2026 upgrade changed, measured |
+| `references/method.md` | How every number is calculated, and every rule that was tried |
 | `references/chicago-playbook.md` | How buying, rehabbing, renting and refinancing works in Chicago |
 | `references/sources.md` | Every number, where it came from, and its date |
 | `references/deliverable.md` | How to present a deal to a boss or investor |
 | `docs/index.html` | The web calculator, one self-contained file |
 
 ## How accurate is it?
-The worth-after-rehab method was tested on 468 real renovated flips by hiding each one and predicting its resale price from the others. The typical miss was 12%. About 6 in 10 landed within 15% and about 8 in 10 within 25%. It ran about 12% low on the most expensive quarter of resales and about 17% high on the cheapest quarter. It is a starting point: the closest 3 to 5 sales and a contractor's price for the rehab decide the rest. Details in [`references/method.md`](references/method.md). Run the test yourself with `python3 scripts/backtest.py`.
+The worth-after-rehab method is scored on real renovated flips it has never seen: the 153 that resold from March 2026 on, each predicted only from sales recorded before it. Typical miss 11.2% (it was 12.9% before the December 2026 upgrade), 63% within 15% and 82% within 25%. It still runs about 22% low on the most expensive quarter of resales and about 7% high on the cheapest: finish level is not in public data, and that is the floor. It is a starting point: the closest 3 to 5 sales and a contractor's price for the rehab decide the rest. `python3 scripts/backtest.py` prints the tables; [`references/method.md`](references/method.md) has every rule that was tried, including the ones that did not help.
 
 ## Keep the data fresh
 ```bash
@@ -79,7 +85,7 @@ Rents, tax rates, water rates and lender terms live in `data/facts.json` with th
 
 ## Where the data comes from
 - Sales, building size, unit count, location: [Cook County Assessor open data](https://datacatalog.cookcountyil.gov/). Buyer and seller names are never downloaded.
-- Building violations and permits: [City of Chicago data portal](https://data.cityofchicago.org/).
+- Building violations, permits, building footprints and zoning: [City of Chicago data portal](https://data.cityofchicago.org/).
 - Voucher rents: HUD Fair Market Rents. Market rents: Zillow Observed Rent Index (Zillow Research).
 - Land Bank buildings: Cook County Land Bank Authority public inventory.
 - Everything else: see [`references/sources.md`](references/sources.md).

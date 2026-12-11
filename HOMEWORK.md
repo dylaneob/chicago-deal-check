@@ -36,17 +36,19 @@ Then tell Claude the answers and have it run again.
 
 **5. Write one page.** Layout is in [`references/deliverable.md`](references/deliverable.md). Answer first, then why, then what could be wrong, then what you would check next. A first pass on Arpan's building is already done in [`examples/3527-w-jackson`](examples/3527-w-jackson/README.md): read it, check it, change what you learn, and make it yours.
 
-## The two things that decide this building
+## The three things that decide this building
 
-- **Its real size.** The county says 2,462 sq ft, but the listing and the city's 2024 permit say 3 floors plus a basement, likely about 3,600 sq ft. Renovated 3-flats nearby sold for about $150-160 a sq ft, so this alone moves the worth from about $390,000 to about $585,000. If it is only a legal 2-flat, the monthly cash nearly disappears.
-- **The rehab cost.** At $270,000 all our cash comes back only if the rehab is under about $90,000-$100,000. At $250,000 of rehab about $175,000 stays in the deal, while the building still keeps about $920 a month.
+- **Does the work create value at this price?** At $270,000 with a $250,000 rehab the building is worth about $629,000 against about $576,000 all in: about $53,000 of value created, 8% of worth. The tool calls that thin, because its own typical miss is 11%. Lead with this, not with the monthly cash.
+- **Its real size and unit count.** The county says 2 stories, 2 units, 2,462 sq ft. The listing and the city's 2024 permit say 3 floors plus a basement, and the city's roof outline times 3 floors is about 3,670 sq ft. If it is only a legal 2-flat, the deal does not work at this price.
+- **The rehab cost.** At $270,000 all our cash comes back only if the rehab is under about $116,000. At $250,000 of rehab about $144,000 stays in the deal, while the building keeps about $630 a month (about $1,260 until the 2027 reassessment raises the tax bill).
 
 ## What Arpan will probably push on
 
-- **Why this worth number?** Name the 3 to 5 sales. Say the method was tested on 468 real flips: typical miss 12%, 6 in 10 within 15%.
-- **Taxes after the rehab.** A renovated building gets reassessed higher. The tool already figures tax on the after-rehab worth: 2.08% a year.
+- **Why this worth number?** Name the 3 to 5 sales. Say the method was tested on 153 real flips it had never seen (resold after March 2026): typical miss 11%, 6 in 10 within 15%, and it runs low on the most expensive resales. Two of the closest comps were built in 2004; say so before he does.
+- **Taxes after the rehab.** Today's bill follows the old assessed value (about $5,000 a year here). The tool figures the bill after the 2027 citywide reassessment at 1.98% of the after-rehab worth (about $12,500), and shows the monthly cash both ways.
 - **What if rents are 10% low or the rate is a point higher?** Read him the table in the report under "What if we are wrong?".
-- **Do we get our money back at the refinance, or does cash stay in?** This is usually the real answer. Give the price at which all the cash comes back.
+- **Do we get our money back at the refinance, or does cash stay in?** This is usually the real answer. Give the price at which all the cash comes back, and the worth the building would have to appraise at.
+- **"Your number is wrong."** Do not agree or argue. Ask what he is looking at, check it against the records, run the tool again with his number, and say what changes. The skill does this for you if you tell Claude what he said.
 - **How long until the refinance?** Lenders use the new value only after 6 months of ownership. A gut job with permits is 9 to 12 months.
 
 ## Things worth knowing going in
