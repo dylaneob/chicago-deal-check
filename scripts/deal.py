@@ -841,8 +841,8 @@ def more_records(addr, pin=None):
                 if hits:
                     # the data set keeps every twice-a-year list since 2021: say whether the building is on the newest one
                     day = lambda x: (x.get('building_list_date') or '')[:10]
-                    newest = max(day(x) for x in soda(CHI, 'crg5-4zyp', 'building_list_date is not null', 'building_list_date',
-                                                     'building_list_date DESC', 1))
+                    newest = max([day(x) for x in soda(CHI, 'crg5-4zyp', 'building_list_date is not null', 'building_list_date',
+                                                      'building_list_date DESC', 1)] or [''])      # no date back: never call it current
                     last = max(hits, key=day)
                     out['scofflaw'] = dict(case=last.get('circuit_court_case_number'), first=min(day(x) for x in hits), latest=day(last),
                                            current=day(last) == newest, newest_list=newest)
@@ -870,6 +870,9 @@ def more_records(addr, pin=None):
             except Exception as e:
                 out['historic_error'] = str(e)[:120]
         jobs += [hearings, scofflaw, historic]
+    else:
+        for k in ('hearings', 'scofflaw', 'historic'):      # nothing to search by: say so, never stay silent
+            out[k + '_error'] = 'the street address could not be read'
     if pin:
         def owner():
             try:
@@ -892,6 +895,8 @@ def more_records(addr, pin=None):
             except Exception as e:
                 out['owner_error'] = str(e)[:120]
         jobs.append(owner)
+    else:
+        out['owner_error'] = 'no PIN to look up'
     with ThreadPoolExecutor(4) as ex:      # four small queries at once: about 8 seconds, not 16
         list(ex.map(lambda f: f(), jobs))
     return out
@@ -915,6 +920,8 @@ def more_lines(sub):
         L.append((f"Tax bill ({o.get('year')}) goes to {who} {where}. {read}.", 'V', 'Cook County Assessor mailing file; it can lag a sale'))
     elif m.get('owner_error'):
         L.append((f"Who the tax bill goes to: lookup failed ({m['owner_error']}).", 'U', 'not checked'))
+    elif 'owner' in m:
+        L.append(('Who the tax bill goes to: no record for this PIN in the county mailing file.', 'U', 'not in the data'))
     h = m.get('hearings')
     if h and h.get('cases'):
         span = h['first'][:4] if h['first'][:4] == h['latest'][:4] else f"{h['first'][:4]} to {h['latest'][:4]}"
@@ -936,9 +943,13 @@ def more_lines(sub):
     elif sc:
         L.append((f"Was on the City's Building Code Scofflaw List ({sc['first']} to {sc['latest']}; Circuit Court case {sc['case']}) and is not on the "
                   f"newest list ({sc['newest_list']}). Ask how the case ended.", 'V', 'City of Chicago'))
+    elif m.get('scofflaw_error'):
+        L.append((f"Building Code Scofflaw List: lookup failed ({m['scofflaw_error']}).", 'U', 'not checked'))
     if m.get('historic') in ('Orange', 'Red'):
         L.append((f"Rated {m['historic']} in the Chicago Historic Resources Survey: a demolition permit is held for up to 90 days of review. "
                   'Renovation permits are not held.', 'V', 'City of Chicago'))
+    elif m.get('historic_error'):
+        L.append((f"Historic survey rating: lookup failed ({m['historic_error']}).", 'U', 'not checked'))
     return L
 
 

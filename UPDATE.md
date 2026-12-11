@@ -1,12 +1,13 @@
 # Updating from the first version
 
-The skill was upgraded on Dec 11, 2026. If your Claude still has the version from Dec 9 or 10, do one of these. It takes two minutes.
+The version on GitHub was replaced on Dec 11, 2026. If your Claude has a copy from before that, do one of these. It takes two minutes.
 
 ## Claude app (you uploaded a ZIP)
 
 1. Download the new **[chicago-deal-check.zip](https://github.com/dylaneob/chicago-deal-check/releases/latest/download/chicago-deal-check.zip)**. Same link as before; the file is new.
-2. In Claude, open Plugins (or Customize > Skills), remove the old "chicago-deal-check", then upload the new ZIP the same way as the first time.
-3. Start a new chat. Old chats keep the old version in their memory.
+2. **Keep your own notes first.** If you gave the old version team numbers or meeting notes, open the chat where you did it and ask: "Show me the team numbers and the meeting notes you saved for the deal check." Copy what it shows somewhere safe. If you never did, skip this.
+3. In Claude, open Plugins (or Customize > Skills), remove the old "chicago-deal-check", then upload the new ZIP the same way as the first time.
+4. Start a new chat. Old chats keep the old version in their memory. If you copied notes in step 2, paste them in and say: "Sort these meeting notes into MEETING-NOTES.md and save any numbers as team numbers."
 
 ## Claude Code (the skill is a folder on your computer)
 
@@ -16,15 +17,15 @@ Paste this to Claude Code:
 
 ## How to tell which version you have
 
-Ask Claude: "Does the chicago-deal-check skill folder have a file called `UPDATE.md`?" If yes, it is the new one. A new report also has a line under "The building" that starts "Tax bill (2026) goes to".
+Ask Claude: "Does the chicago-deal-check skill folder have a file called `UPDATE.md`?" If yes, it is the new one. A new live report also has a line under "The building" about who the tax bill goes to.
 
 ## What is new, in plain words
 
-- **The first line of every report is now a check result** (works on paper, thin, or does not work), and it leads with the value the work creates, not with the worth number.
+- **The first line of every report is now a check result** ("Works on paper", "Thin as entered" or "Does not work as entered"), and it leads with the value the work creates, not with the worth number.
 - **The worth number is a little more accurate** (typical miss 12.9% to 11.2% on resales it had never seen) and it now says when the comps are not like the building: size, story count, already renovated.
 - **Screen a list.** Give Claude a list of listings (address, zip, price) and it ranks them and checks the best in full.
 - **Who is selling and what is on record:** who the tax bill goes to (a person, a company, a bank), City hearing fines, the scofflaw list, the historic rating.
-- **Save what the team teaches you.** When the team gives you their own number (a rehab cost, a rent, a loan term), tell Claude and it saves it with `deal.py team set`. Every later check uses it and says where it came from. Notes go in `MEETING-NOTES.md`.
+- **Save what the team teaches you.** When the team gives you their own number (a rehab cost per square foot, a loan term, a vacancy rate), tell Claude and it saves it with `deal.py team set`. Every later check uses it and says where it came from. Notes go in `MEETING-NOTES.md`.
 - **Learn it, don't just run it.** Say "teach me this deal" or "quiz me before my review" and Claude walks you through it and plays the reviewer (`HOMEWORK.md`, `references/teach.md`). There is an extra-credit write-up in `examples/extra-credit/`.
 - **What to connect Claude to** is in `CONNECT.md`.
 

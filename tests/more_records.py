@@ -116,12 +116,43 @@ ROWS['3723-97qp'] = OSError('portal down')
 m = deal.more_records('6913 S WABASH AVE', '20223130060000')
 ok('a failed lookup is reported, not fatal', 'hearings_error' in m and 'owner_error' in m and 'hearings' not in m, sorted(m))
 ok('and the report says it was not checked', any(k == 'U' for _, k, _ in deal.more_lines(dict(more=m))))
+m = deal.more_records('SOMEWHERE ON WABASH', None)
+ok('an address that cannot be read, and no PIN: all four are reported as not checked', sorted(m) == ['hearings_error', 'historic_error', 'owner_error', 'scofflaw_error']
+   and [k for _, k, _ in deal.more_lines(dict(more=m))] == ['U'] * 4, sorted(m))
+# every one of the four says so when its lookup fails, and when a row limit is hit
+for ds, key, word in (('6br9-quuz', 'hearings', 'City hearing cases'), ('crg5-4zyp', 'scofflaw', 'Scofflaw List'),
+                      ('2u8t-236p', 'historic', 'Historic survey'), ('3723-97qp', 'owner', 'tax bill')):
+    keep = dict(ROWS)
+    for k in ROWS:
+        ROWS[k] = []
+    ROWS[ds] = OSError('portal down')
+    m = deal.more_records('6913 S WABASH AVE', '20223130060000')
+    said = [t for t, k, _ in deal.more_lines(dict(more=m)) if k == 'U' and 'lookup failed (portal down)' in t and word.lower() in t.lower()]
+    ok(f'a failed {key} lookup is reported as not checked', key + '_error' in m and len(said) == 1, (sorted(m), said))
+    ROWS.update(keep)
+keep = dict(ROWS)
+ROWS['6br9-quuz'] = [dict(docket_number=f'D{i}', issuing_department='Buildings', hearing_date='2019-07-03T00:00:00.000', case_disposition='Default',
+                          imposed_fine='100', admin_costs='40', street_type='AVE') for i in range(1000)]
+ROWS['2u8t-236p'] = [dict(bldg_f_add='1', bldg_t_add='1', bldg_st_type='AVE', color='Orange', demolished='N')] * 3000
+ROWS['crg5-4zyp'], ROWS['3723-97qp'] = [], []
+m = deal.more_records('6913 S WABASH AVE', '20223130060000')
+txt = ' '.join(t for t, k, _ in deal.more_lines(dict(more=m)) if k == 'U')
+ok('a row limit is reported, never silent: 1,000 hearing rows and 3,000 survey rows', 'hearings' not in m and 'historic' not in m
+   and 'more than 1,000 violation rows' in txt and 'too many survey rows' in txt, (sorted(m), txt[:200]))
+ROWS.update(keep)
+NEWEST_keep, NEWEST = NEWEST, None
+ROWS['crg5-4zyp'] = [dict(address='7945 S DREXEL AVE', secondary_address='7945-7955 S DREXEL AVE', circuit_court_case_number='24-M1-401672',
+                          building_list_date='2026-09-01T00:00:00.000')]
+x = deal.more_records('7945 S DREXEL AVE', None).get('scofflaw') or {}
+ok('scofflaw: with no newest-list date back, the building is not called current', x.get('current') is False and x.get('latest') == '2026-09-01', x)
+NEWEST = NEWEST_keep
+ROWS.update(keep)
 ROWS['6br9-quuz'] = [dict(docket_number='21BT99999A', issuing_department='Buildings', hearing_date='2021-01-01T00:00:00.000', case_disposition='Default',
                           imposed_fine='9000', admin_costs='40', street_type='ST')]
 ROWS['3723-97qp'] = []
 m = deal.more_records('1409 E 71ST PL', '20262060550000')
 ok('71st Pl does not pick up a case on 71st St', m['hearings']['cases'] == 0 and m['hearings']['fines'] == 0, m.get('hearings'))
-ok('no mailing record gives no owner line', m['owner'] is None and not any('Tax bill' in t for t, _, _ in deal.more_lines(dict(more=m))))
+ok('no mailing record is said, as Unverified', m['owner'] is None and [k for t, k, _ in deal.more_lines(dict(more=m)) if 'no record for this PIN' in t] == ['U'])
 deal.soda = real
 
 # the whole check, from saved records: the same numbers with and without the extra records, and the lines in the report

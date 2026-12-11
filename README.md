@@ -14,7 +14,7 @@ Built for people learning acquisitions on buy, rehab, rent, refinance deals. No 
 
 **Web calculator: https://dylaneob.github.io/chicago-deal-check/**
 
-**Have the first version (Dec 9 or 10, 2026)? It was upgraded on Dec 11. [How to update](UPDATE.md). What changed and how it was tested: [UPGRADE-REPORT.md](UPGRADE-REPORT.md).**
+**Have a copy from before Dec 11, 2026? The skill was upgraded. [How to update](UPDATE.md). What changed and how it was tested: [UPGRADE-REPORT.md](UPGRADE-REPORT.md).**
 
 ## Use it with Claude
 
