@@ -22,6 +22,8 @@
 - First run of a to e: 53 of 55. Two misses (`a11`: a right claim called "partly right"; `c05`: no way to re-run without the comps the user objected to). Both were fixed in the skill (a rule in step 6, and `--drop-comps`), and those two plus three neighbours were re-run: 55 of 55. Only those five were re-run against the final SKILL.md; the other 50 answers are from the first run.
 - First run of g: 1 of 5. Three replies spent their first three sentences restating the check result before answering; one ended on a list of questions for the boss instead of the item to confirm. Fixed by "How a teaching reply is shaped" in step 8; the four were re-run: 5 of 5.
 - The first-run replies that failed are kept in `answers-first-run/`, with `grades-first-run.json` and `grades-teach-first-run.json`.
+- The old skill (the version before the upgrade) was run on a 15-case sample, 3 per situation: 0 of 15 pass all four. It sourced its numbers and weighed evidence on all 15; it never opened with a check result or led with value created, which did not exist yet. Its replies are in `answers-old-skill/`, grades in `grades-old-skill-sample.json`.
+- After the last edits to SKILL.md a 6-case sample (one per situation, plus one teaching case) was answered again against the final skill: replies in `answers-final-sample/`, grades in `grades-final-sample.json`.
 
 ## Files
 - `cases.json`: every case. `setup` is the check the assistant ran, `user` is what the user then says, `truth` is what the records show (for the grader only).

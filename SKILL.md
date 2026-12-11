@@ -48,13 +48,13 @@ No internet (for example a chat sandbox)? Use the offline form with facts from t
 ```bash
 python3 scripts/deal.py run --zip 60624 --units 2 --sf 2450 --price 140000
 ```
-`python3 scripts/deal.py check -h` lists every input. Add `--json` for raw numbers (`check.result`, `check.value_created`, `check.worth_needed_all_cash_back`, `check.break_even_loan`, `check.comp_quality`, `check.story_lean`, `check.investor_buys`, `check.unverified`). If the report prints a **Story count** line, say it when you give the worth number: the method has leaned that way on buildings recorded with this story count.
+`python3 scripts/deal.py check -h` lists every input. Add `--json` for raw numbers (`check.result`, `check.value_created`, `check.worth_needed_all_cash_back`, `check.break_even_loan`, `check.comp_quality`, `check.story_lean`, `check.renovated_since_sale`, `check.investor_buys`, `check.unverified`). If the report prints a **Story count** line, say it when you give the worth number: the method has leaned that way on buildings recorded with this story count.
 
 ### 3. Fix the inputs before trusting the output
 The first run uses defaults. Change the ones that matter, then run again:
 
 - **Units and size.** From step 1b: `--units N --sf N`.
-- **Rehab level.** `--rehab light|medium|full|gut`, or `--rehab-psf N`, or `--rehab-total N` when there is a contractor bid. Light = paint and floors. Medium = plus kitchens and baths. Full = plus new mechanicals, roof, windows. Gut = everything new behind the walls. Pick from evidence (photos, listing remarks, open violations, year built, vacant or occupied) and say why. A court order, structural violations, fire or a vacant shell mean gut.
+- **Rehab level.** `--rehab light|medium|full|gut`, or `--rehab-psf N`, or `--rehab-total N` when there is a contractor bid. Light = paint and floors. Medium = plus kitchens and baths. Full = plus new mechanicals, roof, windows. Gut = everything new behind the walls. Pick from evidence (photos, listing remarks, open violations, year built, vacant or occupied) and say why. A court order, structural violations, fire or a vacant shell mean gut. The report's "Rehab for scale" line says where the total sits among real city permits for renovating a 2 or 3 unit building: a total in the lowest quarter of them needs a reason.
 - **Open violations.** The check prices each open violation from city permits and adds the total to a per-square-foot rehab. With `--rehab-total` they are listed but not added (a bid should already cover them): check that it does. `--no-violation-costs` leaves them out.
 - **Months held.** Default 6, because lenders use the new appraised value only after 6 months of ownership. A full or gut job with a plan-review permit runs 9 to 12 months: `--hold 9` to `--hold 12`.
 - **Bedrooms and rent.** `--beds 3,3,2` sets Section 8 rents from HUD's table. `--basis mkt` uses Zillow area rent. `--rents 1900,1900,1500` overrides both with real numbers. If tenants pay heat or electric, the voucher rent to the owner is lower than the table.

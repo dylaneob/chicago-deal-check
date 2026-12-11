@@ -50,6 +50,12 @@ Once the areas and price range are known, screen current listings against them:
 python3 scripts/deal.py screen examples/extra-credit/listings-2026-12-10.txt --zips 60624,60612,60623 --max-price 250000
 ```
 
+## Questions to bring to the first review
+
+- **Value created or cash back out: which do you weigh more?** The homework building keeps about $630 a month but creates only about $53,000 of value. The extra-credit building (5630 S Indiana, `examples/extra-credit/README.md`) creates about $146,000 at a full rehab but leaves about $180,000 in. His answer is the first line of the buy box above.
+- **What rehab level do you assume before a contractor walks it?** The tool's medium, full and gut rates are public placeholders. His rate goes in with `deal.py team set rehab_full N --who "Arpan"`.
+- **How do you decide a building is "like the comps"?** The screen's best-looking row was a one-story building with a basement unit, compared against two-story two-flats.
+
 ## Meeting log
 Newest first. One block per meeting.
 

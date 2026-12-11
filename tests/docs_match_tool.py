@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The numbers quoted in the hand-written guides must be the numbers the tool gives today.
-Runs the homework building from its saved records (no internet) and looks for each figure in each guide.
+Runs the homework building, and the extra-credit buildings, from their saved records (no internet) and looks for each
+figure in each guide.
 
     python3 tests/docs_match_tool.py
 """
@@ -41,6 +42,29 @@ def main():
     docs = {'references/teach.md': exact, 'HOMEWORK.md': rounded,
             'examples/3527-w-jackson/README.md': {k: exact[k] for k in ('worth after rehab', 'all in', 'value created', 'cash left in',
                                                                          'loan', 'holding', 'mortgage a month', 'tax after', 'tax now')}}
+    # the extra-credit write-up: the homework building and the alternatives, each from its saved records
+    def other(name, price, beds, level, *more):
+        cmd = [sys.executable, '-I', str(ROOT / 'tests' / 'evals' / 'fixture.py'), name, 'check', '--price', str(price), '--beds', beds,
+               '--rehab', level, '--hold', '9', *more, '--json']
+        return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout)
+    vc = lambda r: usd(r['result']['value_created']).replace('$-', '−$')
+    J = ['--units', '3', '--beds', '3,3,2', '--sf', '3600', '--hold', '9', '--rehab']
+    ind = {lv: other('5630-s-indiana', 180000, '2,2', lv) for lv in ('medium', 'full', 'gut')}
+    ada = {lv: other('6237-s-ada', 129900, '2,2', lv) for lv in ('medium', 'full')}
+    thr = {lv: other('4808-s-throop', 149900, '2,2', lv) for lv in ('medium', 'full')}
+    car = other('8626-s-carpenter', 149900, '2,2', 'medium')
+    be = ind['full']['check']['break_even_loan']
+    docs['examples/extra-credit/README.md'] = {
+        'homework value created': exact['value created'], 'homework cash left in': exact['cash left in'],
+        'homework at medium': vc(run(J + ['medium'])), 'homework at full': vc(run(J + ['full'])), 'homework at gut': vc(run(J + ['gut'])),
+        'Indiana at medium': vc(ind['medium']), 'Indiana at full': vc(ind['full']), 'Indiana at gut': vc(ind['gut']),
+        'Indiana worth': usd(ind['full']['result']['arv']), 'Indiana rehab at full': usd(ind['full']['result']['rehab']),
+        'Indiana kept each month': usd(ind['full']['result']['keep']).replace('$-', '−$'), 'Indiana cash left in': usd(-ind['full']['result']['cash']),
+        'Indiana break-even loan': usd(be['loan'], 1000), 'Indiana cash in at that loan': usd(-be['cash']),
+        'Indiana worth from 1 mile': usd(other('5630-s-indiana', 180000, '2,2', 'full', '--method', 'mile')['result']['arv']),
+        'Ada at medium': vc(ada['medium']), 'Ada at full': vc(ada['full']), 'Ada cash left in': usd(-ada['medium']['result']['cash']),
+        'Throop at medium': vc(thr['medium']), 'Throop at full': vc(thr['full']), 'Carpenter at medium': vc(car),
+    }
     bad = 0
     for path, want in docs.items():
         text = (ROOT / path).read_text()

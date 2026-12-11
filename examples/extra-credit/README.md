@@ -60,7 +60,7 @@ Full report: `5630-s-indiana-full-rehab.md`.
 
 | Listing | Asking | Medium rehab | Full rehab | Why it is cheap |
 |---|---:|---|---|---|
-| 6237 S Ada St (60636), brick two-flat, 1,902 sq ft | $129,900 | Works, fragile: $82,446 created (21%), keeps $61 a month, $40,328 left in | Thin: $5,935 (2%) | 9 open violations ($31,150 priced): no heat on the first floor (2017), rear porch (2023). Asking 1.4x what investors paid nearby |
+| 6237 S Ada St (60636), brick two-flat, 1,902 sq ft | $129,900 | Works, fragile: $73,408 created (19%), keeps $61 a month, $49,366 left in | Thin: $5,935 (2%) | 9 open violations ($31,150 priced): no heat on the first floor (2017), rear porch (2023). Asking 1.4x what investors paid nearby |
 | 4808 S Throop St (60609), two-flat, 1,280 sq ft | $149,900 | Works, fragile: $77,185 created (20%), keeps $126 a month | Thin: $31,777 (8%) | Cited as vacant or dangerous in 2014, 12 open violations ($38,828 priced). 7 of the 9 comps are a very different size |
 
 8626 S Carpenter St ($149,900) creates $137,192 (31%) at a medium rehab but loses $319 a month at the full loan, and at a full rehab it does not work; the city cited it as vacant in 2019.

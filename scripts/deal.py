@@ -1719,9 +1719,11 @@ def cmd_screen(a):
     if out_path and out_path.exists():
         try:
             old = json.loads(out_path.read_text())
-            if old.get('date') == today and old.get('sig') == sig:
-                prog['quick'], prog['full'] = old.get('quick', {}), old.get('full', {})
-                print(f"  resuming: {len(prog['quick'])} rows already screened today, {len(prog['full'])} already checked in full", file=sys.stderr)
+            age = (dt.date.today() - dt.date.fromisoformat(old['date'])).days if old.get('date') else 99
+            if 0 <= age <= 7 and old.get('sig') == sig:     # rows are keyed by address, zip and price, so a repriced listing is run fresh
+                prog['date'], prog['quick'], prog['full'] = old['date'], old.get('quick', {}), old.get('full', {})
+                print(f"  resuming: {len(prog['quick'])} rows already screened on {old['date']}, {len(prog['full'])} already checked in full",
+                      file=sys.stderr)
         except ValueError:
             pass
     temporary = lambda r: bool(r.get('error')) and not re.search('no unit count|no parcel recorded|No City of Chicago address|Not enough nearby sales|is not a', r['error'])
@@ -1761,9 +1763,12 @@ def cmd_screen(a):
     w(f"# Listing screen: {len(rows)} listings")
     w('')
     n_no = sum(1 for r in out if not r.get('error') and r['result'] == 'no') + len(dropped)
-    w(f"**{len(ranked)} of the {len(top)} checked in full still pass.** Of all {len(rows)}: {n_no} do not work at list price, "
-      f"{len(rest)} passed the quick pass but ranked below the top {a.top}, and {sum(1 for r in out if r.get('error'))} could not be screened "
-      '(reasons at the end).')
+    n_thin = sum(1 for r in ranked if r['result'] == 'thin')
+    rest_thin = sum(1 for r in rest if r['result'] == 'thin')
+    w(f"**Of the {len(top)} checked in full: {len(ranked) - n_thin} pass on these assumptions, {n_thin} are thin, {len(dropped)} do not work.** "
+      f"Of all {len(rows)}: {n_no} do not work at list price, {len(rest)} were not checked in full ({len(rest) - rest_thin} pass the quick "
+      f"pass, {rest_thin} are thin), and {sum(1 for r in out if r.get('error'))} could not be screened (reasons at the end). "
+      f"Records read {prog['date']}.")
     w('')
     w(f"Every row uses the same assumptions: list price as the purchase price, a {tier} rehab at ${F['rehab'][tier]} a sq ft on the county's "
       'size, Section 8 rents for a guessed bedroom mix, and the default loan. Ranked by value created as a share of worth, which is the '

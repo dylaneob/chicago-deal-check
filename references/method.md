@@ -210,7 +210,7 @@ A team number is still an Estimate, not Verified: it is the team's experience, n
 
 ## 2d. Screening a list of listings (`deal.py screen`)
 
-The screen runs the same check on every line of a listings file (`address | zip | price`). First a county-records pass on all of them (no city data, so it takes a few seconds a listing), then the full check on the best `--top`, ranked by value created as a share of worth. Every row uses the same guesses: the asking price, a medium rehab on the county's size, a bedroom mix guessed from the county's bedroom count. Progress is saved after every row, so an interrupted screen picks up where it stopped.
+The screen runs the same check on every line of a listings file (`address | zip | price`). First a county-records pass on all of them (no city data, so it takes a few seconds a listing), then the full check on the best `--top`, ranked by value created as a share of worth. Every row uses the same guesses: the asking price, a medium rehab on the county's size, a bedroom mix guessed from the county's bedroom count. Progress is saved after every row, so an interrupted screen picks up where it stopped; saved rows are reused for up to 7 days and are keyed by address, zip and price, so a repriced listing is run fresh. The table says when the records were read.
 
 Two measurements say how far to trust a row.
 

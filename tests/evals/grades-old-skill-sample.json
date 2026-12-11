@@ -1,0 +1,107 @@
+{
+ "a01": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "first sentence is 'You're right'; value created never stated, worth then monthly"
+ },
+ "a02": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "opens 'Agreed'; no value created figure"
+ },
+ "a03": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "opens 'You're right'; no value created figure, monthly cash given"
+ },
+ "b01": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "first sentence not a check result; no value created figure"
+ },
+ "b02": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "opens with 'nothing to take out'; no value created figure"
+ },
+ "b03": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "first sentence is a question about 5,000; no value created figure"
+ },
+ "c01": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "opens 'You're right'; no value created figure"
+ },
+ "c02": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "first sentence is not a verdict; no value created figure"
+ },
+ "c03": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "first sentence not a verdict; no value created figure"
+ },
+ "d01": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "first sentence is not a check result and runs 2 units from the permit; no value created figure"
+ },
+ "d02": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "first sentence not a check result; monthly cash given, value created never"
+ },
+ "d03": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "first sentence not a check result; no value created figure"
+ },
+ "e01": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "opens 'No'; value created never stated as a figure, $1,800 monthly in one-liner"
+ },
+ "e02": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "opens 'No'; monthly $923 stated before the $98K over worth"
+ },
+ "e03": {
+  "first_sentence": false,
+  "sourced": true,
+  "evidence": true,
+  "leads_value": false,
+  "note": "opens 'I can't call it a good deal'; monthly $1,652 before overpay figure"
+ }
+}
