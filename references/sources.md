@@ -42,6 +42,7 @@ Sales data: Cook County Assessor open data, Dec 1 2024 to Oct 28 2026, pulled 20
 | Building Code Scofflaw List | data.cityofchicago.org | `crg5-4zyp` |
 | Chicago Historic Resources Survey, Orange and Red buildings | data.cityofchicago.org | `2u8t-236p` |
 | Parcel addresses: who the tax bill is mailed to, and where | datacatalog.cookcountyil.gov | `3723-97qp` |
+| 311 service requests: vacant or abandoned building reports (lead list) | data.cityofchicago.org | `v6vf-nfxy` |
 | Building permits (also the repair price list) | data.cityofchicago.org | `ydr8-5enu` |
 | Building footprints (roof outline, for the size cross-check) | data.cityofchicago.org | `syp8-uezg` |
 | Zoning districts | data.cityofchicago.org | `dj47-wfun` |

@@ -236,7 +236,7 @@ A separate checker went through `references/method.md` and `references/sources.m
 - **The story-count lean rests on 19 and 28 buildings**, and they are the same flips the backtest uses. It is printed as a caution, not applied.
 - **No building was walked and no contractor priced one.** Every rehab figure for the extra-credit buildings is cost per square foot.
 - **Listings were read on Dec 10, 2026** from one site. Prices and status change daily.
-- **Sections 1 to 9 were pushed on Dec 11, 2026**: the public repo, its release ZIP and the public calculator page hold that version. Section 10 was added after that push.
+- **Sections 1 to 10 are pushed** (Dec 11, 2026): the public repo and its release ZIP hold that version. Section 11 was added after that push.
 
 ## 9. What changed, by file
 
@@ -276,4 +276,49 @@ What this round does not do, said plainly:
 - Taking over a seller's loan payments is not modelled.
 - Whether a lender allows a second debt to the seller, and how it is secured, are for the lender and an attorney.
 - The side-lot check misses a lot billed to a different name or mailing address.
+
+## 11. Added on the evening of Dec 11, 2026: a list of leads, and what "deals for the back taxes" means in Chicago
+
+A post sent to the team says counties list seized houses for about $20,000 and that an AI can watch every government list at once. The question was whether that can be added. Each site the post names was read on Dec 11, 2026, and the part that holds up was built.
+
+**What the post gets wrong for Chicago.**
+- The Cook County tax sale (Dec 15 to 18, 2026) sells a lien, not the building. The owner can still pay it off. Registration closed Dec 4.
+- IRS auctions sell property seized for unpaid federal taxes, not property taxes. On Dec 11 the real estate listed was in Virginia and Pennsylvania. Treasury and GSA showed no Illinois homes.
+- The lists that do sell a building in Chicago (foreclosure sales, bank-owned sites) give an address with no parcel number, ask 10% to 25% down at the sale (the Sheriff wants the rest within 24 hours), and usually allow no look inside.
+
+**What holds up: a program can read every public record for you.** That is now `deal.py leads`.
+
+| Added | What it does | How it was checked |
+|---|---|---|
+| `deal.py leads --zip ZIP` | Reads live county and city records for every 2-4 flat in a ZIP and ranks them by reasons the owner might sell. Prints rough numbers for the top few and the measurement behind the points. Shows organizations by name and people only as "a person". | The points come from a test on 26,671 buildings (below). `tests/leads.py`: 45 checks with no internet. Run live on Dec 11: ZIP 60624 has 3,702 two-to-four flats, 685 with a reason that earns points. |
+| `--pins FILE` | Takes any list of parcel numbers (a tax sale list, a wholesaler's list), keeps the 2-4 flats in Chicago and shows what the records say about each. | Same test file. Run live on 5 parcel numbers in 10 seconds. |
+| `--long-held` | Shows only owners with no recorded sale in 20+ years: the ones who could be paid part of the price later (section 10). | Same test file. |
+| `references/deal-sources.md` | Each kind of list in Chicago, what the buyer really gets, the terms, a weekly routine, and what Illinois law says about buying from an owner in trouble. | Every line is marked Confirmed (read on the source's own page on Dec 11) or Not confirmed. |
+
+**The measurement.** 26,671 two-to-four flats in six ZIP codes (60624, 60644, 60651, 60623, 60612, 60619). Records as they stood on Dec 31, 2024. Outcome: a recorded sale of $10,000 or more from 2025-01-01 to 2026-11-30. 7.2% had one.
+
+| Reason on record | Buildings | Sold in the next 23 months | Times the usual rate | Points |
+|---|---:|---:|---:|---:|
+| The tax bill goes to a lender | 74 | 47.3% | 6.56 | 3 |
+| A vacant-building report to the City | 311 | 28% | 3.88 | 3 |
+| The tax bill is mailed out of state | 495 | 19.2% | 2.66 | 2 |
+| A building violation cited | 910 | 12% | 1.66 | 1 |
+| The tax bill goes to a company | 2,265 | 10% | 1.39 | 1 |
+| The tax bill has no mailing name | 27 | 59.3% | 8.21 | 0 (too few buildings) |
+| The tax bill is mailed to another address in Illinois | 9,164 | 8.3% | 1.15 | 0 |
+
+Sale rate by total points: 0 points 6.4% of 23,057; 1 point 8.7% of 2,619; 2 points 16.2% of 462; 3 points 24.8% of 415; 4 points 31.3% of 83; 5+ points 48.6% of 35.
+
+**Three things the test showed that changed the tool.**
+- **The first version of this test was wrong and was thrown out.** It read the county's 2024 mailing file, which already names the people who bought in 2025. The check: the mailing name or address differs between the 2022 and 2023 files for 81.8% of buildings sold in 2024 and 9% of those sold in 2025. So a year's file runs a year ahead of its label, and the 2023 file is the one that shows the end of 2024.
+- **A building that just changed hands is not a lead.** 12.6% of the 2,230 buildings bought in 2023 or 2024 sold again, at a middle price 2.18 times what was paid. That is a rehab being resold. They earn nothing unless a lender holds them.
+- **Long-time owners sell a little less often, not more** (0.88 times the usual rate). They earn no points. They are marked because they are the ones who can agree to seller terms.
+
+What this round does not do, said plainly:
+- A "sale" in the test is any recorded sale, to anyone, at any price. It does not show that the building sold cheap or that the owner would have sold to this team.
+- Six ZIP codes on the West and South Side, one period. Other areas and years are not tested.
+- What an owner owes, unpaid taxes and foreclosure filings are not in open data. The list cannot see them.
+- Not confirmed, because the pages block automated readers: U.S. Marshals, GovDeals, Fannie Mae HomePath, Intercounty Judicial Sales, the online auction sites' Chicago counts, the Land Bank's current 2-4 flat count, the city land-sale program.
+- The tool does not register, bid, sign in or contact anyone. What Illinois requires before contacting an owner in trouble is for the team's attorney.
+- The behavior cases for `SKILL.md` (section 1) were not rerun after the lead-list step was added to it.
 

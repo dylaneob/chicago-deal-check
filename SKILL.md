@@ -1,6 +1,6 @@
 ---
 name: chicago-deal-check
-description: Underwrite a Chicago 2-4 unit rental building (two-flat, three-flat, four-flat) for a buy, renovate, rent and refinance plan. Gives the value the work creates (worth after rehab minus everything put in), what the building is worth after the rehab (from recorded Cook County sales and real flips nearby) and how much cash is kept each month after rent, costs and the new mortgage, with every fact tagged Verified, Estimate or Unverified, the building's size and unit count checked across county and city records, open violations priced, a what-if table and the sales behind the number. Use when the user gives a Chicago address, a Redfin or Zillow link, or a Cook County PIN and asks what it is worth after renovation (ARV), what it will cash flow or net per month, whether it is a good deal, what to offer, or asks for comps, a BRRRR or Section 8 analysis, to screen a list of listings for the best one, to be taught or quizzed on how the numbers work, to save what their team told them, or help with acquisitions homework on a Chicago multifamily.
+description: Underwrite a Chicago 2-4 unit rental building (two-flat, three-flat, four-flat) for a buy, renovate, rent and refinance plan. Gives the value the work creates (worth after rehab minus everything put in), what the building is worth after the rehab (from recorded Cook County sales and real flips nearby) and how much cash is kept each month after rent, costs and the new mortgage, with every fact tagged Verified, Estimate or Unverified, the building's size and unit count checked across county and city records, open violations priced, a what-if table and the sales behind the number. Use when the user gives a Chicago address, a Redfin or Zillow link, or a Cook County PIN and asks what it is worth after renovation (ARV), what it will cash flow or net per month, whether it is a good deal, what to offer, or asks for comps, a BRRRR or Section 8 analysis, to screen a list of listings for the best one, to find leads (where to find deals, off-market buildings, which owners in a ZIP have a reason to sell) or to check a list of parcel numbers, to be taught or quizzed on how the numbers work, to save what their team told them, or help with acquisitions homework on a Chicago multifamily.
 ---
 
 # Chicago deal check
@@ -116,6 +116,23 @@ A screen is not an answer. Every row uses the same guesses (list price, a medium
 6. Present the one that survives beside the building it would replace, same layout, with its Unverified list. Say what has to be true for it to work and what would kill it. If none survives, say so: "nothing on this list beats it" is a real answer.
 Never call a building "the best buy". Say it is the strongest on this screen, on public records, before anyone has walked it.
 
+### 7b. Find leads: buildings nobody has listed
+When the user asks where to find deals, for off-market buildings, who might sell, to work a ZIP, about auctions or tax sales, or brings a list of parcel numbers (a tax sale list, a list from a wholesaler or a bank):
+```bash
+python3 scripts/deal.py leads --zip 60624 --top 25        # every 2-4 flat in the ZIP, ranked by reasons the owner might sell
+python3 scripts/deal.py leads --zip 60624 --long-held     # only owners with no recorded sale in 20+ years (seller-terms candidates)
+python3 scripts/deal.py leads --pins list.txt             # a file of parcel numbers, one per line
+```
+It reads live county and city records (about 2 minutes a ZIP) and ranks buildings by points. The points are measured, not guessed: the output prints the test under the table (how often buildings with each reason had a recorded sale afterwards). `references/deal-sources.md` covers the other places deals come from in Chicago (foreclosure sales, bank-owned sites, the tax sale), what each one really sells, and a weekly routine. Read it before answering any question about auctions, tax sales or "houses for the back taxes".
+
+How to present a lead list:
+- Open with what it is: "None of these is for sale. They are the buildings in 60624 whose records give a reason the owner might sell." Then the top rows, each with its reason in words.
+- Give the odds the output prints. Most buildings on the list will not sell, and a sale is not a sale to the user.
+- The rough numbers under the table are from before anyone has seen inside. Nothing from `leads` is called a deal until the full `check` has been run on it at a real offer price, the same rule as a screen.
+- Never give a person's name and never look one up. The list names organizations and shows people as "a person".
+- A "Not read" line means a record could not be reached. Say so. Silence is not a clean record.
+- If the user wants to write to, call or visit owners: tell them what "Before contacting an owner" in `references/deal-sources.md` says, and that the team's attorney reads any letter first. A plain offer to buy is fine to draft. Never draft anything that promises to stop a foreclosure or a tax sale. This is not legal advice.
+
 ### 8. When the user is learning
 If the user asks to have something explained, asks why, wants to be quizzed, or is preparing to present to a boss, read `references/teach.md` and follow it: answer first, one idea at a time, this building's numbers, have them say it back. "Quiz me" or "be Arpan" starts the mock review in that file.
 
@@ -133,6 +150,7 @@ When the user comes back with notes from their boss or team, follow "After a mee
 - First sentence = the check result. Lead with value created, then worth, then monthly cash. Never lead with monthly cash alone.
 - Every number carries where it came from. Keep the report's tags: **Verified** (a named public record), **Estimate** (the tool's arithmetic or a sourced default), **Unverified** (typed in, or not in any public record). Never upgrade a tag without new evidence.
 - Never agree with a correction, and never reject one, without evidence. Check the records and re-run first (step 6). When the evidence supports the user, say they are right without hedging.
+- A lead list is not a list of sellers. Never say an owner wants to sell, and never show or look up a person's name.
 - A screen ranks leads; it never picks a building. Nothing from `screen` is put in front of the user as a recommendation until the full check has been run on it with its real facts (step 7).
 - If a fact is not in the records, say "not in the records I can read", say who has it, and show the deal both ways if it matters. Never fill the gap with a guess. Legal unit count, the real tax bill, liens, interior condition, the finish level of the comps and the rent CHA will approve are never in open data.
 - The worth number is a starting estimate from public sales, not an appraisal. Always give the range and the tested accuracy the report prints. It runs low on the most expensive resales and high on the cheapest.
@@ -142,15 +160,16 @@ When the user comes back with notes from their boss or team, follow "After a mee
 - This is a planning tool, not financial, legal or tax advice.
 
 ## Files
-- `scripts/deal.py`: the tool. `check`, `lookup`, `run`, `comps`, `areas`, `screen` (rank many listings), `team` (the team's own numbers).
+- `scripts/deal.py`: the tool. `check`, `lookup`, `run`, `comps`, `areas`, `screen` (rank many listings), `leads` (which owners might sell), `team` (the team's own numbers).
 - `scripts/refresh_data.py`: rebuilds `data/comps.json` from Cook County open data and `data/repair_costs.json` from city permits (about 5 minutes). Run it if the sales window printed in the report is more than two months old.
 - `scripts/backtest.py`: tests the worth method on real flips: a held-out test by date, and leave-one-out.
-- `scripts/studies.py`: the measurements behind the property-tax and building-size defaults, and the story-count lean.
+- `scripts/studies.py`: the measurements behind the property-tax and building-size defaults, the story-count lean, and the points on the lead list.
 - `scripts/build_page.py`: builds the web calculator `docs/index.html`.
 - `data/facts.json`: every default with its source. Edit here, not in code.
 - `references/method.md`: how every number is calculated and how accurate it is. Read before defending a number.
 - `references/chicago-playbook.md`: how buying, rehabbing, renting and refinancing works in Chicago: tax sales, foreclosures, Section 8, lenders, taxes, permits, tenant rules, due-diligence lookups. Read when the question goes beyond the numbers.
 - `references/sources.md`: every number, where it came from, and its date.
+- `references/deal-sources.md`: where deals come from in Chicago: the lead list, foreclosure sales, bank-owned sites, the tax sale, what each sells, a weekly routine, and what Illinois law says before contacting an owner.
 - `references/deliverable.md`: how to lay out the answer for a boss or investor.
 - `references/teach.md`: how to teach the ten ideas behind the numbers, the mock review, and what to do with meeting notes.
 - `references/roles.md`: the seats in an investing company (acquisitions, construction, finance, dispositions, management), what each is asked, and which part of the report answers it. Read when the user changes jobs or presents to another team.

@@ -6,6 +6,7 @@ A company that buys, fixes, rents and sells small buildings has a few jobs. Peop
 - **Decides:** which buildings to chase, what to offer, and a rehab budget in mind before a contractor has walked it (often from a few photos).
 - **Gets asked:** What is it worth fixed up? What does it need? What is the most we can pay? Why is it cheap? Who is the seller?
 - **In this tool:** `deal.py check` (the check result, "Price guides", "This price vs what investors paid for the comps"), `deal.py screen` for a whole list, the seller lines under "The building" (who the tax bill goes to, hearing fines, a second parcel number next door), and "Seller terms" when the offer is part now and part later (`--carry PCT --carry-years N`).
+- **Finding them:** `deal.py leads --zip ZIP` ranks every 2-4 flat in a ZIP by reasons the owner might sell, each measured against real later sales. `references/deal-sources.md` lists the auctions and bank-owned sites and what each one really sells.
 - **Not in any record:** the inside of the building, the legal unit count, what the seller owes, and why they are selling. A visit and a title search answer those.
 
 ## Construction: scope it, price it, finish on time

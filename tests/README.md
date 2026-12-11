@@ -13,6 +13,7 @@ Everything here can be re-run. Python 3.9+, standard library only.
 | `docs_match_tool.py` | Checks that the figures quoted in `HOMEWORK.md`, `references/teach.md` and the homework write-up are the tool's figures today | `python3 tests/docs_match_tool.py` |
 | `more_records.py` | Checks the smaller records (hearing fines, scofflaw list, historic rating, who the tax bill goes to, a side lot or garage on its own parcel number): a fine counted once per case, street type matched, no person's name kept or printed, a failed lookup reported, no number changed | `python3 tests/more_records.py` |
 | `terms.py` | Checks seller terms, the sell-it view and the flat private-lender fee against sums done by hand, and that none of them moves a number unless switched on | `python3 tests/terms.py` |
+| `leads.py` | Checks the lead list with no internet: only measured reasons earn points, a building that just changed hands earns none unless a lender holds it, addresses match across unit numbers and not across street types, no person's name comes out, a failed record is reported, and the points in the tool are the points the study in `data/studies.json` gives | `python3 tests/leads.py` |
 | `story_note.py` | Checks the story-count note: printed only where the measured lean is 5% or more on 15+ flips, never changes the worth number | `python3 tests/story_note.py` |
 | `page_matches_cli.py` (+ `.js`) | Checks that the web calculator and `deal.py` give the same numbers on the page's starting inputs (needs Node; optional) | `python3 tests/page_matches_cli.py` |
 

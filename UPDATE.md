@@ -17,7 +17,7 @@ Paste this to Claude Code:
 
 ## How to tell which version you have
 
-Ask Claude: "Does the chicago-deal-check skill folder have a file called `UPDATE.md`?" If yes, it is the new one. A new live report also has a line under "The building" about who the tax bill goes to. The newest copy (later on Dec 11, 2026) also has a section called "If it is sold when the work is done, not kept" in every report, and a file `references/roles.md`.
+Ask Claude: "Does the chicago-deal-check skill folder have a file called `UPDATE.md`?" If yes, it is the new one. A new live report also has a line under "The building" about who the tax bill goes to. The newest copy (later on Dec 11, 2026) also has a section called "If it is sold when the work is done, not kept" in every report, and a file `references/roles.md`. The copy from the evening of Dec 11, 2026 also has `references/deal-sources.md`.
 
 ## What is new, in plain words
 
@@ -30,6 +30,7 @@ Ask Claude: "Does the chicago-deal-check skill folder have a file called `UPDATE
 - **Other ways to do the same deal** (added later on Dec 11, 2026). Every report now shows what is left if the building is sold when the work is done. Add `--carry PCT --carry-years N` and it shows the deal on seller terms, where the seller is paid part of the price at closing and the rest years later: cash at closing, what is kept each month, what is owed when the later part comes due. `--pts N` adds a private lender's flat fee. All three can be saved as team numbers.
 - **A side lot or garage on its own parcel number** is now flagged, because a listing or an auction notice that names one parcel number covers only that one.
 - **Which job is asking.** `references/roles.md` says what acquisitions, construction, finance, dispositions and management each ask of the numbers.
+- **Find buildings nobody has listed** (added Dec 11, 2026, evening). Ask "find me leads in 60624". Claude reads the county and city records for every 2-4 flat in the ZIP and ranks them by reasons the owner might sell: a vacant-building report, a lender holding it, a tax bill mailed out of state, recent violations. Each reason was tested against real later sales and the result is printed under the list. It also takes a file of parcel numbers. `references/deal-sources.md` explains the auctions and "houses for the back taxes" claims for Chicago.
 - **What to connect Claude to** is in `CONNECT.md`.
 
 The numbers for 3527 W Jackson changed with the upgrade. Use the ones in `examples/3527-w-jackson/README.md`, not the ones from the first version.

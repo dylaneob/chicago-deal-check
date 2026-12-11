@@ -61,6 +61,8 @@ python3 scripts/deal.py screen examples/extra-credit/listings-2026-12-10.txt --z
 - **What rehab level do you assume before a contractor walks it?** The tool's medium, full and gut rates are public placeholders. His rate goes in with `deal.py team set rehab_full N --who "Arpan"`.
 - **How do you decide a building is "like the comps"?** The screen's best-looking row was a one-story building with a basement unit, compared against two-story two-flats.
 
+- **Do we go after owners who have not listed?** `deal.py leads` can rank every 2-4 flat in a ZIP by reasons the owner might sell. Which ZIP codes? Does the team mail, call or knock, and which attorney reads the letter first?
+
 ## Meeting log
 Newest first. One block per meeting.
 

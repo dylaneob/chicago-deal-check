@@ -627,8 +627,10 @@ def build_inputs(a, units, sf, area, arv, sub=None):
 
 # ---------------------------------------------------------------- live county lookup
 
-def soda(base, ds, where, select=None, order=None, limit=500):
+def soda(base, ds, where, select=None, order=None, limit=500, group=None):
     p = {'$where': where, '$limit': str(limit)}
+    if group:
+        p['$group'] = group
     if select:
         p['$select'] = select
     if order:
@@ -895,6 +897,20 @@ def shown_name(n):
     return n + '...' if len(n or '') >= 22 else (n or '')
 
 
+def mail_facts(x):
+    """Who a county tax bill goes to and where, from one row of the county address file. A person's name is never kept."""
+    first3 = lambda t: ' '.join(re.sub(r'[^A-Z0-9 ]', ' ', (t or '').upper()).split()[:3])
+    same = bool(x.get('mail_address_full')) and first3(x.get('mail_address_full')) == first3(x.get('prop_address_full'))
+    z, st = (x.get('mail_address_zipcode_1') or '').strip(), (x.get('mail_address_state') or '').strip().upper()
+    in_il = (z[:2] in ('60', '61', '62')) if z[:2].isdigit() else (st == 'IL' if st else None)
+    city = ' '.join((x.get('mail_address_city_name') or '').split())
+    return dict(year=x.get('year'), kind=owner_kind(x.get('mail_address_name')), name=owner_name(x.get('mail_address_name')),
+                at_building=same, in_illinois=True if same else in_il,
+                # the county cuts city names at 12 letters: a cut name is left out rather than printed wrong
+                city=title(city) if in_il and not same and 0 < len(city) < 12 else None,
+                state=st if in_il is False and st and st != 'IL' else None)
+
+
 def mail_where(o):
     """Where the tax bill goes, in words. The county's state field can be wrong (a Texas ZIP marked IL), so the ZIP decides."""
     if not o:
@@ -1002,15 +1018,7 @@ def more_records(addr, pin=None):
                 if rows:
                     x = rows[0]
                     first3 = lambda t: ' '.join(re.sub(r'[^A-Z0-9 ]', ' ', (t or '').upper()).split()[:3])
-                    same = bool(x.get('mail_address_full')) and first3(x.get('mail_address_full')) == first3(x.get('prop_address_full'))
-                    z, st = (x.get('mail_address_zipcode_1') or '').strip(), (x.get('mail_address_state') or '').strip().upper()
-                    in_il = (z[:2] in ('60', '61', '62')) if z[:2].isdigit() else (st == 'IL' if st else None)
-                    city = ' '.join((x.get('mail_address_city_name') or '').split())
-                    out['owner'] = dict(year=x.get('year'), kind=owner_kind(x.get('mail_address_name')), name=owner_name(x.get('mail_address_name')),
-                                        at_building=same, in_illinois=True if same else in_il,
-                                        # the county cuts city names at 12 letters: a cut name is left out rather than printed wrong
-                                        city=title(city) if in_il and not same and 0 < len(city) < 12 else None,
-                                        state=st if in_il is False and st and st != 'IL' else None)
+                    out['owner'] = mail_facts(x)
                     # a side lot or a garage on its own parcel number, billed to the same name at the same mailing address
                     try:
                         squash = lambda t: ' '.join((t or '').upper().split())
@@ -2381,6 +2389,391 @@ def cmd_comps(a):
     print('\n'.join(comp_lines(e)))
 
 
+# ---------------------------------------------------------------- leads: buildings whose public records give a reason the owner might sell
+STREET_END = {'AVE', 'AV', 'ST', 'BLVD', 'RD', 'DR', 'PL', 'CT', 'PKWY', 'TER', 'LN', 'WAY', 'HWY', 'SQ'}
+LEAD_MONTHS = 24                   # violations and vacant-building reports this recent count
+LEAD_HELD = 20                     # years since the last recorded sale that count as long-held
+SALES_FROM = 2000                  # the county sales file is complete for 2-4 flats from this year
+# Points come from a measurement (scripts/studies.py leads, saved in data/studies.json): how many times the usual rate
+# buildings with each reason had a recorded sale in the 23 months after. 3x or more = 3 points, 2x = 2, 1.25x = 1,
+# and nothing for a reason seen on fewer than 50 buildings.
+LEAD_POINTS = dict(vacant=3, lender=3, away=2, viol=1, company=1)
+LEAD_WORDS = dict(vacant='a vacant-building report to the City', lender='the tax bill goes to a lender', no_name='the tax bill has no mailing name',
+                  away='the tax bill is mailed out of state', viol='a building violation cited', company='the tax bill goes to a company',
+                  elsewhere='the tax bill is mailed to another address in Illinois')
+
+
+def lead_keys(o, viol, vacant, recent=False):
+    """Which measured reasons apply to a building: the same rule in the live list and in the study behind the points.
+    A building that changed hands in the last 24 months is usually a rehab in progress that sells again at full price,
+    so it gets no reasons at all, unless the bill goes to a lender (a lender that took a building back sells it)."""
+    kind = (o or {}).get('kind')
+    if recent and kind != 'lender':
+        return ['recent']
+    k = []
+    if vacant:
+        k.append('vacant')
+    if viol:
+        k.append('viol')
+    if o:
+        if kind is None:
+            k.append('no_name')
+        elif kind in ('lender', 'company'):
+            k.append(kind)
+        if kind not in ('lender', 'government') and not o.get('at_building') and o.get('in_illinois') is not None:
+            k.append('elsewhere' if o['in_illinois'] else 'away')      # no readable mailing address: neither
+    return k
+
+
+def addr_key(s):
+    """'3527 W Jackson Blvd 2' -> '3527 W JACKSON BLVD': house number, direction, street name and street type, without a unit.
+    The type stays in: E 71st St and E 71st Pl are two streets with the same house numbers."""
+    t = re.sub(r'[^A-Z0-9 ]', ' ', (s or '').upper()).split()
+    if len(t) < 3 or not t[0].isdigit() or t[1] not in ('N', 'S', 'E', 'W'):
+        return None
+    name = t[2:]
+    for i in range(1, len(name)):
+        if name[i] in STREET_END:
+            name = name[:i] + [dict(AV='AVE').get(name[i], name[i])]
+            break
+    return ' '.join([t[0].lstrip('0') or '0', t[1]] + name)
+
+
+def read_pins(path):
+    """Parcel numbers from a text file: 14 digits (or 10, read as the whole lot), dashes and spaces allowed, anything after # ignored."""
+    pins, bad = [], 0
+    for line in Path(path).read_text(errors='replace').splitlines():
+        for tok in re.split(r'[\s,;|]+', line.split('#')[0]):
+            d = re.sub(r'\D', '', tok)
+            if not tok.strip():
+                continue
+            if len(d) == 14 and re.fullmatch(r'[\d-]+', tok.strip()):
+                pins.append(d)
+            elif len(d) == 10 and re.fullmatch(r'[\d-]+', tok.strip()):
+                pins.append(d + '0000')
+            elif re.search(r'\d{6,}', tok):
+                bad += 1
+    return list(dict.fromkeys(pins)), bad
+
+
+def by_pins(ds, pins, select, extra='', group=None, n=150):
+    """One county data set for many parcel numbers: 150 to a request, a few requests at a time."""
+    chunks = [pins[i:i + n] for i in range(0, len(pins), n)]
+
+    def one(c):
+        return soda(COOK, ds, 'pin in (' + ','.join(f"'{p}'" for p in c) + ')' + extra, select, None, 50000, group)
+    with ThreadPoolExecutor(6) as ex:
+        return [r for rows in ex.map(one, chunks) for r in rows]
+
+
+def lead_feeds(zipc, rows, today):
+    """City records for one ZIP, by address: open building violations and vacant-building reports. Each fails by itself and says so."""
+    out = dict(viol={}, vacant={}, errors=[])
+    pts = [(float(r['lat']), float(r['lon'])) for r in rows if r.get('lat') and r.get('lon')]
+    since = (today - dt.timedelta(days=round(LEAD_MONTHS * 30.44))).isoformat()
+
+    def viol():
+        if not pts:
+            raise ValueError('no map position for these parcels')
+        a, b = min(p[0] for p in pts) - .0003, max(p[0] for p in pts) + .0003
+        c, d = min(p[1] for p in pts) - .0003, max(p[1] for p in pts) + .0003
+        got = soda(CHI, '22u3-xenr', f"violation_date > '{since}' AND latitude between {a} and {b} "
+                   f"AND longitude between {c} and {d}", 'address,count(*) as n,max(violation_date) as last', None, 50000, 'address')
+        if len(got) >= 50000:
+            raise ValueError('too many rows to read')
+        return got
+
+    def vacant():
+        got = soda(CHI, 'v6vf-nfxy', f"sr_type='Vacant/Abandoned Building Complaint' AND zip_code='{zipc}' AND created_date > '{since}'",
+                   'street_address,count(*) as n,max(created_date) as last', None, 50000, 'street_address')
+        if len(got) >= 50000:
+            raise ValueError('too many rows to read')
+        return got
+    with ThreadPoolExecutor(2) as ex:
+        for name, job, col in (('viol', ex.submit(viol), 'address'), ('vacant', ex.submit(vacant), 'street_address')):
+            try:
+                for r in job.result():
+                    k = addr_key(r.get(col))
+                    if k:
+                        old = out[name].get(k)
+                        out[name][k] = dict(n=int(r['n']) + (old['n'] if old else 0), last=max(r.get('last') or '', old['last'] if old else '')[:10])
+            except Exception as e:
+                out['errors'].append(('building violations' if name == 'viol' else 'vacant-building reports')
+                                     + f' in {zipc}: lookup failed ({type(e).__name__}: {str(e)[:80]})')
+    out['since'] = since
+    return out
+
+
+def lead_score(b, today):
+    """Points and what the records show, in words. Only the measured reasons earn points (see LEAD_POINTS)."""
+    o, v, c = b.get('owner') or {}, b.get('viol'), b.get('vacant')
+    cut = (today - dt.timedelta(days=round(LEAD_MONTHS * 30.44))).isoformat()
+    recent = bool(b.get('sales_read') and b.get('last_sale') and b['last_sale'] >= cut)
+    keys = lead_keys(o, v, c, recent)
+    text = dict(recent=f"changed hands {(b.get('last_sale') or '')[:7]}: usually a rehab in progress, so no points",
+                lender='the tax bill goes to a lender, so it may be bank-owned', no_name='the tax bill has no mailing name',
+                company='the tax bill goes to a company',
+                away='the tax bill is mailed out of state' + (f" ({o['state']})" if o.get('state') else ''),
+                elsewhere='the tax bill is mailed to another address' + (f" in {o['city']}, IL" if o.get('city') else ''))
+    if c:
+        text['vacant'] = f"{c['n']} vacant-building report{'s' if c['n'] != 1 else ''} to the City since {b['since'][:7]} (newest {c['last']})"
+    if v:
+        text['viol'] = f"{v['n']} building violation{'s' if v['n'] != 1 else ''} cited since {b['since'][:7]} (newest {v['last']})"
+    why = [text[k] for k in keys if k == 'recent' or LEAD_POINTS.get(k)]
+    held = None
+    if b.get('sales_read') and not recent:
+        yrs = (today.year - int(b['last_sale'][:4])) if b.get('last_sale') else None
+        if yrs is None:
+            held = f"no sale in the county sales file since {SALES_FROM} (likely a long-time owner)"
+        elif yrs >= LEAD_HELD:
+            held = f"last recorded sale {b['last_sale'][:4]}, {yrs} years ago (long-time owner)"
+    return sum(LEAD_POINTS.get(k, 0) for k in keys), keys, why, held
+
+
+def lead_numbers(pin):
+    """Worth after a medium rehab and the most that could be paid, from the county record alone. Nobody has seen inside."""
+    global QUICK
+    buf, QUICK = io.StringIO(), True
+    try:
+        with contextlib.redirect_stdout(buf):
+            main(['check', '--pin', pin, '--price', '100000', '--json'])   # the price typed here does not move either number
+        d = json.loads(buf.getvalue())
+        return dict(arv=d['result']['arv'], rehab=d['result']['rehab'], units=d['inputs']['units'], sf=d['inputs']['sf'],
+                    max_price=d.get('max_price_all_cash_back'))
+    except SystemExit as e:
+        return dict(error=str(e).split('\n')[0][:200])
+    except Exception as e:
+        return dict(error=f'{type(e).__name__}: {e}'[:200])
+    finally:
+        QUICK = False
+
+
+def find_leads(zips=None, pins=None, today=None):
+    """Every 2-4 flat in the ZIPs (or among the PINs), with what the records show about its owner and its condition."""
+    today = today or dt.date.today()
+    errors, note = [], {}
+    sel = 'pin,class,lat,lon,chicago_community_area_name,census_zcta_geoid,cook_municipality_name'
+    if pins is not None:
+        yr = soda(COOK, 'pabr-t5kh', f"pin='{pins[0]}'", 'max(year) as y')[0].get('y')
+        allrows = by_pins('pabr-t5kh', pins, sel, f" AND year='{yr}'")
+        U = [r for r in allrows if r.get('class') in ('211', '212') and 'CHICAGO' in (r.get('cook_municipality_name') or '').upper()]
+        note = dict(pins_read=len(pins), pins_found=len({r['pin'] for r in allrows}), flats=len(U))
+    else:
+        inz = ','.join(f"'{z}'" for z in zips)
+        base = f"census_zcta_geoid in ({inz}) AND class in ('211','212')"
+        yr = soda(COOK, 'pabr-t5kh', base, 'max(year) as y')[0].get('y')
+        if not yr:
+            raise SystemExit(f"The county parcel file has no 2-4 flats in {', '.join(zips)}. Check the ZIP: this tool covers the City of Chicago.")
+        U = [r for r in soda(COOK, 'pabr-t5kh', f"{base} AND year='{yr}'", sel, None, 50000)
+             if 'CHICAGO' in (r.get('cook_municipality_name') or '').upper()]
+    B = {r['pin']: dict(pin=r['pin'], area=title(r.get('chicago_community_area_name') or ''), zcta=r.get('census_zcta_geoid'),
+                        lat=r.get('lat'), lon=r.get('lon')) for r in U}
+    if not B:
+        return dict(read=today.isoformat(), zips=zips, year=yr, buildings=[], errors=errors, **note)
+    plist = sorted(B)
+    # who gets the tax bill, and the street address
+    fields = 'pin,prop_address_full,prop_address_zipcode_1,mail_address_name,mail_address_full,mail_address_city_name,mail_address_state,mail_address_zipcode_1'
+    try:
+        ay = soda(COOK, '3723-97qp', f"pin='{plist[0]}'", 'max(year) as y')[0].get('y')
+        rows = []
+        if pins is None:
+            rows = soda(COOK, '3723-97qp', f"prop_address_zipcode_1 in ({inz}) AND year='{ay}'", fields, None, 50000)
+        have = {r['pin'] for r in rows}
+        rest = [p for p in plist if p not in have]
+        if rest:
+            rows += by_pins('3723-97qp', rest, fields, f" AND year='{ay}'")
+        for r in rows:
+            b = B.get(r['pin'])
+            if b is not None:
+                t = (r.get('prop_address_full') or '').upper().split()
+                while len(t) > 3 and t[-1].isdigit() and t[-2] in STREET_END:      # the county adds a unit number to some addresses
+                    t = t[:-1]
+                b['address'] = title(' '.join(t))
+                b['zip'] = (r.get('prop_address_zipcode_1') or '').strip() or b.get('zcta')
+                b['key'] = addr_key(r.get('prop_address_full'))
+                b['owner'] = mail_facts(dict(r, year=ay))       # the kind of owner and where the bill goes; a person's name is not kept
+    except Exception as e:
+        errors.append(f'who the tax bill goes to: lookup failed ({type(e).__name__}: {str(e)[:80]})')
+    # the last recorded sale
+    try:
+        if pins is None:
+            pre = sorted({p[:5] for p in plist})
+            w = '(' + ' OR '.join(f"starts_with(pin,'{p}')" for p in pre) + ') AND sale_price >= 10000'
+            got = soda(COOK, 'wvhk-k5uv', w, 'pin,max(sale_date) as last', None, 50000, 'pin') if len(pre) <= 60 else None
+            if got is not None and len(got) >= 50000:
+                got = None
+            if got is None:
+                got = by_pins('wvhk-k5uv', plist, 'pin,max(sale_date) as last', ' AND sale_price >= 10000', group='pin')
+        else:
+            got = by_pins('wvhk-k5uv', plist, 'pin,max(sale_date) as last', ' AND sale_price >= 10000', group='pin')
+        for r in got:
+            if r['pin'] in B and r.get('last'):
+                B[r['pin']]['last_sale'] = r['last'][:10]
+        for b in B.values():
+            b['sales_read'] = True
+    except Exception as e:
+        errors.append(f'last recorded sale: lookup failed ({type(e).__name__}: {str(e)[:80]})')
+    # city records, one ZIP at a time
+    byzip = collections.defaultdict(list)
+    for b in B.values():
+        byzip[b.get('zip') or b.get('zcta') or ''].append(b)
+    order = sorted((z for z in byzip if z), key=lambda z: -len(byzip[z]))
+    skipped = order[12:]
+    if skipped:
+        errors.append(f"building violations and vacant-building reports were read for the 12 ZIP codes with the most buildings, not for "
+                      f"{len(skipped)} more ({', '.join(skipped[:8])}{'...' if len(skipped) > 8 else ''}): run those with --zip")
+    for z in order[:12]:
+        f = lead_feeds(z, byzip[z], today)
+        errors += f['errors']
+        for b in byzip[z]:
+            b['since'] = f['since']
+            if b.get('key'):
+                if f['viol'].get(b['key']):
+                    b['viol'] = f['viol'][b['key']]
+                if f['vacant'].get(b['key']):
+                    b['vacant'] = f['vacant'][b['key']]
+    out = []
+    for b in B.values():
+        b['points'], b['reasons'], b['why'], b['held'] = lead_score(b, today)
+        b.pop('key', None)
+        out.append(b)
+    out.sort(key=lambda b: (-b['points'], b.get('last_sale') or '0000', b.get('address') or ''))
+    return dict(read=today.isoformat(), zips=zips or order, year=yr, buildings=out, errors=errors, **note)
+
+
+def cmd_leads(a):
+    """Buildings whose public records give a reason the owner might sell. Not listings: nobody on the list has offered to sell."""
+    if bool(a.zips) == bool(a.pins):
+        raise SystemExit('Give one of: --zip 60624 (or several, 60624,60612), or --pins FILE with one parcel number per line.')
+    pins, bad = None, 0
+    if a.pins:
+        if not Path(a.pins).is_file():
+            raise SystemExit(f'No file at {a.pins}.')
+        pins, bad = read_pins(a.pins)
+        if not pins:
+            raise SystemExit(f'No 14-digit parcel numbers (PINs) found in {a.pins}. One per line, dashes allowed: 16-14-214-008-0000.')
+        if len(pins) > 6000:
+            raise SystemExit(f'{len(pins):,} parcel numbers is too many for one run: split the file into parts of 6,000 or fewer.')
+        zips = None
+    else:
+        zips = [z.strip() for z in a.zips.split(',') if z.strip()]
+        if not zips or not all(re.fullmatch(r'\d{5}', z) for z in zips) or len(zips) > 6:
+            raise SystemExit('--zip takes one to six 5-digit ZIP codes separated by commas: --zip 60624,60612')
+    if a.top < 1 or a.numbers < 0:
+        raise SystemExit('--top is 1 or more, --numbers is 0 or more.')
+    R = find_leads(zips, pins)
+    pool = [b for b in R['buildings'] if b['held']] if a.long_held else R['buildings']
+    hits = [b for b in pool if b['points'] > 0] if not pins else pool    # a list someone handed over is shown whole, best first
+    top = hits[:a.top]
+    for b in top[:a.numbers]:
+        b['numbers'] = lead_numbers(b['pin'])
+    study = (load('studies.json') if (DATA / 'studies.json').exists() else {}).get('leads')
+    if a.json:
+        print(json.dumps(dict(R, buildings=None, shown=top, with_a_reason=sum(1 for b in pool if b['points'] > 0),
+                              all_buildings=len(R['buildings']), long_held_only=bool(a.long_held), lines_not_read=bad,
+                              points=LEAD_POINTS, study=study), indent=1))
+        return
+    L, w = [], lambda s='': L.append(s)
+    where = f"{len(pins):,} parcel numbers from {Path(a.pins).name}" if pins else ('ZIP ' if len(zips) == 1 else 'ZIPs ') + ', '.join(zips)
+    w(f"# Leads: 2-4 flats whose records give a reason the owner might sell ({where})")
+    w(f"Read {R['read']} from Cook County and City of Chicago open data ({R['year']} parcel file).")
+    w()
+    w('**This is not a list of buildings for sale.** Nobody on it has offered to sell or asked to be contacted. It says where to look '
+      'first, and why: each reason is read from the public record named under "What each reason means". A person\'s name is never shown.')
+    w()
+    if pins:
+        w(f"- Parcel numbers read from the file: {R['pins_read']:,}" + (f" ({bad} entr{'y' if bad == 1 else 'ies'} could not be read as a parcel number)" if bad else ''))
+        w(f"- Found in the county parcel file: {R['pins_found']:,}. Of those, 2-4 flats in Chicago (county class 211 or 212): {R['flats']:,}. "
+          'The rest are other kinds of property (houses, condos, land, larger buildings) or outside the city, and are left out.')
+    else:
+        w(f"- 2-4 flats in the ZIP{'s' if len(zips) > 1 else ''} (county class 211 and 212): {len(R['buildings']):,}")
+    if a.long_held:
+        w(f"- Only long-time owners are shown (no recorded sale in {LEAD_HELD}+ years): {len(pool):,} buildings.")
+    w(f"- With at least one reason that earns points: {sum(1 for b in pool if b['points'] > 0):,}. Shown: {len(top)}, most points first.")
+    for e in R['errors']:
+        w(f"- **Not read:** {e}. Buildings are scored without it.")
+    w()
+    if not top:
+        w('No building in this set shows any of the reasons below.')
+    else:
+        w('| # | Address | PIN | Area | Points | What the records show | Tax bill goes to | Last recorded sale |')
+        w('|---:|---|---|---|---:|---|---|---|')
+        for i, b in enumerate(top, 1):
+            o = b.get('owner') or {}
+            kind = dict(person='a person', company='a company', trust='a trust', estate='an estate', lender='a lender',
+                        government='a public body').get(o.get('kind'), 'no name on the bill' if o else 'not read')
+            who = kind + (f" ({shown_name(o['name'])})" if o.get('name') else '') + (', ' + mail_where(o) if o and mail_where(o) else '')
+            sale = b['held'] or b.get('last_sale') or ('none on file' if b.get('sales_read') else 'not read')
+            w(f"| {i} | {b.get('address') or 'address not read'} {b.get('zip') or ''} | {b['pin']} | {b.get('area') or ''} | {b['points']} | "
+              f"{'; '.join(b['why']) or 'none of the reasons that earn points'} | {who} | {sale} |")
+    shown = [b for b in top if b.get('numbers')]
+    if shown:
+        w()
+        w(f"## Rough numbers for the top {len(shown)}, before anyone has seen inside")
+        w('From the county record and nearby sales alone, at a medium rehab. The condition is unknown, so treat the rehab as a floor.')
+        w()
+        w('| Address | County record | Worth after rehab | Rehab at a medium level | Most that could be paid and still get all cash back at the refinance |')
+        w('|---|---|---:|---:|---:|')
+        for b in shown:
+            n = b['numbers']
+            if n.get('error'):
+                w(f"| {b.get('address') or b['pin']} | {n['error']} | | | |")
+            else:
+                mp = n.get('max_price')
+                w(f"| {b.get('address') or b['pin']} | {n['units']} units, {n['sf']:,.0f} sq ft | {usd(n['arv'])} | {usd(n['rehab'])} | "
+                  f"{usd(mp) if mp and mp > 0 else 'none: the rehab costs more than the refinance returns'} |")
+        w()
+        w('All Estimate. The worth number has a tested typical miss of 11.2%.')
+    w()
+    w('## What each reason means, and what was measured')
+    if study:
+        w(f"Tested on {study['buildings']:,} two-to-four flats in {len(study['zips'])} ZIP codes ({', '.join(study['zips'])}). The records were read as they "
+          f"stood at the end of {study['as_of'][:4]}, then each building was checked for a recorded sale of $10,000 or more from {study['sales_from']} to "
+          f"{study['sales_to']}. {study['base_rate']:g}% had one. \"Times\" below is how many times that usual rate.")
+        w()
+        w('| Reason | Points | Buildings with it | Sold after | Times the usual rate |')
+        w('|---|---:|---:|---:|---:|')
+        sig = {k: g for k, g in study['signals'].items() if g}
+        for k in sorted(sig, key=lambda k: (-LEAD_POINTS.get(k, 0), -sig[k]['times'])):
+            g, pts = sig[k], LEAD_POINTS.get(k, 0)
+            none = '0' + (' (too few buildings to trust)' if g['n'] < study.get('min_n', 50) and g['times'] >= 1.25 else '')
+            w(f"| {LEAD_WORDS[k][0].upper() + LEAD_WORDS[k][1:]} | {pts or none} | {g['n']:,} | {g['rate']:g}% | {g['times']:g} |")
+        w()
+        bp = [f"{g['points']} point{'' if g['points'] == '1' else 's'}: {g['rate']:g}% of {g['n']:,}" for g in study.get('by_points', [])]
+        w('By total points: ' + '; '.join(bp) + '.')
+        rc, hd = study.get('recent'), study.get('held')
+        if rc:
+            w(f"- **Changed hands in the last {LEAD_MONTHS} months: no points.** {rc['rate']:g}% of those {rc['n']:,} buildings sold again"
+              + (f", at a middle price {rc['resale_ratio']:g} times what was paid" if rc.get('resale_ratio') else '')
+              + ". That is a rehab being resold, not a building to buy. They are left out unless the bill goes to a lender.")
+        if hd:
+            w(f"- **Long-time owners: no points.** Buildings with no recorded sale in {LEAD_HELD}+ years sold at {hd['times']:g} times the usual "
+              'rate. They are marked because a long-time owner has usually paid the mortgage down, which is who can agree to be paid '
+              'part of the price later.')
+    else:
+        w('The points are read from a measurement that is not in this copy (data/studies.json is missing): run `python3 scripts/studies.py leads`.')
+    w()
+    w(f"- **Vacant-building report.** A 311 report to the City in the last {LEAD_MONTHS} months that the building is vacant or abandoned. "
+      'A report is a neighbor\'s call, not a finding.')
+    w(f"- **Building violation cited.** Any City of Chicago building violation dated in the last {LEAD_MONTHS} months, open or closed, "
+      'matched by street address.')
+    w('- **Who the tax bill goes to, and where.** The Cook County mailing file for the tax bill. It can lag a sale by a year.')
+    w(f"- **Last recorded sale.** Cook County Assessor sales file, sales of $10,000 or more, complete for these buildings from {SALES_FROM}. "
+      'A transfer with no price (between relatives, into a company, by a court) is not in it, so "long-time owner" is likely, not certain.')
+    w()
+    w('A sale after one of these reasons is not a sale to you, and most buildings on the list will not sell. The points add up reasons '
+      'that were each measured alone. A building on a corner or with several street numbers can miss a violation or a report filed '
+      'under its other address.')
+    w()
+    w('## Next')
+    w('- Look at the building from the street, then run the full check: `deal.py check --pin PIN --price YOUR_OFFER`. '
+      'For a long-time owner add `--carry PCT --carry-years N` to see the offer as part now, part later.')
+    w('- What the owner owes and whether taxes are unpaid are not in open data. Search the PIN at the Cook County Clerk and Treasurer.')
+    w('- Before writing to or visiting an owner, ask the team\'s attorney what Illinois requires when an owner is in foreclosure or '
+      'behind on taxes. This list is public record, not legal advice.')
+    print('\n'.join(L))
+
+
 def cmd_areas(a):
     C = load('comps.json')
     seen = {}
@@ -2464,6 +2857,14 @@ def main(argv=None):
     t.add_argument('--who', help='who gave the number, e.g. "Arpan"')
     t.add_argument('--note', help='what was said, in a few words')
     t.set_defaults(fn=cmd_team)
+    g = sp.add_parser('leads', help='find 2-4 flats whose public records give a reason the owner might sell (these are not listings)')
+    g.add_argument('--zip', dest='zips', help='one to six ZIP codes, e.g. 60624 or 60624,60612')
+    g.add_argument('--pins', help='a text file of parcel numbers (PINs), one per line, from any list: a tax sale, a foreclosure sale, a bank')
+    g.add_argument('--top', type=int, default=25, help='how many to show (default 25)')
+    g.add_argument('--long-held', dest='long_held', action='store_true', help='only buildings with no recorded sale in 20+ years: the owners who could be paid part later')
+    g.add_argument('--numbers', type=int, default=5, help='how many of the top get rough worth and price numbers (default 5, 0 for none)')
+    g.add_argument('--json', action='store_true')
+    g.set_defaults(fn=cmd_leads)
     n = sp.add_parser('screen', help='rank many listings: a fast county pass on all, the full check on the best')
     n.add_argument('file', help='one listing per line: address | zip | price   (commas or tabs also work; # starts a comment)')
     n.add_argument('--top', type=int, default=12, help='how many of the best rows get the full check (default 12)')

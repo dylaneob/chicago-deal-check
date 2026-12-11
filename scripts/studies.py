@@ -11,6 +11,9 @@ results into data/facts.json (DEF.assess_ratio, DEF.flip_ratio, DEF.fp_ratio).
                                             (one city query): a public yardstick for a whole-building rehab total
   python3 scripts/studies.py stories        does the worth number lean by the county's story count? Every renovated flip
                                             is estimated from the sales recorded before it and compared with its real resale
+  python3 scripts/studies.py leads [ZIPS]   do the reasons `deal.py leads` prints come before a sale? Every 2-4 flat in six
+                                            ZIP codes: what the records showed at the end of 2024, and whether a sale was
+                                            recorded after. Sets the points (about 3 minutes)
 """
 import json, statistics as st, sys
 from pathlib import Path
@@ -172,6 +175,93 @@ def stories():
     print(json.dumps(out, indent=1))
 
 
+def leads(zips='60624,60644,60651,60623,60612,60619'):
+    """Each reason on the lead list, read as the records stood on Dec 31, 2024, against a recorded sale of $10,000 or more
+    from Jan 1, 2025 on. Violations and vacant reports: the 24 months before. Who gets the tax bill: the county's 2023
+    mailing file. The file for a year keeps taking in new owners until the end of the next year (checked below, in
+    file_timing), so the 2023 file is the one that shows the end of 2024. The 2024 file already shows the 2025 buyers."""
+    import collections
+    Z = [z.strip() for z in zips.split(',') if z.strip()]
+    CUT, W0, W1, FILE, MIN_N = '2025-01-01', '2023-01-01', '2024-12-31', '2023', 50
+    fields = 'pin,prop_address_full,mail_address_name,mail_address_full,mail_address_city_name,mail_address_state,mail_address_zipcode_1'
+    tot, sold = collections.Counter(), collections.Counter()
+    tim_n, tim_c = collections.Counter(), collections.Counter()
+    rows, ratios, last_seen = [], [], ''
+    for z in Z:
+        U = deal.soda(deal.COOK, 'pabr-t5kh', f"census_zcta_geoid='{z}' AND class in ('211','212') AND year='2026'", 'pin,lat,lon', None, 50000)
+        pins = {u['pin'] for u in U}
+        w = '(' + ' OR '.join(f"starts_with(pin,'{p}')" for p in sorted({p[:5] for p in pins})) + ')'
+        S = deal.soda(deal.COOK, 'wvhk-k5uv', w + " AND sale_price >= 10000 AND sale_date >= '1999-01-01'", 'pin,sale_date,sale_price', None, 50000)
+        assert len(U) < 50000 and len(S) < 50000, 'rows cut off'
+        before, after = collections.defaultdict(list), collections.defaultdict(list)
+        for r in S:
+            d = r['sale_date'][:10]
+            last_seen = max(last_seen, d)
+            (after if d >= CUT else before)[r['pin']].append((d, float(r['sale_price'])))
+        A = {r['pin']: r for r in deal.soda(deal.COOK, '3723-97qp', f"prop_address_zipcode_1='{z}' AND year='{FILE}'", fields, None, 50000)}
+        A0 = {r['pin']: r for r in deal.soda(deal.COOK, '3723-97qp', f"prop_address_zipcode_1='{z}' AND year='{int(FILE) - 1}'",
+                                             'pin,mail_address_name,mail_address_full', None, 50000)}
+        lat, lon = [float(u['lat']) for u in U if u.get('lat')], [float(u['lon']) for u in U if u.get('lon')]
+        V = deal.soda(deal.CHI, '22u3-xenr', f"violation_date between '{W0}' and '{W1}' AND latitude between {min(lat) - .0003} and {max(lat) + .0003} "
+                      f"AND longitude between {min(lon) - .0003} and {max(lon) + .0003}", 'address,count(*) as n', None, 50000, 'address')
+        C = deal.soda(deal.CHI, 'v6vf-nfxy', f"sr_type='Vacant/Abandoned Building Complaint' AND zip_code='{z}' AND created_date between '{W0}' and '{W1}'",
+                      'street_address,count(*) as n', None, 50000, 'street_address')
+        viol, vac = {deal.addr_key(v.get('address')) for v in V}, {deal.addr_key(c.get('street_address')) for c in C}
+        n_after = 0
+        for p in pins:
+            a = A.get(p)
+            if not a:
+                continue
+            hit = p in after
+            n_after += hit
+            bf = sorted(before.get(p, []))
+            recent = bool(bf and bf[-1][0] >= W0)
+            k = deal.addr_key(a.get('prop_address_full'))
+            keys = deal.lead_keys(deal.mail_facts(a), k in viol, k in vac, recent)
+            if keys == ['recent']:
+                if hit:
+                    ratios.append(sorted(after[p])[0][1] / bf[-1][1])
+            else:
+                keys.append('held' if not bf or int(bf[-1][0][:4]) <= int(W1[:4]) - deal.LEAD_HELD else 'not_held')
+            rows.append((keys, hit))
+            for x in keys + ['all']:
+                tot[x] += 1
+                sold[x] += hit
+            # when does a year's mailing file stop taking in new owners? One sale since 2021, by the year of that sale
+            a0 = A0.get(p)
+            since21 = [d for d, _ in bf + after.get(p, []) if d >= '2021-01-01']
+            if a0 and len(since21) <= 1:
+                g = 'no_sale_since_2021' if not since21 else 'sold_' + since21[0][:4]
+                tim_n[g] += 1
+                tim_c[g] += (a0.get('mail_address_name'), a0.get('mail_address_full')) != (a.get('mail_address_name'), a.get('mail_address_full'))
+        print(z, len(pins), 'buildings,', n_after, 'sold after', file=sys.stderr)
+    base = sold['all'] / tot['all']
+    row = lambda n, s: dict(n=n, sold=s, rate=round(s / n * 100, 1), times=round(s / n / base, 2)) if n else None
+    sig = {k: row(tot[k], sold[k]) for k in deal.LEAD_WORDS}
+    pts = {k: (0 if g['n'] < MIN_N else 3 if g['times'] >= 3 else 2 if g['times'] >= 2 else 1 if g['times'] >= 1.25 else 0) for k, g in sig.items() if g}
+    pts = {k: v for k, v in pts.items() if v}
+    bp_n, bp_s = collections.Counter(), collections.Counter()
+    for keys, hit in rows:
+        t = sum(pts.get(x, 0) for x in keys)
+        b = str(t) if t < 5 else '5+'
+        bp_n[b] += 1
+        bp_s[b] += hit
+    rc = row(tot['recent'], sold['recent'])
+    if rc and ratios:
+        rc['resale_ratio'] = round(st.median(ratios), 2)
+    out = dict(zips=Z, as_of=W1, window=[W0, W1], mailing_file=FILE, sales_from=CUT, sales_to=last_seen, buildings=tot['all'], sold=sold['all'],
+               base_rate=round(base * 100, 1), min_n=MIN_N, signals=sig, points=pts, recent=rc, held=row(tot['held'], sold['held']),
+               by_points=[dict(points=b, **row(bp_n[b], bp_s[b])) for b in ('0', '1', '2', '3', '4', '5+') if bp_n[b]],
+               file_timing=dict(what=f'share of buildings whose mailing name or address differs between the {int(FILE) - 1} and {FILE} files, '
+                                     'by the year of their one sale since 2021',
+                                **{g: dict(n=tim_n[g], changed=tim_c[g], share=round(tim_c[g] / tim_n[g] * 100, 1)) for g in sorted(tim_n)}),
+               rule=f'3 points at 3 times the usual rate or more, 2 at 2 times, 1 at 1.25 times; none for a reason seen on fewer than {MIN_N} buildings')
+    _save('leads', out)
+    print(json.dumps(out, indent=1))
+    if out['points'] != deal.LEAD_POINTS:
+        print('NOTE: deal.LEAD_POINTS is', deal.LEAD_POINTS, 'and this run gives', out['points'], file=sys.stderr)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['tax']:
@@ -180,6 +270,8 @@ if __name__ == '__main__':
         footprints(int(a[1]) if len(a) > 1 else 120)
     elif a[:1] == ['stories']:
         stories()
+    elif a[:1] == ['leads']:
+        leads(*a[1:2])
     elif a[:1] == ['rehab']:
         rehab(a[1] if len(a) > 1 else None)
     else:
