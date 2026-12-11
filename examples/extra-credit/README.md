@@ -4,8 +4,8 @@ Read on Dec 10, 2026. A screen on public records and listing pages, before anyon
 
 ## The answer in four lines
 
-1. **Nothing on the market is a clean pass.** 373 multi-family listings under $400,000 were screened. The 16 that looked best on paper each turned out to be cheap for a reason the listing or the city's records give. For 15 of them that reason rules the building out or cuts the worth number. For one, 5630 S Indiana, the reason is condition alone, which is what a rehab budget is for.
-2. **One is worth a call: 5630 S Indiana Ave (60637), asking $180,000.** At a full rehab the work creates about **$146,000** of value (26% of worth). The homework building creates about $53,000 (8%) on a bigger outlay.
+1. **Nothing on the market is a clean pass.** 373 multi-family listings under $400,000 were screened. The 16 that looked best on paper were read one by one against the listing and the city's records. Fourteen have a stated reason that rules them out or weakens the numbers: a gut job, vacant-building citations and open violations, a legal problem, or a building unlike the comps. One, 2003 S Racine, has no such reason on record and drops out on monthly cash. The one left, 5630 S Indiana, is cheap for condition alone, which is what a rehab budget is for.
+2. **One is worth a call: 5630 S Indiana Ave (60637), asking $180,000.** At a full rehab the work creates about **$146,000** of value (26% of worth). The homework building creates about $53,000 (8%) at its $250,000 budget, and at the tool's own full-rehab rate it is about $108,000 under water.
 3. **Its weakness is rent, the reverse of Jackson's.** Two 2-bedroom units do not carry a 70% loan: at the full loan it loses about $1,065 a month, and at the loan the rent does carry (about $242,000) roughly $180,000 of cash stays in the deal.
 4. **So the question for Arpan is which he weighs more:** value created, or cash back out and monthly cash. Jackson is weak on the first. Indiana is weak on the second.
 
@@ -22,7 +22,7 @@ Step 2 is not a verdict on 196 buildings: it is the defaults. Step 4 is where th
 
 ## Same yardstick: the homework building and the one worth a call
 
-Both at the asking price, a 9-month hold, the tool's rehab levels (cost per sq ft on the county or listing size, plus a 10% cushion and the open violations priced).
+Both at the asking price, a 9-month hold, the tool's rehab levels (cost per sq ft on the county or listing size, plus a 10% cushion and the open violations priced). Jackson is run as listed (`--units 3 --beds 3,3,2 --sf 3600 --hold 9`), Indiana on the county's size with the listing's four bedrooms (`--beds 2,2 --hold 9`).
 
 | | 3527 W Jackson Blvd (homework) | 5630 S Indiana Ave |
 |---|---:|---:|
@@ -58,7 +58,7 @@ Full report: `5630-s-indiana-full-rehab.md`.
 
 ## Two more that pass only at a medium rehab
 
-| Listing | Asking | Medium rehab | Full rehab | Why it is cheap |
+| Listing | Asking | Medium rehab | Full rehab | What the records show |
 |---|---:|---|---|---|
 | 6237 S Ada St (60636), brick two-flat, 1,902 sq ft | $129,900 | Works, fragile: $73,408 created (19%), keeps $61 a month, $49,366 left in | Thin: $5,935 (2%) | 9 open violations ($31,150 priced): no heat on the first floor (2017), rear porch (2023). Asking 1.4x what investors paid nearby |
 | 4808 S Throop St (60609), two-flat, 1,280 sq ft | $149,900 | Works, fragile: $77,185 created (20%), keeps $126 a month | Thin: $31,777 (8%) | Cited as vacant or dangerous in 2014, 12 open violations ($38,828 priced). 7 of the 9 comps are a very different size |
@@ -69,13 +69,13 @@ How these three were run: the tool's full check at the asking price, the county'
 
 ## Why the top of the screen was not real
 
-The screen ranks by value created at the asking price. A listing agent knows what renovated buildings resell for too, so a building priced far below that number is cheap for a reason. All 16 carried the flag "priced under 40% of the worth number". The reasons, read from the listings and the city's records:
+The screen ranks by value created at the asking price. A listing agent knows what renovated buildings resell for too, so a building priced far below that number is cheap for a reason. All 16 carried the flag "priced under 40% of the worth number" (the asking price is less than 40% of what the tool says the building is worth renovated). What the listings and the city's records say about each, and where nothing was found:
 
-| Listing | Asking | The screen said | The reason it is cheap |
+| Listing | Asking | Value created on the screen (share of worth) | What the listing and records show |
 |---|---:|---:|---|
 | 4333 S Ellis Ave | $335,000 | 49% | A 3-unit stopped part way through conversion to a single-family house. No renovated resales nearby: worth is from the top-quarter line |
 | 2270 N Monitor Ave | $199,500 | 47% | A 984 sq ft building at the rear of a lot needing "a complete gut rehab". All 9 comps are a very different size |
-| 2003 S Racine Ave | $300,000 | 41% | Loses about $1,540 a month at the full loan |
+| 2003 S Racine Ave | $300,000 | 41% | No stated reason was noted in the listing or the city's records. It drops out on the numbers: it loses about $1,540 a month at the full loan |
 | **6835 S Champlain Ave** | $139,900 | 41% | **Already renovated** (2020 permits, new floors and kitchen in the photos) and still unsold after 71 days and a $35,000 price cut. One story with the second unit in the basement, not a two-story two-flat like the comps. Six 2013 vacant-building citations still open |
 | 6835 S Green St | $69,900 | 35% | Cited as vacant or dangerous, 14 open violations. Negative at a gut |
 | 2832 W 21st Pl | $175,000 | 30% | A building at the back of the lot; tenants will not allow showings; cash or hard money only |
@@ -93,7 +93,7 @@ The screen ranks by value created at the asking price. A listing agent knows wha
 
 > "I checked whether anything on the market beats it. I screened all 373 multi-family listings under $400,000 and read the 16 that looked best. Every one was cheap for a reason: a gut, a court order, a rear building, a zoning certificate for one unit, or already renovated and not selling.
 >
-> The one I would look at is 5630 S Indiana at $180,000. At a full rehab it creates about $146,000 of value against about $53,000 on Jackson, and it has no violations. But it is two 2-bedroom units, so the rent only carries about a $242,000 loan and roughly $180,000 stays in.
+> The one I would look at is 5630 S Indiana at $180,000. At a full rehab it creates about $146,000 of value. Jackson creates about $53,000 at its $250,000 budget and loses money at a full rehab. Indiana has no violations on record. But it is two 2-bedroom units, so the rent only carries about a $242,000 loan and roughly $180,000 stays in.
 >
 > So my question is: do you weigh value created or cash back out more? That tells me which of these two is closer to what you buy."
 

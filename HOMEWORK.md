@@ -75,8 +75,8 @@ He did not ask for this. It shows you can use the same thinking on the whole mar
 
 On Dec 10, 2026 all 373 multi-family listings under $400,000 were screened and the 16 best on paper were read one by one. The write-up is [`examples/extra-credit/README.md`](examples/extra-credit/README.md). Three things to take from it:
 
-- **Nothing is a clean pass.** Every one of the 16 was cheap for a reason in the listing or the city's records: a gut, a court order, a building at the back of a lot, a zoning certificate for one unit, or already renovated and still not selling.
-- **One is worth a call: 5630 S Indiana Ave, asking $180,000.** At a full rehab the work creates about $146,000 of value (26% of worth) against about $53,000 (8%) on Jackson. Its weakness is the reverse of Jackson's: two 2-bedroom units do not carry the full loan, so about $180,000 stays in.
+- **Nothing is a clean pass.** Of the 16 that looked best, 14 have a stated reason in the listing or the city's records that rules them out or weakens the numbers (a gut, open citations, a court order, a building at the back of a lot, a zoning certificate for one unit, already renovated and still not selling). One has no stated reason and fails on monthly cash. One is cheap for condition alone.
+- **One is worth a call: 5630 S Indiana Ave, asking $180,000.** At a full rehab the work creates about $146,000 of value (26% of worth). Jackson creates about $53,000 (8%) at its $250,000 budget and loses money at the tool's full-rehab rate. Its weakness is the reverse of Jackson's: two 2-bedroom units do not carry the full loan, so about $180,000 stays in.
 - **The question it sets up:** "Do you weigh value created or cash back out more?" His answer is the start of his buy box, and it goes in `MEETING-NOTES.md`.
 
 Say "the strongest on my screen, on public records, before anyone has walked it". Never "the best buy". To run it again on a new day: get the listing lines (address, zip, price) into a file and ask Claude to "screen these listings and verify the top five".
