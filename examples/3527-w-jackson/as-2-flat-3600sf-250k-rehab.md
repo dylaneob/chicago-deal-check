@@ -33,7 +33,7 @@ Income cross-check: yearly income after costs $35,045 at a 7.5% cap rate = $467,
 - City building violations on record: 4 (4 open) · Verified (City of Chicago)
 - City permits on record: 1 · Verified (City of Chicago)
     - 2024-10-25 PERMIT - RENOVATION/ALTERATION, reported cost $32,050: SPR 2019 CBRC: EXTERIOR REPAIRS TO FRONT PORCH AND REPLACEMENT OF REAR PORCH AND RETAINING WALL AT EXISTING MULTI-FAMILY (BASEMENT & 3 STORIES) ATTACHED RESIDENCE (OCCUPANCY GROUP R-2, TYPE VA CONSTRUCTION)
-- Tax bill (2026) goes to a company (EQUITY ONE INVEST FUND) in Sugar Grove, IL. The seller is likely an investor, who knows what renovated buildings resell for. · Verified (Cook County Assessor mailing file; it can lag a sale)
+- Tax bill (2026) goes to a company (EQUITY ONE INVEST FUND...) in Sugar Grove, IL. The seller is likely an investor, who knows what renovated buildings resell for. · Verified (Cook County Assessor mailing file; it can lag a sale)
 - City hearing cases at this address: none on record. · Verified (City of Chicago, Department of Administrative Hearings)
 - Rated Orange in the Chicago Historic Resources Survey: a demolition permit is held for up to 90 days of review. Renovation permits are not held. · Verified (City of Chicago)
 

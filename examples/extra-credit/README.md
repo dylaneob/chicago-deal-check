@@ -91,7 +91,7 @@ The screen ranks by value created at the asking price. A listing agent knows wha
 
 ## What four more public records show
 
-Read Dec 11, 2026, a day after the screen, for the same 16 buildings: who the county mails the tax bill to, City hearing cases and fines, the Building Code Scofflaw List and the historic survey. None of it changes a number. The tool now prints these lines in every report (`references/method.md` section 1d). A person's name is never shown; an organization's is.
+Read Dec 11, 2026, a day after the screen, for the same 16 buildings: who the county mails the tax bill to, City hearing cases and fines, the Building Code Scofflaw List and the historic survey. None of it changes a number. The tool now prints these lines in every report (`references/method.md` section 1d). A person's name is never shown; an organization's is, as the county has it (the county cuts names at 22 letters, shown here with three dots).
 
 | Address | Tax bill goes to | City hearing cases |
 |---|---|---|
@@ -99,24 +99,24 @@ Read Dec 11, 2026, a day after the screen, for the same 16 buildings: who the co
 | 2270 N Monitor Ave | A person, at the building | None |
 | 6913 S Wabash Ave | A person, in Bellwood, IL | 3 (2016 to 2019), $17,700 in fines |
 | 2003 S Racine Ave | A person, in Chicago, IL | None |
-| 6835 S Champlain Ave | A bank or loan servicer (WILMINGTON SAVINGS FUN), out of state (TX) | None |
+| 6835 S Champlain Ave | A bank or loan servicer (WILMINGTON SAVINGS FUN...), out of state (TX) | None |
 | 5630 S Indiana Ave | A person, at the building | None |
 | 6835 S Green St | A person, in Chicago, IL | 1 (2012), $400 in fines |
 | 8705 S Marquette Ave | A company (VAV PROPERTY LLC), out of state (AZ) | 2 (2014 to 2015), $2,700 in fines |
 | 4808 S Throop St | A company (AG EQUITY GROUP LLC), in Elmhurst, IL | None |
 | 8626 S Carpenter St | A company (1878 INC), in Chicago, IL | None |
 | 7340 S Maryland Ave | A person, in Northbrook, IL | 1 (2010), $500 in fines |
-| 5658 S Loomis Blvd | A bank or loan servicer (WILMINGTON SAVINGS FUN), out of state (CA) | 2 (2012 to 2021), $4,500 in fines |
+| 5658 S Loomis Blvd | A bank or loan servicer (WILMINGTON SAVINGS FUN...), out of state (CA) | 2 (2012 to 2021), $4,500 in fines |
 | 2832 W 21st Pl | A person, at the building | None |
-| 6237 S Ada St | A bank or loan servicer (CITIBANK NA NOT IN ITS), out of state | None |
+| 6237 S Ada St | A bank or loan servicer (CITIBANK NA NOT IN ITS...), out of state | None |
 | 4815 S Winchester Ave | A person, in Elmhurst, IL | 2 (2008 to 2018), $11,600 in fines |
-| 1251 W 101st Pl | A bank or loan servicer (US BANK NATIONAL AS TR), out of state (SC) | None |
+| 1251 W 101st Pl | A bank or loan servicer (US BANK NATIONAL AS TR...), out of state (SC) | None |
 
 None of the 16 is on the scofflaw list, and none is rated Orange or Red in the historic survey.
 
 - **6835 S Champlain:** the tax bill goes to a bank or loan servicer, so the seller is most likely a lender (ask the agent to confirm). That would fit a renovated building that sits unsold while the price is cut: a lender sells as-is and on its own schedule.
 - **6913 S Wabash:** 3 Department of Buildings cases, 2016 to 2019, 3 of 3 decided against the respondent, $17,700 in fines. A title search question on top of the 52 open violations.
-- **4815 S Winchester:** 2 cases, $11,600 in fines, the latest in 2018. It fits the injunction the listing discloses.
+- **4815 S Winchester:** 2 cases, $11,600 in fines, the latest in 2018. The listing also discloses a City injunction; the data does not link the two.
 - **5630 S Indiana, the one worth a call:** the bill goes to a person at the building and there are no hearing cases. So the seller is likely an owner who lives there or runs it from there, not an investor or a lender. Ask whether anyone lives in it now: an owner or tenants in place change the timeline.
 - **3 more go to a bank or loan servicer:** 5658 S Loomis Blvd, 6237 S Ada St, 1251 W 101st Pl. Same question for the agent: is the lender the seller?
 

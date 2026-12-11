@@ -85,6 +85,7 @@ ROWS['3723-97qp'] = [dict(year='2026', prop_address_full='6835 S CHAMPLAIN AVE',
                           mail_address_full='1601 LBJ FREEWAY#150', mail_address_city_name='FARMERS BRAN', mail_address_state='TX', mail_address_zipcode_1='75234')]
 o = deal.more_records('6835 S CHAMPLAIN AVE', '20224110150000')['owner']
 ok("a lender's name is kept", o['kind'] == 'lender' and o['name'] == 'WILMINGTON SAVINGS FUN', o)
+ok('a name the county cut at 22 letters is shown as cut', '(WILMINGTON SAVINGS FUN...)' in deal.more_lines(dict(more=dict(owner=o)))[0][0] and deal.shown_name('1878 INC') == '1878 INC')
 ok('out of state, and the cut-off city name is left out', deal.mail_where(o) == 'out of state (TX)' and o['city'] is None, (deal.mail_where(o), o))
 ROWS['3723-97qp'] = [dict(year='2026', prop_address_full='6237 S ADA ST', mail_address_name='CITIBANK NA NOT IN ITS', mail_address_full='2501 S STATE HWY 121',
                           mail_address_city_name='LEWISVILLE', mail_address_state='IL', mail_address_zipcode_1='75067')]
@@ -161,7 +162,7 @@ for key, m in rec.items():
     o, h = m.get('owner') or {}, m.get('hearings') or {}
     want = [dict(person='A person', company='A company', lender='A bank or loan servicer', trust='A trust', estate='An estate',
                  government='A public body').get(o.get('kind'), 'no mailing record'), deal.mail_where(o)]
-    want += [o['name']] if o.get('name') else []
+    want += [deal.shown_name(o['name'])] if o.get('name') else []
     want += [f"{h['cases']} (", deal.usd(h['fines']) + ' in fines'] if h.get('fines') else (['| None |'] if h.get('cases') == 0 else [])
     if not line or any(w not in line for w in want):
         wrong.append((a, [w for w in want if w not in line]))

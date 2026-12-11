@@ -14,6 +14,8 @@ Built for people learning acquisitions on buy, rehab, rent, refinance deals. No 
 
 **Web calculator: https://dylaneob.github.io/chicago-deal-check/**
 
+**Have the first version (Dec 9 or 10, 2026)? It was upgraded on Dec 11. [How to update](UPDATE.md). What changed and how it was tested: [UPGRADE-REPORT.md](UPGRADE-REPORT.md).**
+
 ## Use it with Claude
 
 ### Claude app (claude.ai, desktop or phone)
@@ -96,7 +98,7 @@ python3 scripts/build_page.py     # rebuilds the web calculator
 Rents, tax rates, water rates and lender terms live in `data/facts.json` with their sources. Update them there when they change (HUD publishes new rents each October; Cook County publishes tax rates each fall).
 
 ## Where the data comes from
-- Sales, building size, unit count, location: [Cook County Assessor open data](https://datacatalog.cookcountyil.gov/). Buyer and seller names are never downloaded.
+- Sales, building size, unit count, location: [Cook County Assessor open data](https://datacatalog.cookcountyil.gov/). Buyer and seller names are never downloaded with the sales. The live lookup reads the name the tax bill is mailed to only to tell a person from a company or a bank; a person's name is never kept, saved or printed.
 - Building violations, permits, building footprints, zoning, hearing cases and fines, the Building Code Scofflaw List and the historic survey: [City of Chicago data portal](https://data.cityofchicago.org/).
 - Voucher rents: HUD Fair Market Rents. Market rents: Zillow Observed Rent Index (Zillow Research).
 - Land Bank buildings: Cook County Land Bank Authority public inventory.

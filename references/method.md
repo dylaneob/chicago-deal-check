@@ -170,7 +170,7 @@ Rules built in:
 
 Run on the 16 listings that got the full check on Dec 10, 2026 (`examples/extra-credit/also-on-record.json`, read Dec 11): the tax bill goes to 3 a company, 4 a bank or loan servicer, 9 a person (4 of them at the building). 7 of the 16 have City hearing fines on record, $38,400 in all; the largest is $17,700 at 6913 S Wabash Ave (3 cases, latest 2019). 0 are rated in the historic survey and 0 are on the scofflaw list.
 
-Limits: the owner kind is a pattern match on a name, so a person whose name looks like a company's word can be misread; the mailing file can still show the last owner; a building with no hearing cases can still have a Circuit Court case.
+Limits: the owner kind is a pattern match on a name, so a person whose name looks like a company's word can be misread; the mailing file can still show the last owner; a building with no hearing cases can still have a Circuit Court case; a company named after a person ("JOHN SMITH LLC") prints, because it is the company's name; the county cuts mailing names at 22 letters.
 
 ## 2. Kept each month
 

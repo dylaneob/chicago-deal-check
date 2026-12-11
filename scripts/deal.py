@@ -771,6 +771,11 @@ def owner_name(name):
     return n if owner_kind(n) in ('government', 'lender', 'company') and SURE.search(n) else None
 
 
+def shown_name(n):
+    """The county cuts mailing names at 22 letters: a cut name is shown as cut."""
+    return n + '...' if len(n or '') >= 22 else (n or '')
+
+
 def mail_where(o):
     """Where the tax bill goes, in words. The county's state field can be wrong (a Texas ZIP marked IL), so the ZIP decides."""
     if not o:
@@ -808,6 +813,8 @@ def more_records(addr, pin=None):
                     # the fine is the case's, repeated on each of its violation rows: count it once
                     c['fine'] = max(c['fine'], float(x.get('imposed_fine') or 0))
                     c['costs'] = max(c['costs'], float(x.get('admin_costs') or 0))
+                if len(rows) >= 1000:
+                    raise ValueError('more than 1,000 violation rows at this address: read the hearing cases on the City data portal')
                 cs = sorted(cases.values(), key=lambda c: c['date'], reverse=True)
                 out['hearings'] = dict(cases=len(cs), buildings=sum(1 for c in cs if c['dept'] == 'Buildings'), fines=sum(c['fine'] for c in cs),
                                        costs=sum(c['costs'] for c in cs), latest=cs[0]['date'] if cs else None,
@@ -847,6 +854,8 @@ def more_records(addr, pin=None):
         def historic():
             try:
                 rows = soda(CHI, '2u8t-236p', f"bldg_pre_d='{d}' AND upper(bldg_st_name)='{q}'", 'bldg_f_add,bldg_t_add,bldg_st_type,color,demolished', None, 3000)
+                if len(rows) >= 3000:
+                    raise ValueError('too many survey rows on this street to read')
                 hit = None
                 for x in rows:
                     try:
@@ -896,7 +905,7 @@ def more_lines(sub):
     if o and o.get('kind'):
         where = mail_where(o)
         who = dict(person='a person', company='a company', lender='a bank or loan servicer', trust='a trust or land trust',
-                   estate='an estate', government='a public body')[o['kind']] + (f" ({o['name']})" if o.get('name') else '')
+                   estate='an estate', government='a public body')[o['kind']] + (f" ({shown_name(o['name'])})" if o.get('name') else '')
         read = dict(person='The owner likely lives there or runs it from there' if o.get('at_building')
                     else 'The bill is mailed away from the building, so the owner likely does not live in it',
                     company='The seller is likely an investor, who knows what renovated buildings resell for',
@@ -1783,6 +1792,16 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
                              'the asking price and the days on the market are the evidence of what it is worth as it stands, and '
                              'the worth number here (what renovated buildings like the comps resell for) is only upside if this '
                              'building can be made like them. Ask why it has not sold at this price.')
+    danger = [f"{v['date']} {v['what']}" for v in ((sub or {}).get('city') or {}).get('violations_open_list', [])
+              if re.search(DANGER, (v.get('what') or '').upper())]
+    if danger:
+        light = a.rehab_total is None and a.rehab_psf is None and (a.rehab or load('facts.json')['DEF']['start']['tier']) != 'gut'
+        S['warnings'].append('city inspectors have cited this as a vacant or dangerous building (' + '; '.join(danger[:3])
+                             + ('; and %d more' % (len(danger) - 3) if len(danger) > 3 else '') + '). That usually means a gut rehab '
+                             'and often a demolition case in court. '
+                             + ('The rehab level used here is too light until someone has been inside: run it with --rehab gut. ' if light else '')
+                             + 'Ask for the court case number and the latest order before anything else.')
+        S.setdefault('danger', danger)
     more = (sub or {}).get('more') or {}
     hear = more.get('hearings') or {}
     if (more.get('scofflaw') or {}).get('current'):
@@ -1794,16 +1813,6 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
     if hear.get('fines'):
         S['unverified'].append(f"City hearing fines of {usd(hear['fines'])} were imposed at this address (latest {hear['latest'][:4]}): "
                                'whether they were paid, and whether a judgment is recorded against the building, is for a title search.')
-    danger = [f"{v['date']} {v['what']}" for v in ((sub or {}).get('city') or {}).get('violations_open_list', [])
-              if re.search(DANGER, (v.get('what') or '').upper())]
-    if danger:
-        light = a.rehab_total is None and a.rehab_psf is None and (a.rehab or load('facts.json')['DEF']['start']['tier']) != 'gut'
-        S['warnings'].append('city inspectors have cited this as a vacant or dangerous building (' + '; '.join(danger[:3])
-                             + ('; and %d more' % (len(danger) - 3) if len(danger) > 3 else '') + '). That usually means a gut rehab '
-                             'and often a demolition case in court. '
-                             + ('The rehab level used here is too light until someone has been inside: run it with --rehab gut. ' if light else '')
-                             + 'Ask for the court case number and the latest order before anything else.')
-        S.setdefault('danger', danger)
     # the same deal at every size the records suggest, so a wrong size cannot hide
     S['size_cases'] = []
     sz = (sub or {}).get('size') or {}
