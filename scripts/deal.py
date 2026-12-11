@@ -1808,7 +1808,8 @@ def report(S, e, sub=None):
     w(f"| Sale price (the worth after rehab) | {usd(fs['sale_price'])} | {arv_tag} |")
     w(f"| Selling costs ({fs['selling_pct']:g}%: agent, transfer taxes, title, attorney) | {usd(fs['selling_costs'])} | "
       f"{TG(['sell'], U('entered') if 'sell' in S.get('typed', ()) else E('an allowance: set yours with --sell'))} |")
-    w(f"| {fs['months']} more months of holding while it is listed and closed | {usd(fs['extra_holding'])} | {E()} |")
+    w(f"| {fs['months']} more months of holding while it is listed and closed"
+      + (f" (with the {S['pts']:g}% private lender fee on them)" if y['private_fee'] else '') + f" | {usd(fs['extra_holding'])} | {E()} |")
     w(f"| All in (from Money in) | {usd(fs['all_in'])} | {E()} |")
     w(f"| **{'Left after the sale' if fs['left'] >= 0 else 'Lost on the sale'}** | **{usd(abs(fs['left']))}** | {E()} |")
     w('')

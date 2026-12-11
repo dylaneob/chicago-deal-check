@@ -137,6 +137,12 @@ def main():
     ok('--pts is a real cost: a large fee can lower the check result (the docs say so)', grades[0] != grades[1], grades)
     both = run(RUN + ['--price', '120000', '--pts', '20', '--carry', '30', '--carry-years', '6'])[1]
     ok('seller terms with a lender fee: the cash row names the fee', 'rehab, holding and the private lender fee)' in both)
+    pj = js(RUN + ['--price', '120000', '--pts', '20', '--hold', '4'])
+    want = 2 * pj['result']['holding'] / 4 * 1.2
+    prow = [l for l in run(RUN + ['--price', '120000', '--pts', '20', '--hold', '4'])[1].split('\n') if 'more months of holding' in l][0]
+    ok('sell-it view with a lender fee: 2 more months of holding carry the fee, and the row says so',
+       near(pj['check']['if_sold']['extra_holding'], want) and 'with the 20% private lender fee on them' in prow
+       and 'private lender fee' not in [l for l in ra.split('\n') if 'more months of holding' in l][0], (pj['check']['if_sold']['extra_holding'], want))
     f5, f12 = (js(RUN + ['--price', '120000', '--pts', '3', '--hold', h])['result'] for h in ('5', '12'))
     ok('--pts: the fee is the same percent at 5 and 12 months, of a base that grows with the months',
        near(f5['private_fee'], (f5['buy_closing'] + f5['holding']) * .03) and near(f12['private_fee'], (f12['buy_closing'] + f12['holding']) * .03)
