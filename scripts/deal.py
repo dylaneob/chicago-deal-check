@@ -262,7 +262,8 @@ def calc(S, o=None):
     ins = S['ins']
     hold_tax = now if now is not None else P * S['tax'] / 100
     hold = S['hold'] * ((P + R) * S['hm'] / 1200 + (hold_tax + ins) / 12 + F['holdUtil'])
-    all_in = P + cc + R + hold
+    priv = (cc + hold) * (S.get('pts') or 0) / 100       # a flat fee on the private money, the same at 5 months or 12
+    all_in = P + cc + R + hold + priv
     rr = [r * o.get('rentF', 1) for r in S['rents']]
     gm = sum(rr)
     gross = gm * 12
@@ -287,6 +288,7 @@ def calc(S, o=None):
     keep = (noi - ds) / 12
     ldscr = gm / (pay + (tax_full + ins) / 12) if loan else 0
     return dict(arv=arv, price=P, rehab=R, rehab_base=base, rehab_violations=S.get('viol_add', 0), buy_closing=cc, holding=hold,
+                private_fee=priv,
                 hold_tax=hold_tax, all_in=all_in, value_created=arv - all_in, rent_month=gm, gross=gross,
                 vacancy=vac, collected=egi, management=mg, repairs=mn, reserve=cx, tax=tax, tax_full=tax_full, insurance=ins, water=wa,
                 other=ot, costs=opex, noi=noi, loan=loan, ltv_loan=ltv_loan, dscr_capped=dscr_loan < ltv_loan,
@@ -301,12 +303,13 @@ def max_price_all_cash_back(S):
     net = y['loan'] * (1 - S['rc'] / 100)
     R = y['rehab']
     h = S['hold']
+    q = 1 + (S.get('pts') or 0) / 100   # the private-lender fee rides on the buying and holding costs
     if S.get('tax_now') is not None:    # holding tax is today's bill, whatever we pay
-        k = 1 + S['close'] / 100 + h * S['hm'] / 1200
-        fixed = h * (R * S['hm'] / 1200 + (S['tax_now'] + S['ins']) / 12 + F['holdUtil'])
+        k = 1 + q * (S['close'] / 100 + h * S['hm'] / 1200)
+        fixed = q * h * (R * S['hm'] / 1200 + (S['tax_now'] + S['ins']) / 12 + F['holdUtil'])
     else:
-        k = 1 + S['close'] / 100 + h * S['hm'] / 1200 + h * S['tax'] / 1200
-        fixed = h * (R * S['hm'] / 1200 + S['ins'] / 12 + F['holdUtil'])
+        k = 1 + q * (S['close'] / 100 + h * S['hm'] / 1200 + h * S['tax'] / 1200)
+        fixed = q * h * (R * S['hm'] / 1200 + S['ins'] / 12 + F['holdUtil'])
     return (net - R - fixed) / k
 
 
@@ -351,6 +354,81 @@ def verdict(S, y, worst):
     return 'ok', 'Works on paper'
 
 
+def if_sold(S, y):
+    """The same building sold when the work is done, not kept: the worth, less selling costs and the extra months it takes to sell."""
+    sell = S.get('sell', EXTRA['sell'])
+    costs = y['arv'] * sell / 100
+    more = SALE_MONTHS * (y['holding'] / S['hold'] if S['hold'] else 0) * (1 + (S.get('pts') or 0) / 100)
+    left = y['arv'] - costs - y['all_in'] - more
+    spent = y['all_in'] + more
+    return dict(sale_price=y['arv'], selling_costs=costs, selling_pct=sell, extra_holding=more, months=SALE_MONTHS, all_in=y['all_in'],
+                left=left, pct_of_spent=left / spent * 100 if spent else 0)
+
+
+def seller_terms(S, y):
+    """Seller terms: part of the price is paid at closing and the rest years later. None unless --carry (or the team number) is set.
+    Nothing here feeds the check result: it is the same deal paid for another way."""
+    c = S.get('carry') or 0
+    if not c:
+        return None
+    P, yrs, r = y['price'], S['carry_years'], S.get('carry_rate') or 0
+    later = P * c / 100
+    due = later * (1 + r / 100) ** yrs
+    entered = S.get('terms_loan') is not None
+    loan = S['terms_loan'] if entered else min(y['loan'], S['ltv'] / 100 * min(P, y['arv']))
+    pay = pmt(loan, y['rate'], S['term']) if loan else 0
+    cash = loan * (1 - S['rc'] / 100) - (y['all_in'] - later)        # + = left over at closing, - = cash needed at closing
+    keep = (y['noi'] - pay * 12) / 12
+    aside = due / (yrs * 12)
+    m, k = y['rate'] / 1200, min(yrs * 12, S['term'] * 12)
+    bal = max(0, loan * (1 + m) ** k - pay * ((1 + m) ** k - 1) / m if m else loan - pay * k)
+    owed_then = bal + due
+    need = owed_then / (S['ltv'] / 100)
+    cover = y['rent_month'] / (pay + (y['tax_full'] + y['insurance']) / 12) if loan else None
+    flags = []
+    if cash < 0:
+        flags.append(f"These terms still need {usd(-cash)} of cash at closing.")
+    if keep < 0:
+        flags.append(f"The rent does not cover the loan payment: {usd(-keep)} short each month.")
+    elif keep < aside:
+        flags.append(f"The rent covers the loan payment but not saving for the later part: {usd(aside - keep)} a month short of the "
+                     f"{usd(aside)} it takes. The later part then has to come from a refinance or a sale.")
+    if loan + later > y['arv']:
+        flags.append(f"More is owed on day one ({usd(loan + later)}) than the worth used here ({usd(y['arv'])}).")
+    if cover is not None and cover < (S['dmin'] or 1):
+        flags.append(f"The lender's income test fails at this loan size: ratio {cover:.2f}, lender wants {S['dmin']:g} or more.")
+    return dict(pct_later=c, years=yrs, rate=r, now=P - later, later=later, due=due, loan=loan, loan_entered=entered, payment=pay,
+                cash_at_closing=cash, owed_day_one=loan + later, keep=keep, set_aside=aside, keep_after_set_aside=keep - aside,
+                loan_balance_then=bal, owed_then=owed_then, worth_needed_then=need,
+                growth_needed=((need / y['arv']) ** (1 / yrs) - 1) * 100 if y['arv'] and need > y['arv'] else 0,
+                lender_ratio=cover, flags=flags)
+
+
+def can_wait(sub):
+    """What the public record says about whether this seller could take part of the price later. Never a name."""
+    if not sub:
+        return []
+    out = []
+    o = (sub.get('more') or {}).get('owner') or {}
+    kind = o.get('kind')
+    if kind in ('lender', 'government'):
+        out.append(f"The tax bill goes to a {'lender' if kind == 'lender' else 'public body'}: those sell for the whole price at closing, not on terms.")
+    elif kind == 'company':
+        out.append('The tax bill goes to a company: an investor selling a finished or half-finished project usually needs the whole price to pay off its own lender.')
+    elif kind in ('person', 'trust', 'estate'):
+        out.append({'person': 'The tax bill goes to a person', 'trust': 'The tax bill goes to a trust', 'estate': 'The tax bill goes to an estate'}[kind]
+                   + ': the kind of seller who can agree to wait, if little or nothing is still owed on the building.')
+    h = sub.get('sale_history') or []
+    if h and h[0].get('date'):
+        yrs = (dt.date.today() - dt.date.fromisoformat(h[0]['date'][:10])).days / 365.25
+        out.append(f"Last recorded sale or transfer: {h[0]['date'][:10]} ({yrs:.0f} years ago). " + ('A recent buyer usually still owes most of a mortgage.' if yrs < 7 else
+                   'A long-time owner has usually paid a mortgage down.'))
+    else:
+        out.append('No recorded sale in the county file (it starts in 1999): the same owner for 25 years or more, who has usually paid a mortgage down or off.')
+    out.append('Whether a mortgage is still owed, and how much, is not in open data: search the PIN at the Cook County Clerk recordings.')
+    return out
+
+
 def investor_buys(e):
     """What investors paid for the nearby buildings they then renovated and resold (the comps behind the worth)."""
     for k in ('mile', 'area'):
@@ -378,7 +456,18 @@ TEAM_KEYS = {
     'mnt': 'repairs % of rent', 'capex': 'big-ticket reserve % of rent', 'gal': 'water gallons per unit per month',
     'other': 'common electric and other $ per month', 'capr': 'cap rate % for the income cross-check',
     'basis': 'rent table: s8 (Section 8 voucher) or mkt (market)', 'beds': 'bedrooms per unit when the listing does not say',
+    'carry': 'seller terms: % of the price the seller is paid later (0 = no seller terms)',
+    'carry_years': 'seller terms: years until the later part is due', 'carry_rate': 'seller terms: yearly interest % on the later part',
+    'pts': 'private lender fee: flat % of the money lent for buying and holding costs, whatever the months (0 = none)',
+    'sell': 'selling costs % of the sale price, for the sell-it view',
 }
+# Inputs the web page does not have, so their defaults live here and not in data/facts.json. carry and pts are off until set.
+# sell 7% is an allowance: about 5% agent commission (negotiable), 0.45% seller transfer taxes (Illinois $0.50, Cook County $0.25
+# and the seller's $1.50 part of Chicago's tax, each per $500 of price), and the rest title and attorney. Set your own with --sell.
+EXTRA = {'carry': 0, 'carry_years': None, 'carry_rate': 0, 'pts': 0, 'sell': 7.0}
+SALE_MONTHS = 2      # extra months of holding while a finished building is listed and closed, in the sell-it view
+LAND = {'100': 'vacant land', '190': 'a minor improvement on vacant land', '200': 'residential land', '201': 'a garage',
+        '241': 'vacant land held with the house next door'}
 TEAM_TEXT = {'tier': ('light', 'medium', 'full', 'gut'), 'basis': ('s8', 'mkt')}
 
 
@@ -422,6 +511,22 @@ def check_inputs(a, units, sf):
         bad.append('--sf (building square feet) looks too small')
     if sf > 30000:
         bad.append('--sf (building square feet) looks too big for a 2-6 unit building')
+    T = team()
+    g = lambda k: getattr(a, k, None) if getattr(a, k, None) is not None else (T.get(k) or {}).get('value', EXTRA[k])
+    if g('carry'):
+        if not 0 < g('carry') < 100:
+            bad.append('--carry is the percent of the price the seller is paid later: 1 to 99')
+        if not g('carry_years') or not 0 < g('carry_years') <= 40:
+            bad.append('seller terms need the years until the later part is due: add --carry-years N (1 to 40), or save it once '
+                       'with: deal.py team set carry_years N')
+        if not 0 <= g('carry_rate') <= 30:
+            bad.append('--carry-rate is a yearly percent, 0 to 30')
+    if getattr(a, 'loan', None) is not None and (not g('carry') or a.loan < 0):
+        bad.append('--loan is the loan taken at closing on seller terms: use it with --carry PCT --carry-years N')
+    if not 0 <= g('pts') <= 100:
+        bad.append('--pts is a flat percent fee, 0 to 100')
+    if not 0 <= g('sell') < 50:
+        bad.append('--sell is selling costs as a percent of the sale price, 0 to 49')
     for k in ('rents', 'beds'):
         v = getattr(a, k, None)
         if v:
@@ -480,6 +585,16 @@ def build_inputs(a, units, sf, area, arv, sub=None):
     S['tier'] = tier
     S['psf'] = a.rehab_psf if a.rehab_psf is not None else (T.get('rehab_' + tier) or {}).get('value', F['rehab'][tier])
     S['rehab_total'] = a.rehab_total
+    for k in EXTRA:                  # seller terms, the flat private-lender fee, selling costs: typed in, else the team's, else off
+        v = getattr(a, k, None)
+        if v is None and k in T:
+            v = T[k]['value']
+            used[k] = team_who(T[k])
+        S[k] = EXTRA[k] if v is None else v
+    if not S['carry']:
+        used.pop('carry_years', None)
+        used.pop('carry_rate', None)
+    S['terms_loan'] = getattr(a, 'loan', None)
     if a.rehab_psf is None and a.rehab_total is None and 'rehab_' + tier in T:
         used['psf'] = team_who(T['rehab_' + tier])
     if not a.rehab and 'tier' in T:
@@ -892,6 +1007,28 @@ def more_records(addr, pin=None):
                                         # the county cuts city names at 12 letters: a cut name is left out rather than printed wrong
                                         city=title(city) if in_il and not same and 0 < len(city) < 12 else None,
                                         state=st if in_il is False and st and st != 'IL' else None)
+                    # a side lot or a garage on its own parcel number, billed to the same name at the same mailing address
+                    try:
+                        squash = lambda t: ' '.join((t or '').upper().split())
+                        nm, ml = squash(x.get('mail_address_name')), first3(x.get('mail_address_full'))
+                        found = []
+                        if nm and ml:
+                            blk = soda(COOK, '3723-97qp', f"pin like '{pin[:7]}%' AND year='{x.get('year')}'",
+                                       'pin,prop_address_full,mail_address_name,mail_address_full', 'pin', 1000)
+                            if len(blk) >= 1000:
+                                raise ValueError('too many parcels on this block to read')
+                            twin = [b for b in blk if b.get('pin') and b['pin'] != pin and b['pin'][10:] == '0000'
+                                    and squash(b.get('mail_address_name')) == nm and first3(b.get('mail_address_full')) == ml][:20]
+                            if twin:
+                                cls = {}
+                                for c in soda(COOK, 'pabr-t5kh', 'pin in (' + ','.join(f"'{b['pin']}'" for b in twin) + ')',
+                                              'pin,class,year', 'year DESC', 400):
+                                    cls.setdefault(c.get('pin'), re.sub(r'\D', '', str(c.get('class') or '')))
+                                found = [dict(pin=b['pin'], what=LAND[cls[b['pin']]], address=title(squash(b.get('prop_address_full'))) or None)
+                                         for b in twin if cls.get(b['pin']) in LAND]
+                        out['next_door'] = found
+                    except Exception as e:
+                        out['next_door_error'] = str(e)[:120]
                 else:
                     out['owner'] = None
             except Exception as e:
@@ -957,6 +1094,12 @@ def more_lines(sub):
                   'Renovation permits are not held.', 'V', 'City of Chicago'))
     elif m.get('historic_error'):
         L.append((f"Historic survey rating: lookup failed ({m['historic_error']}).", 'U', 'not checked'))
+    for p in m.get('next_door') or []:
+        L.append((f"The same tax-bill name and mailing address also get the bill for {p['what']} on this block: PIN {p['pin']}"
+                  + (f" ({p['address']})" if p.get('address') else '') + '. A listing, a contract or an auction notice that names one parcel '
+                  'number covers only that one: ask whether this parcel is in the sale.', 'V', 'Cook County parcel addresses and classes'))
+    if m.get('next_door_error'):
+        L.append((f"Side lot or garage on its own parcel number: lookup failed ({m['next_door_error']}).", 'U', 'not checked'))
     return L
 
 
@@ -1375,6 +1518,13 @@ def report(S, e, sub=None):
       + (f"creates {usd(vc)} of value ({vc / y['arv'] * 100:.0f}% of worth)" if vc > 0 else f"destroys {usd(-vc)} of value")
       + f". Kept each month after the mortgage: {usd(y['keep'])}, with "
       + (f"{usd(y['cash'])} coming back out at the refinance." if y['cash'] >= 0 else f"{usd(-y['cash'])} of cash left in the deal."))
+    st = seller_terms(S, y)
+    if st:
+        w('')
+        w(f"**On the seller terms entered** ({st['pct_later']:g}% of the price paid in year {st['years']:g}): "
+          + (f"{usd(st['cash_at_closing'])} left at closing" if st['cash_at_closing'] >= 0 else f"{usd(-st['cash_at_closing'])} of cash needed at closing")
+          + f", {usd(st['keep'])} kept each month after the loan, and {usd(st['due'])} due to the seller in year {st['years']:g}. "
+          'Details in "Seller terms" below. Estimate.')
     wa = with_all_comps(S, e)
     if wa and wa['result'] != kind:
         w('')
@@ -1573,6 +1723,9 @@ def report(S, e, sub=None):
             w(f"| Open violations (priced above) | {usd(S['viol_add'])} | {E('city permits')} |")
     tn = (f"today's tax {usd(y['hold_tax'])}/yr" if S.get('tax_now') is not None else 'taxes')
     w(f"| Holding costs ({S['hold']:g} months: {S['hm']:g}% short-term loan, {tn}, insurance, utilities) | {usd(y['holding'])} | {TG(['hm', 'hold'], E())} |")
+    if y['private_fee']:
+        w(f"| Private lender fee ({S['pts']:g}% flat on the {usd(y['buy_closing'] + y['holding'])} of buying and holding costs, the same "
+          f"whether it takes 5 months or 12) | {usd(y['private_fee'])} | {TG(['pts'], U('entered'))} |")
     w(f"| **All in** | **{usd(y['all_in'])}** | {E()} |")
     rp = load('facts.json')['DEF'].get('rehab_permits')
     if rp:
@@ -1640,10 +1793,69 @@ def report(S, e, sub=None):
     w(f"- Most we could pay and still get every dollar back at the refinance: {usd(mp) if mp > 0 else 'no price: even at $0 cash would stay in'} · {E()}")
     w(f"- 70% rule (70% of worth minus rehab): {usd(max(.7 * y['arv'] - y['rehab'], 0))} · {E()}")
     w(f"- Price at which the value created is 15% of worth (the usual miss in the worth number): "
-      f"{usd(max(y['price'] - (.15 * y['arv'] - vc) / (1 + S['close'] / 100 + S['hold'] * S['hm'] / 1200), 0))} · {E()}")
+      f"{usd(max(y['price'] - (.15 * y['arv'] - vc) / (1 + (1 + (S.get('pts') or 0) / 100) * (S['close'] / 100 + S['hold'] * S['hm'] / 1200)), 0))} · {E()}")
     if y['cash'] < 0 and y['keep'] > 0:
         w(f"- Return on the cash left in: {y['keep'] * 12 / -y['cash'] * 100:.1f}% a year · {E()}")
     w('')
+    fs = if_sold(S, y)
+    w('## If it is sold when the work is done, not kept')
+    w('| | | Basis |')
+    w('|---|---:|---|')
+    w(f"| Sale price (the worth after rehab) | {usd(fs['sale_price'])} | {arv_tag} |")
+    w(f"| Selling costs ({fs['selling_pct']:g}%: agent, transfer taxes, title, attorney) | {usd(fs['selling_costs'])} | "
+      f"{TG(['sell'], E('an allowance: set yours with --sell') if S.get('sell') == EXTRA['sell'] else U('entered'))} |")
+    w(f"| {fs['months']} more months of holding while it is listed and closed | {usd(fs['extra_holding'])} | {E()} |")
+    w(f"| All in (from Money in) | {usd(fs['all_in'])} | {E()} |")
+    w(f"| **{'Left after the sale' if fs['left'] >= 0 else 'Lost on the sale'}** | **{usd(abs(fs['left']))}** | {E()} |")
+    w('')
+    share = 'under 1%' if abs(fs['pct_of_spent']) < 1 else f"{abs(fs['pct_of_spent']):.0f}%"
+    w((f"That is {share} of everything spent, before income tax. " if fs['left'] >= 0 else f"That is a loss of {share} of everything spent. ")
+      + "It leans on the worth number more than keeping does: "
+      'a sale has to reach that price with a real buyer, and the worth number has the miss shown under "How the worth number was built".')
+    w('')
+    if st:
+        yr = f"{st['years']:g}"
+        w('## Seller terms: part now, part later')
+        w(f"The same building, bought by paying the seller {100 - st['pct_later']:g}% of the price at closing and {st['pct_later']:g}% in year {yr}"
+          + (f" with {st['rate']:g}% yearly interest" if st['rate'] else ' with no interest') + '. A loan taken at closing pays the first part. '
+          'This does not change the check result above.')
+        w('')
+        w('| | | Basis |')
+        w('|---|---:|---|')
+        w(f"| Paid to the seller at closing | {usd(st['now'])} | {TG(['carry'], U('entered'))} |")
+        w(f"| Paid to the seller in year {yr} | {usd(st['due'])} | {TG(['carry_years', 'carry'], U('entered'))} |")
+        w(f"| Loan at closing | {usd(st['loan'])} | "
+          + (U('entered') if st['loan_entered'] else E(f"{S['ltv']:g}% of the lower of price and worth, cut to what the rent carries: get a quote")) + ' |')
+        w(f"| {'Cash left at closing' if st['cash_at_closing'] >= 0 else 'Cash needed at closing'} (loan, less loan costs, the first part, "
+          f"buying costs, rehab and holding) | {usd(abs(st['cash_at_closing']))} | {E()} |")
+        share = f"{st['owed_day_one'] / y['price'] * 100:.0f}% of the price, {st['owed_day_one'] / y['arv'] * 100:.0f}% of the worth used here"
+        w(f"| Owed on day one (loan + later part) | {usd(st['owed_day_one'])} | {E(share)} |")
+        w(f"| Kept each month after the loan payment | {usd(st['keep'])} | {E()} |")
+        w(f"| Set aside each month to have the later part by year {yr} | {usd(st['set_aside'])} | {E('no interest earned on the savings')} |")
+        w(f"| Kept each month after setting that aside | {usd(st['keep_after_set_aside'])} | {E()} |")
+        w(f"| Loan balance in year {yr} | {usd(st['loan_balance_then'])} | {E()} |")
+        w(f"| Owed in year {yr} (loan balance + later part) | {usd(st['owed_then'])} | {E()} |")
+        w(f"| Worth needed in year {yr} to refinance all of it at {S['ltv']:g}% | {usd(st['worth_needed_then'])} | "
+          + E("today's worth already covers it" if not st['growth_needed'] else f"{st['growth_needed']:.1f}% a year above the worth used here") + ' |')
+        w('')
+        for f_ in st['flags']:
+            w(f'- **{f_}**')
+        if y['rehab'] < .05 * y['arv']:
+            w(f"- The worth used here ({usd(y['arv'])}) comes from renovated buildings nearby. With little or no rehab that only holds if this "
+              f"building is already in that condition. If it is not, pass your own as-is number with --arv. {U('condition not in any record')}")
+        cw = can_wait(sub)
+        if cw:
+            w('')
+            w('Could this seller wait for part of the price? What the records show:')
+            for t in cw:
+                w(f'- {t}')
+        w('')
+        w('Ask before relying on this:')
+        w('- Does the lender allow a second debt to the seller behind its loan, and does it count it against its limits?')
+        w(f"- How is the later part secured: a recorded second mortgage, or a note only? What can the seller do if it is not paid in year {yr}?")
+        w(f"- What pays the later part in year {yr}: savings, a refinance or a sale?")
+        w('- An attorney writes these terms. This is arithmetic, not legal advice.')
+        w('')
     lines = comp_lines(e, (sub or {}).get('lat'), (sub or {}).get('lon'), sub_sf=S.get('sf'), sub_yb=(sub or {}).get('year_built')) if e else []
     if lines:
         w(f"## Sales behind the worth number · {V('Cook County Assessor sales, ' + C['meta']['window'])}")
@@ -1673,7 +1885,10 @@ def missing_basics(sub, units, sf):
          + ' and no '.join(x for x, v in (('unit count', units), ('building size', sf)) if not v) + '.',
          'What the other records show (none of them settles it):']
     if sub.get('assessor_class'):
-        L.append(f"  - Assessor class {sub['assessor_class']}" + (' (apartment building, 2 to 6 units)' if sub['assessor_class'] == '211' else ''))
+        k = re.sub(r'\D', '', str(sub['assessor_class']))
+        L.append(f"  - Assessor class {sub['assessor_class']}" + (' (apartment building, 2 to 6 units)' if k == '211' else
+                 f": {LAND[k]}, not a building. A listing, a contract or an auction notice that names only this parcel number does not "
+                 'include the building next to it' if k in LAND else ''))
     if sub.get('bldg_sf'):
         L.append(f"  - County living area: {sub['bldg_sf']:,.0f} sq ft, {sub.get('stories_county_text') or 'stories not recorded'}, "
                  f"{sub.get('beds_total') or 0:g} bedrooms, {sub.get('full_baths') or 0:g} full baths")
@@ -1828,6 +2043,8 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
     elif more.get('scofflaw') and more['scofflaw'].get('current') is None:
         S['unverified'].append(f"The building was on a City Building Code Scofflaw List ({more['scofflaw']['latest']}); whether it is on the newest "
                                'list could not be read.')
+    for p in more.get('next_door') or []:
+        S['unverified'].append(f"{p['what'].capitalize()} on its own parcel number (PIN {p['pin']}) is billed to the same name: whether it is in the sale is not in any record.")
     if hear.get('fines', 0) >= 10000:
         S['warnings'].append(f"the City imposed {usd(hear['fines'])} of hearing fines at this address ({hear['cases']} cases, latest "
                              f"{hear['latest']}). An unpaid judgment can be recorded against the building: get a title search first.")
@@ -1861,6 +2078,8 @@ def finish(a, units, sf, area, e, sub, notes=None, unverified=None):
                                          story_lean=story_lean(sub, S.get('units'), y.get('arv')) if e else None,
                                          renovated_since_sale=renovated_since_sale(sub),
                                          also_on_record=(sub or {}).get('more') or None,
+                                         if_sold=if_sold(S, y), seller_terms=seller_terms(S, y),
+                                         seller_could_wait=can_wait(sub) if S.get('carry') else None,
                                          loan_cap_if_none=cap, investor_buys=investor_buys(e), warnings=S['warnings'],
                                          unverified=S['unverified']),
                               inputs=S, result=y, worth_basis={k: strip(v) for k, v in e.items()},
@@ -2074,6 +2293,8 @@ def cmd_team(a):
     F = load('facts.json')['DEF']
 
     def public(k):
+        if k in EXTRA:
+            return {'carry': 'off', 'pts': 'off', 'carry_years': 'none: say it when carry is set', 'carry_rate': 0}.get(k, EXTRA[k])
         return F['rehab'][k[6:]] if k.startswith('rehab_') else F['start'].get(k, F.get(k))
     if a.action == 'set':
         if not a.name or a.value is None:
@@ -2089,9 +2310,11 @@ def cmd_team(a):
                 val = float(a.value.replace('$', '').replace(',', '').replace('%', ''))
             except ValueError:
                 raise SystemExit(f'"{a.value}" is not a number. Example: deal.py team set rate 7.5 --who "Arpan"')
-            if val < 0 or (a.name in ('ltv', 'vac', 'mgmt', 'mnt', 'capex', 'close', 'rc', 'cont') and val > 100):
+            if val < 0 or (a.name in ('ltv', 'vac', 'mgmt', 'mnt', 'capex', 'close', 'rc', 'cont', 'carry', 'pts', 'sell') and val > 100):
                 raise SystemExit(f'{val:g} cannot be right for {a.name} ({TEAM_KEYS[a.name]}).')
-            if 0 < val < 1 and a.name in ('ltv', 'vac', 'mgmt', 'rate', 'hm'):
+            if a.name == 'carry_years' and not 0 < val <= 40:
+                raise SystemExit(f'{val:g} cannot be right for carry_years (years until the later part is due, 1 to 40).')
+            if 0 < val < 1 and a.name in ('ltv', 'vac', 'mgmt', 'rate', 'hm', 'carry', 'pts'):
                 raise SystemExit(f'{a.name} is a percent: write {val * 100:g}, not {val:g}.')
         nums[a.name] = dict(value=val, who=a.who or '', when=dt.date.today().isoformat(), note=a.note or '')
         d['_how'] = ('Numbers the team gave. Each replaces the public default in every run and the report names who gave it. '
@@ -2186,7 +2409,13 @@ def main(argv=None):
                      ('tax_now', "today's yearly tax bill, if you looked it up (default: figured from the assessed value)"), ('gal', 'water gallons per unit per month'),
                      ('other', 'common electric and other $ per month'), ('ltv', 'refinance loan % of worth'),
                      ('rate', 'refinance rate %'), ('term', 'loan years'), ('rc', 'refinance costs % of loan'),
-                     ('dmin', 'lender minimum coverage ratio')):
+                     ('dmin', 'lender minimum coverage ratio'),
+                     ('carry', 'seller terms: %% of the price the seller is paid later'.replace('%%', '%')),
+                     ('carry_years', 'seller terms: years until the later part is due'),
+                     ('carry_rate', 'seller terms: yearly interest % on the later part (default 0)'),
+                     ('loan', 'seller terms: the loan taken at closing, in dollars (default: sized like the refinance)'),
+                     ('pts', 'private lender fee: flat % of the money lent for buying and holding costs'),
+                     ('sell', 'selling costs % of the sale price, for the sell-it view (default 7)')):
             p.add_argument('--' + k.replace('_', '-'), dest=k, type=float, help=h.replace('%', '%%'))
         p.add_argument('--drop-comps', dest='drop_comps',
                        help='leave sales out of the worth number: "newer" (renovated resales built in the last 30 years), '

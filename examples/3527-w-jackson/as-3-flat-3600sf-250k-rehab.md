@@ -126,6 +126,17 @@ Property tax, two steps. Today's bill is about $4,984 a year (assessed value $24
 - Price at which the value created is 15% of worth (the usual miss in the worth number): $232,771 · Estimate
 - Return on the cash left in: 5.3% a year · Estimate
 
+## If it is sold when the work is done, not kept
+| | | Basis |
+|---|---:|---|
+| Sale price (the worth after rehab) | $629,000 | Estimate (county sales, method below) |
+| Selling costs (7%: agent, transfer taxes, title, attorney) | $44,030 | Estimate (an allowance: set yours with --sell) |
+| 2 more months of holding while it is listed and closed | $10,597 | Estimate |
+| All in (from Money in) | $575,788 | Estimate |
+| **Lost on the sale** | **$1,415** | Estimate |
+
+That is a loss of under 1% of everything spent. It leans on the worth number more than keeping does: a sale has to reach that price with a real buyer, and the worth number has the miss shown under "How the worth number was built".
+
 ## Sales behind the worth number · Verified (Cook County Assessor sales, Dec 1 2024 to Oct 28 2026)
 Renovated and resold nearby (same unit count):
   - 3628 W Lexington St (0.36 mi): bought 2024-05 for $234,000 = $63/sq ft (regular sale), resold 2025-10 for $560,000, 3,694 sq ft, built 2004 (NEWER BUILDING: not a rehab of an old one, weigh it less)

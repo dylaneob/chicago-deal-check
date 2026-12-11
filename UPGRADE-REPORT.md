@@ -199,7 +199,7 @@ After the first pass the tool was used the way it will really be used: on a list
 | Story-count note | Prints beside the worth number when the county's story count puts the building in a group the method leans on | `scripts/studies.py stories`: 2 units under 2 stories ran 8.0% high on 19 flips; 3 units at 3 stories or more ran 13.8% low on 28; 2 units at 2 stories 2.4% low on 325. Too few to correct by, so the number is not changed |
 | Already-renovated warning | When city permits show interior work since the last sale, says the asking price is then the evidence of worth | Found on the screen's top row (6835 S Champlain: renovated in 2020, unsold after 71 days and a $35,000 cut). Fires on 2 of the 11 saved buildings, both correctly; not on the homework building (its 2024 permit is a porch) |
 | Rehab for scale | One line under the rehab row: where this rehab sits among real permits | `scripts/studies.py rehab`: 786 city permits since 2025 for interior renovation of a 2 or 3 unit building, middle reported cost $125,000, middle half $80,000 to $200,000. Owner-reported, so a yardstick, not a price |
-| Four more records in every lookup | Who the tax bill goes to (the kind of owner, never a person's name), City hearing cases and fines, the scofflaw list, the historic survey rating. Found by reading the two portals' own catalogs after a search of public skills and GitHub turned up nothing worth installing (`CONNECT.md`). No number changes | `tests/more_records.py`: 72 checks pass. A fine is counted once per case: the city's file repeats it on every violation row, which on 6913 S Wabash turns $17,700 into $133,300. Run on the 16 listings that got the full check on Dec 10, 2026 (`examples/extra-credit/also-on-record.json`, read Dec 11): the tax bill goes to 3 a company, 4 a bank or loan servicer, 9 a person (4 of them at the building). 7 of the 16 have City hearing fines on record, $38,400 in all; the largest is $17,700 at 6913 S Wabash Ave (3 cases, latest 2019). 0 are rated in the historic survey and 0 are on the scofflaw list. |
+| Four more records in every lookup | Who the tax bill goes to (the kind of owner, never a person's name), City hearing cases and fines, the scofflaw list, the historic survey rating. Found by reading the two portals' own catalogs after a search of public skills and GitHub turned up nothing worth installing (`CONNECT.md`). No number changes | `tests/more_records.py`: 78 checks pass. A fine is counted once per case: the city's file repeats it on every violation row, which on 6913 S Wabash turns $17,700 into $133,300. Run on the 16 listings that got the full check on Dec 10, 2026 (`examples/extra-credit/also-on-record.json`, read Dec 11): the tax bill goes to 3 a company, 4 a bank or loan servicer, 9 a person (4 of them at the building). 7 of the 16 have City hearing fines on record, $38,400 in all; the largest is $17,700 at 6913 S Wabash Ave (3 cases, latest 2019). 0 are rated in the historic survey and 0 are on the scofflaw list. |
 | Teaching mode, mock review, after-meeting notes | `references/teach.md`, `MEETING-NOTES.md`, SKILL.md steps 8 and 9 | 5 teaching cases: 1 of 5 on the first run (the reply restated the check result for three sentences before answering), 5 of 5 after the reply-shape rules |
 
 ## 6. Extra credit: is there a better building than the homework one?
@@ -236,7 +236,7 @@ A separate checker went through `references/method.md` and `references/sources.m
 - **The story-count lean rests on 19 and 28 buildings**, and they are the same flips the backtest uses. It is printed as a caution, not applied.
 - **No building was walked and no contractor priced one.** Every rehab figure for the extra-credit buildings is cost per square foot.
 - **Listings were read on Dec 10, 2026** from one site. Prices and status change daily.
-- **Nothing was pushed.** All of this is on the local branch `fable-upgrade`; the public repo, its release and the public calculator page still show the old version.
+- **Sections 1 to 9 were pushed on Dec 11, 2026**: the public repo, its release ZIP and the public calculator page hold that version. Section 10 was added after that push.
 
 ## 9. What changed, by file
 
@@ -255,4 +255,25 @@ A separate checker went through `references/method.md` and `references/sources.m
 | `HOMEWORK.md`, `README.md`, `CONNECT.md` | Updated numbers; how to learn it; what to do after each meeting; what to connect Claude to |
 | `scripts/deal.py`, `tests/more_records.py`, `examples/extra-credit/also-on-record.json` | Four more records in every lookup (`more_records`, `more_lines`, `owner_kind`), their offline test, and the records for the 16 screened listings |
 | `docs/index.html` | Rebuilt from the same numbers; `tests/page_matches_cli.py` checks it against the tool |
+
+## 10. Added later on Dec 11, 2026: other ways to do the same deal
+
+Notes from the team showed that buy, renovate, rent and refinance is one of several ways it does a deal. The tool only knew that one. Four things were added. None changes the check result, the worth number or its tested accuracy (still 11.2% typical miss).
+
+| Added | What it does | How it was checked |
+|---|---|---|
+| Seller terms (`--carry PCT --carry-years N`) | The seller is paid part of the price at closing and the rest years later. Shows cash left or needed at closing, what is kept each month after the loan, what is owed when the later part is due, and the worth it would take to refinance it. Lists what the record says about whether the seller could wait. | `tests/terms.py`: 49 checks against sums done by hand, including a month-by-month loan balance. Switching it on moves no other number. |
+| If it is sold when the work is done | In every report: worth, less 7% selling costs, less 2 more months of holding, less all in. On the homework building's main case it is a loss of $1,415, against $633 a month if kept. | Same test file. The 7% is an allowance, not a measurement. |
+| A private lender's flat fee (`--pts N`) | Adds N% of the buying and holding costs to all in, the same at 5 months or 12. Off unless typed or saved as a team number. | Same test file: all in rises by exactly the fee, and the "most we could pay" price still returns every dollar. |
+| A side lot or garage on its own parcel number | Printed when the same tax-bill name and mailing address also hold land or a garage on the block. A parcel number that is itself land or a garage now says so. | `tests/more_records.py` (78 checks in all). Live on Dec 11: found on 3 of 3 two-flats picked because the county shows a side-lot parcel beside them; none at 3527 W Jackson Blvd. |
+
+Also added: `references/roles.md` (what acquisitions, construction, finance, dispositions and management each ask of the numbers), the three stages of a foreclosure and a seller-terms section in `references/chicago-playbook.md`, three more teaching ideas in `references/teach.md`.
+
+What this round does not do, said plainly:
+- The seller-terms loan is a default (the lender's percent of the lower of price and worth). A real quote replaces it with `--loan`.
+- The worth number is for a renovated building. A deal with little rehab needs an as-is worth typed in; the tool warns but cannot estimate it.
+- `deal.py screen` does not rank a list by seller terms.
+- Taking over a seller's loan payments is not modelled.
+- Whether a lender allows a second debt to the seller, and how it is secured, are for the lender and an attorney.
+- The side-lot check misses a lot billed to a different name or mailing address.
 

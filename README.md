@@ -8,7 +8,7 @@ A Claude skill, a command-line tool and a web calculator that answer three quest
 2. **What is it worth after the rehab?** From recorded Cook County sales and real flips near the building.
 3. **How much do we keep each month?** After rent, vacancy, management, repairs, property tax, insurance, water and the refinance mortgage.
 
-It also shows the sales behind the worth number, a what-if table, the most you could pay and still get all your cash back at the refinance, and what the county and city have on file for the building (sale history, assessed value, zoning, permits, open code violations priced as repair jobs, who the tax bill goes to, City hearing fines, the scofflaw list and the historic rating). It checks the building's size and unit count across the county record, city permits and the city's building footprint, and tags every line Verified, Estimate or Unverified.
+It also shows the sales behind the worth number, a what-if table, the most you could pay and still get all your cash back at the refinance, and what the county and city have on file for the building (sale history, assessed value, zoning, permits, open code violations priced as repair jobs, who the tax bill goes to, City hearing fines, the scofflaw list and the historic rating). It checks the building's size and unit count across the county record, city permits and the city's building footprint, and tags every line Verified, Estimate or Unverified. Every report also shows what is left if the building is sold when the work is done. Add `--carry PCT --carry-years N` and it shows the deal on seller terms, where the seller is paid part of the price at closing and the rest years later. A side lot or garage that sits on its own parcel number next door is flagged.
 
 Built for people learning acquisitions on buy, rehab, rent, refinance deals. No sign-up, no API key.
 
@@ -83,6 +83,7 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 | `references/sources.md` | Every number, where it came from, and its date |
 | `references/deliverable.md` | How to present a deal to a boss or investor |
 | `references/teach.md` | How Claude teaches the ten ideas behind the numbers, and runs a mock review |
+| `references/roles.md` | What acquisitions, construction, finance, dispositions and management each ask of the numbers |
 | `MEETING-NOTES.md` | What the team has taught so far, the numbers still to get, and the buy box |
 | `examples/extra-credit/` | A screen of current listings and the strongest alternative to the homework building |
 | `docs/index.html` | The web calculator, one self-contained file |

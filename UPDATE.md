@@ -13,11 +13,11 @@ The version on GitHub was replaced on Dec 11, 2026. If your Claude has a copy fr
 
 Paste this to Claude Code:
 
-> Update the chicago-deal-check skill. It is a git clone at `~/.claude/skills/chicago-deal-check` (if it is somewhere else, find it). First copy my `MEETING-NOTES.md` and `data/team.json` (if it exists) to a safe place. Then run `git pull` in that folder. If the pull stops because I edited `MEETING-NOTES.md`, keep both: the new file from GitHub, with my own notes pasted back in under the right headings. Put `data/team.json` back. Then run `python3 tests/more_records.py` and tell me it says "all pass". Then read `SKILL.md` again and tell me in five lines what is new.
+> Update the chicago-deal-check skill. It is a git clone at `~/.claude/skills/chicago-deal-check` (if it is somewhere else, find it). First copy my `MEETING-NOTES.md` and `data/team.json` (if it exists) to a safe place. Then run `git pull` in that folder. If the pull stops because I edited `MEETING-NOTES.md`, keep both: the new file from GitHub, with my own notes pasted back in under the right headings. Put `data/team.json` back. Then run `python3 tests/more_records.py` and `python3 tests/terms.py` and tell me both say "all pass". Then read `SKILL.md` again and tell me in five lines what is new.
 
 ## How to tell which version you have
 
-Ask Claude: "Does the chicago-deal-check skill folder have a file called `UPDATE.md`?" If yes, it is the new one. A new live report also has a line under "The building" about who the tax bill goes to.
+Ask Claude: "Does the chicago-deal-check skill folder have a file called `UPDATE.md`?" If yes, it is the new one. A new live report also has a line under "The building" about who the tax bill goes to. The newest copy (later on Dec 11, 2026) also has a section called "If it is sold when the work is done, not kept" in every report, and a file `references/roles.md`.
 
 ## What is new, in plain words
 
@@ -27,6 +27,9 @@ Ask Claude: "Does the chicago-deal-check skill folder have a file called `UPDATE
 - **Who is selling and what is on record:** who the tax bill goes to (a person, a company, a bank), City hearing fines, the scofflaw list, the historic rating.
 - **Save what the team teaches you.** When the team gives you their own number (a rehab cost per square foot, a loan term, a vacancy rate), tell Claude and it saves it with `deal.py team set`. Every later check uses it and says where it came from. Notes go in `MEETING-NOTES.md`.
 - **Learn it, don't just run it.** Say "teach me this deal" or "quiz me before my review" and Claude walks you through it and plays the reviewer (`HOMEWORK.md`, `references/teach.md`). There is an extra-credit write-up in `examples/extra-credit/`.
+- **Other ways to do the same deal** (added later on Dec 11, 2026). Every report now shows what is left if the building is sold when the work is done. Add `--carry PCT --carry-years N` and it shows the deal on seller terms, where the seller is paid part of the price at closing and the rest years later: cash at closing, what is kept each month, what is owed when the later part comes due. `--pts N` adds a private lender's flat fee. All three can be saved as team numbers.
+- **A side lot or garage on its own parcel number** is now flagged, because a listing or an auction notice that names one parcel number covers only that one.
+- **Which job is asking.** `references/roles.md` says what acquisitions, construction, finance, dispositions and management each ask of the numbers.
 - **What to connect Claude to** is in `CONNECT.md`.
 
 The numbers for 3527 W Jackson changed with the upgrade. Use the ones in `examples/3527-w-jackson/README.md`, not the ones from the first version.

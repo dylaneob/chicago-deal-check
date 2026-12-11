@@ -174,6 +174,14 @@ What silence means: in a full live report, no scofflaw line or no historic line 
 
 Limits: the owner kind is a pattern match on a name, so a person whose name looks like a company's word can be misread; the mailing file can still show the last owner; a building with no hearing cases can still have a Circuit Court case; a company named after a person ("JOHN SMITH LLC") prints, because it is the company's name; the county cuts mailing names at 22 letters.
 
+## 1e. A side lot or a garage on its own parcel number
+
+A building and its side lot or garage can sit on two parcel numbers (PINs). A listing, a contract or an auction notice that names one covers only that one. After the tax-bill lookup the tool reads every parcel on the same block (the first 7 digits of the PIN) from the county's parcel address file, keeps those billed to the same name at the same mailing address, and looks up their class. It prints a line only when the class is land or a garage (100 vacant land, 190 minor improvement on vacant land, 200 residential land, 201 garage, 241 vacant land held with the house next door). Another apartment building owned by the same person on the block is not listed, and neither is a condo unit. The name is compared and never kept or printed.
+
+Measured Dec 11, 2026: it found the side lot on 3 of 3 two-flats picked because the county shows a class 241 parcel beside them (1840 N Mobile Ave, 5604 W Wabansia Ave, 5304 W Bloomingdale Ave), and nothing at 3527 W Jackson Blvd. Limits: it misses a lot billed to a different name or mailing address (a spouse, an LLC), and a lot on the next block. No line means none was found on these terms, not that there is none. A failed lookup prints "lookup failed". Reports built from a lookup saved before Dec 11, 2026 do not have this check and print nothing.
+
+When the PIN typed in is itself land or a garage, the tool stops and says so: "Assessor class 241: vacant land held with the house next door, not a building".
+
 ## 2. Kept each month
 
 All inputs have defaults in `data/facts.json`, each with its source in `references/sources.md`.
@@ -218,6 +226,27 @@ All inputs have defaults in `data/facts.json`, each with its source in `referenc
 - The 70% rule is the common flipper screen: 70% of worth after rehab minus the rehab.
 - Price at which value created is 15% of worth.
 - Return on the cash left in = yearly kept ÷ cash left in.
+
+## 2a-1. Three more ways to read the same deal
+
+None of these changes the check result. Each is the same building and the same costs, paid for or ended another way.
+
+**If it is sold when the work is done.** Left after the sale = worth after rehab, less selling costs, less all in, less 2 more months of holding (the monthly holding cost from "Money in", for the time it is listed and closed). Selling costs default to 7% of the sale price (`--sell N` or `deal.py team set sell N`): an allowance for about 5% agent commission, which is negotiable, 0.45% in seller transfer taxes (Illinois $0.50, Cook County $0.25 and the seller's $1.50 part of Chicago's tax, each per $500 of price), and the rest title and attorney. It is before income tax. It leans on the worth number more than keeping does, and the worth number's tested miss is 11.2%.
+
+**Seller terms** (`--carry PCT --carry-years N`, optional `--carry-rate N` and `--loan N`). The seller is paid part of the price at closing and the rest N years later.
+- Paid at closing = price × (100 − PCT)%. Paid later = price × PCT%, grown at the yearly rate if there is one (compounded once a year).
+- Loan at closing: the dollars typed with `--loan`. Without it, the lender's percent (`--ltv`) of the lower of the price and the worth, and never more than the loan the rent carries. It is a default, not a quote.
+- Cash left at closing = loan, less loan costs (`--rc`), less everything in "All in" except the part paid later. Below zero it is cash needed.
+- Kept each month = income after costs, less the payment on that loan at `--rate` over `--term` years.
+- Set aside each month = the later part ÷ the months until it is due, with no interest earned on the savings.
+- Owed when it is due = what is left on the loan after N years of payments, plus the later part. Worth needed to refinance all of it = that ÷ the lender's percent.
+- Example with no other costs: price $200,000 with 40% later. $120,000 is paid at closing and $80,000 in year 5. With a $130,000 loan, $10,000 is left before costs, and $210,000 is owed on day one, 105% of the price.
+
+Flags print when cash is needed at closing, the rent does not cover the loan, the rent covers the loan but not the savings, more is owed on day one than the worth, or the lender's income test fails at that loan size. When the rehab is under 5% of the worth, a line says the worth number assumes a renovated building. "Could this seller wait" reads the record: who the tax bill goes to, and the years since the last recorded sale (under 7 is called recent). What the seller still owes is not in open data. Whether a lender allows a second debt to the seller, and how that debt is secured, are legal questions the tool only lists.
+
+**A private lender's flat fee** (`--pts N`). The tool already charges the short-term rate (`--hm`) on the price and the rehab for the months held. `--pts` adds N% of the buying and holding costs, the part that loan does not cover, as a fee that is the same at 5 months or 12. It goes into all in, so it changes value created and the cash at the refinance. Off unless typed or saved as a team number.
+
+Tested in `tests/terms.py` against sums done by hand.
 
 ## 2b. Leaving comps out (`--drop-comps`)
 

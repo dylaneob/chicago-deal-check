@@ -31,7 +31,7 @@ Compare the sources side by side and say out loud where they disagree:
 | Stories | county record, permit text (`size.permit_stories`), city footprint file, listing photos or Street View |
 | Size | county living area, and footprint x stories x the usual living-area share (`size.rows`) |
 | Condition | open violations with inspector comments (`city.violations_open_list`), permits with reported cost (`city.permits`) |
-| Seller and legal trouble | who the tax bill goes to (`more.owner`: a person, a company, a lender, a trust, an estate), City hearing cases and fines (`more.hearings`), the scofflaw list (`more.scofflaw`), the historic survey rating (`more.historic`) |
+| Seller and legal trouble | who the tax bill goes to (`more.owner`: a person, a company, a lender, a trust, an estate), City hearing cases and fines (`more.hearings`), the scofflaw list (`more.scofflaw`), the historic survey rating (`more.historic`). A line about **a second parcel number** means the same tax-bill name also holds a side lot or garage next door: ask whether it is in the sale |
 
 Then decide, and say which source you used and why:
 - If two sources agree against the county (for example the listing and a city permit both say 3 stories), use them: pass `--units N --sf N`. The size stays **Unverified** until someone counts floors or measures.
@@ -51,7 +51,7 @@ No internet (for example a chat sandbox)? Use the offline form with facts from t
 ```bash
 python3 scripts/deal.py run --zip 60624 --units 2 --sf 2450 --price 140000
 ```
-`python3 scripts/deal.py check -h` lists every input. Add `--json` for raw numbers (`check.result`, `check.value_created`, `check.worth_needed_all_cash_back`, `check.break_even_loan`, `check.comp_quality`, `check.story_lean`, `check.renovated_since_sale`, `check.also_on_record`, `check.investor_buys`, `check.unverified`). If the report prints a **Story count** line, say it when you give the worth number: the method has leaned that way on buildings recorded with this story count.
+`python3 scripts/deal.py check -h` lists every input. Add `--json` for raw numbers (`check.result`, `check.value_created`, `check.worth_needed_all_cash_back`, `check.break_even_loan`, `check.comp_quality`, `check.story_lean`, `check.renovated_since_sale`, `check.also_on_record`, `check.if_sold`, `check.seller_terms`, `check.seller_could_wait`, `check.investor_buys`, `check.unverified`). If the report prints a **Story count** line, say it when you give the worth number: the method has leaned that way on buildings recorded with this story count.
 
 ### 3. Fix the inputs before trusting the output
 The first run uses defaults. Change the ones that matter, then run again:
@@ -66,6 +66,10 @@ The first run uses defaults. Change the ones that matter, then run again:
 - **Refinance.** `--ltv`, `--rate`, `--dmin` from the user's lender. `--arv N` if they have their own worth number.
 - **Comps.** `--drop-comps newer` leaves out renovated resales built in the last 30 years; `--drop-comps "3628 W Lexington"` leaves out one sale (an address, part of one, or a PIN; several with commas). The report shows the worth number both ways and warns when fewer than 3 renovated resales are left. Use it when there is a reason in the records (a newer building, a very different size, not a rehab), never to move the number where someone wants it.
 - **The team's own numbers.** `python3 scripts/deal.py team` shows numbers the user's team gave earlier (rehab cost per sq ft, loan terms, vacancy and so on). They replace the public defaults in every run and the report tags them `Estimate (team number: who, date)`. Save one with `team set NAME VALUE --who "..."`; a flag typed on the command line still wins for that run.
+- **Seller terms (part of the price now, part later).** When the user says the seller will carry part, owner or seller financing, "half now, half later", a note or a balloon to the seller: add `--carry PCT --carry-years N` (`--carry-rate N` if the later part earns interest, `--loan N` for the loan taken at closing). The report adds a "Seller terms" section and one sentence under the check result. Lead with three numbers: cash left or needed at closing, kept each month after the loan, and what is due to the seller and when. Then the flags, then the three questions it prints (does the lender allow it, how is the later part secured, what pays it when due). It never changes the check result. With little or no rehab, say that the worth number assumes a renovated building and ask for an as-is number (`--arv`). The "Could this seller wait" lines read the record (who the tax bill goes to, years owned); what the seller still owes is not in open data. An attorney writes these terms: give the arithmetic, not legal advice.
+- **Sell or keep.** Every report has "If it is sold when the work is done, not kept": worth, less selling costs (`--sell`, default 7%), less 2 more months of holding, less all in. Use it when the user says flip, sell, resale or dispositions, and say that it leans on the worth number more than keeping does.
+- **What the short-term money costs.** `--hm` is the yearly rate on the loan that covers the price and the rehab. If the team's private lenders charge a flat fee whatever the months, add `--pts N`: that percent of the buying and holding costs goes into all in.
+- **Which seat is asking.** Acquisitions, construction, finance, dispositions and management each push on different lines. `references/roles.md` says which.
 
 ### 4. Read the result like an underwriter
 - **Value created.** Is it bigger than the usual miss in the worth number (about 15% of worth)? If not, the deal is thin no matter what the monthly cash says.
@@ -149,6 +153,7 @@ When the user comes back with notes from their boss or team, follow "After a mee
 - `references/sources.md`: every number, where it came from, and its date.
 - `references/deliverable.md`: how to lay out the answer for a boss or investor.
 - `references/teach.md`: how to teach the ten ideas behind the numbers, the mock review, and what to do with meeting notes.
+- `references/roles.md`: the seats in an investing company (acquisitions, construction, finance, dispositions, management), what each is asked, and which part of the report answers it. Read when the user changes jobs or presents to another team.
 - `MEETING-NOTES.md`: what the team has said so far, the numbers still to get, the buy box, and a log per meeting.
 - `data/team.json`: the team's numbers, written by `deal.py team set` (absent until the first one is saved).
 - `CONNECT.md`: free, safe things to connect Claude to that close the "Unverified" gaps (listing photos, tax bills, liens).

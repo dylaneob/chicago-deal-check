@@ -79,6 +79,26 @@ Numbers are the homework building, 3527 W Jackson Blvd, as a 3-unit at the $270,
 - **Here:** investors who made the nearby comps paid a middle price of about $227,600 for their buildings (range $110,000 to $250,000). This one is listed at $270,000. All cash comes back at about $139,000.
 - **Arpan may ask:** "Would you buy it?" **Say:** "Not at $270,000. It starts to work near the price the other investors paid, and only if the unit count is legal and the rehab comes in at budget."
 
+## After the ten: two other ways to pay, and the other way out
+Teach these only after the ten, and only when the team uses them. Same format.
+
+### 11. Seller terms: part now, part later
+- **Plain:** the seller agrees to wait for part of the price. The buyer borrows less cash up front and owes the seller the rest in a set number of years.
+- **Show:** run the check with `--carry PCT --carry-years N` and read three lines of "Seller terms": cash left at closing, kept each month after the loan, and what is owed when the later part is due.
+- **The catch:** two debts sit on one building. Add them up against the price and against the worth ("Owed on day one"). Then ask what pays the seller when the time comes: savings from the rent, a refinance, or a sale.
+- **Ask them:** "The seller is owed the later part in year N. Where does that money come from, and what has to be true about the building by then?"
+- **Not known:** whether the lender allows it and how the seller's part is secured. Those are for the lender and an attorney.
+
+### 12. Keep it or sell it
+- **Plain:** the same finished building can be rented or sold. Selling turns the value created into cash once, minus the cost of selling. Keeping it turns it into a monthly amount and a loan.
+- **Show:** "If it is sold when the work is done, not kept" next to "Each month, once rented".
+- **Ask them:** "Which answer depends more on the worth number being right?" (Selling. A sale has to reach that price with a real buyer.)
+
+### 13. What the money costs
+- **Plain:** borrowed money for the purchase and the rehab is paid for by the month, by a flat fee, or both. A flat fee costs the same whether the job takes 5 months or 12, so it rewards finishing fast and does not punish running late.
+- **Show:** "Holding costs" in "Money in" (a yearly rate times the months), and the "Private lender fee" row when `--pts` is set.
+- **Ask them:** "The job runs 4 months late. Which of the two costs grows?"
+
 ## The building-specific lesson on this homework
 The county records this building as **2 units and 2,462 sq ft**. The listing and a 2024 city permit describe 3 floors plus a basement. As a 2-flat at the county's size the check says it loses money every month and creates about $31,200 (6%). Everything above assumes 3 legal units. That is the first thing to verify (zoning certificate or the city's records), and the best single point to raise in the review.
 

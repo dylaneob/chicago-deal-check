@@ -75,6 +75,18 @@ Big-ticket items. Permit figures are 2026 Express permits, all building types, o
 - Intercounty Judicial Sales: its site shows no bidding terms. A 2023 notice in search results said 10% down, balance in 24 hours, no refunds, no inspection. NOT VERIFIED on an opened page.
 - Bank-owned (REO): inspection allowed, still sold as-is, special warranty deed (the bank warrants only its own ownership period), normal title search and closing, slower negotiation. [S26]
 
+### The three stages, and where a buyer can step in
+How working investors describe it. The legal rules are the sourced bullets above; this is the order of events, not legal advice.
+
+1. **Before the auction.** People say "in foreclosure". It is really before foreclosure. After missed payments the lender files its lawsuit and records a notice against the building (a lis pendens). That filing is public, so it is when investors first hear of it and the owner starts getting letters, calls and knocks. Until the auction the owner can catch up, agree new terms with the lender, or sell. If more is owed than the building is worth, a sale needs the lender to accept less (a short sale), which is slow because the lender has to be shown both the value and that the owner cannot pay the gap. A buyer deals with the owner here. It costs the least to try, and it is the only stage where the building can be seen inside and bought with normal title work.
+2. **The auction.** The lender opens the bidding at about what it is owed and others bid up from there. It is cash, fast, usually with no look inside, and the buyer takes the title as it is. Two things a public record can catch first. One: look up the parcel number in the notice. A parcel can be a garage, a side lot or a condo parking space, and the building can sit on a second parcel that is not in the notice (the lookup prints both: see `references/method.md` section 1e). Two: other debts and liens, which a title company's search finds before the sale. Go to one auction and only watch before bidding at any.
+3. **After the auction.** If nobody outbids the lender, the lender owns it (bank-owned, REO) and sells through an agent, an online auction or its own offer system. It is slower and as-is, but it can be inspected and the title work is normal.
+
+Guessing the opening bid before it is published: the mortgage's date and amount are public (Clerk recordings). Work out what is left on a 30-year loan from that date at a rate typical for that year, then add the missed payments, often about a year of them, and costs. It is a guess. The lender's real number is in the notice of sale.
+
+### Seller terms: part of the price now, part later
+A seller who owns a building free and clear, or nearly, can agree to be paid part of the price at closing and the rest years later, with or without interest. The buyer then needs less cash, or none, and owes two debts: the loan taken at closing and the later part to the seller. `deal.py check ... --carry PCT --carry-years N` shows the cash at closing, what is kept each month, what is owed when the later part comes due and the worth it would take to refinance it. The record shows who could say yes: a person, a trust or an estate that has owned a long time, not a lender and rarely an investor. Three things are outside any record and decide whether it is sound: whether the first lender allows a second debt behind its loan, how the later part is secured, and what pays it when it is due. An attorney writes the terms.
+
 ## 5. Section 8 with CHA (owner side)
 
 - Steps: briefing, market the unit, Request for Tenancy Approval (RTA) packet, owner screening, rent offer, inspection, lease and HAP contract, payment. [S27]

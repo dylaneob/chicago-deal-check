@@ -34,8 +34,13 @@ python3 scripts/deal.py team clear rate # go back to the public default
 | Repairs and big-ticket reserve as a share of rent | `mnt`, `capex` | 8%, 5% |
 | Rents: Section 8 voucher amounts or market | `basis` (s8 or mkt) | s8 |
 | Bedrooms per unit you plan for after rehab | `beds` | 3 |
+| Seller terms, if the team buys that way: the share of the price paid later, and in how many years | `carry`, `carry_years` | off |
+| Interest on the part paid later | `carry_rate` | 0% |
+| Private lenders: a flat fee, whatever the months? What percent? | `pts` | off |
+| Selling costs when a finished building is sold | `sell` | 7% |
 
 ## The buy box (fill in as you learn it)
+- Which deal type this is for: buy, renovate, rent and refinance; seller terms; or renovate and sell:
 - Areas he buys in:
 - Areas he avoids, and why:
 - Price range:

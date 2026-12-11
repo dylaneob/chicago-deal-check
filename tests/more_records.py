@@ -38,11 +38,18 @@ ROWS = {
 }
 NEWEST = '2026-09-01T00:00:00.000'
 def fake(base, ds, where, select=None, order=None, limit=500):
-    if isinstance(ROWS[ds], Exception):
+    if isinstance(ROWS.get(ds), Exception):
         raise ROWS[ds]
     if ds == 'crg5-4zyp' and where == 'building_list_date is not null':
         return [dict(building_list_date=NEWEST)]
+    if ds == '3723-97qp' and ' like ' in where:          # the side-lot check reads the whole block
+        if isinstance(BLOCK, Exception):
+            raise BLOCK
+        return [dict(r) for r in BLOCK]
+    if ds == 'pabr-t5kh':
+        return [dict(r) for r in CLASSES]
     return [dict(r) for r in ROWS[ds]]
+BLOCK, CLASSES = [], []
 real, deal.soda = deal.soda, fake
 
 m = deal.more_records('6913 S WABASH AVE', '20223130060000')
@@ -212,6 +219,44 @@ for key, m in rec.items():
 ok(f'the write-up table matches the saved records for all {len(rec)} listings', len(rec) == 16 and not wrong, wrong[:3])
 ok('no saved record holds a name unless it is an organization', all(deal.owner_name((m.get('owner') or {}).get('name')) == (m.get('owner') or {}).get('name')
                                                                   for m in rec.values() if (m.get('owner') or {}).get('name')))
+
+# ---- a side lot or a garage on its own parcel number
+deal.soda = fake
+ROWS['3723-97qp'] = [dict(year='2026', pin='20000000100000', prop_address_full='6913 S WABASH AVE', mail_address_name=PERSON, mail_address_full='525 ELM AVENUE',
+                          mail_address_city_name='BELLWOOD', mail_address_state='IL', mail_address_zipcode_1='60104')]
+for k in ('6br9-quuz', 'crg5-4zyp', '2u8t-236p'):
+    ROWS[k] = []
+mine = dict(mail_address_name=PERSON, mail_address_full='525 ELM AVENUE')
+BLOCK = [dict(pin='20000000100000', prop_address_full='6913 S WABASH AVE', **mine),                      # the building itself
+         dict(pin='20000000110000', prop_address_full='6915 S WABASH AVE', **mine),                      # same name: vacant lot
+         dict(pin='20000000120000', prop_address_full='6917 S WABASH AVE', **mine),                      # same name: another two-flat
+         dict(pin='20000000131001', prop_address_full='6919 S WABASH AVE', **mine),                      # same name: a condo unit
+         dict(pin='20000000140000', prop_address_full='6921 S WABASH AVE', mail_address_name='SOMEONE ELSE', mail_address_full='525 ELM AVENUE'),
+         dict(pin='20000000150000', prop_address_full='6923 S WABASH AVE', mail_address_name=PERSON, mail_address_full='9 OTHER ST')]
+CLASSES = [dict(pin='20000000110000', **{'class': '241'}, year='2026'), dict(pin='20000000120000', **{'class': '211'}, year='2026'),
+           dict(pin='20000000140000', **{'class': '100'}, year='2026'), dict(pin='20000000150000', **{'class': '100'}, year='2026')]
+m = deal.more_records('6913 S WABASH AVE', '20000000100000')
+nd = m.get('next_door')
+ok('side lot: only vacant land or a garage billed to the same name at the same mailing address is listed',
+   isinstance(nd, list) and [p['pin'] for p in nd] == ['20000000110000'] and nd[0]['what'].startswith('vacant land'), nd)
+said = [t for t, k, _ in deal.more_lines(dict(more=m)) if 'PIN 20000000110000' in t]
+ok('side lot: the report names the parcel, asks whether it is in the sale, and prints no name',
+   len(said) == 1 and 'ask whether this parcel is in the sale' in said[0] and '6915 S Wabash Ave' in said[0] and PERSON not in json.dumps(m)
+   and 'EXAMPLE' not in ' '.join(t for t, _, _ in deal.more_lines(dict(more=m))), said)
+whole = BLOCK
+BLOCK = [whole[0]]
+m = deal.more_records('6913 S WABASH AVE', '20000000100000')
+ok('side lot: none found prints nothing', m.get('next_door') == [] and not any('parcel number' in t for t, _, _ in deal.more_lines(dict(more=m))), m.get('next_door'))
+BLOCK = OSError('portal timed out')
+m = deal.more_records('6913 S WABASH AVE', '20000000100000')
+ok('side lot: a failed lookup is reported, and the tax-bill line still prints',
+   'next_door' not in m and bool(m.get('owner')) and any(k == 'U' and 'Side lot' in t and 'lookup failed (portal timed out)' in t
+                                                         for t, k, _ in deal.more_lines(dict(more=m))), sorted(m))
+BLOCK = [dict(pin='2000000%07d' % i, prop_address_full='1 S WABASH AVE', **mine) for i in range(1000)]
+m = deal.more_records('6913 S WABASH AVE', '20000000100000')
+ok('side lot: a row limit is reported, never silent', 'too many parcels' in (m.get('next_door_error') or ''), m.get('next_door_error'))
+ok('side lot: an old saved lookup without the key prints nothing',
+   not any('parcel number' in t for t, _, _ in deal.more_lines(dict(more=dict(owner=m['owner'])))))
 
 print('more records: all pass' if not bad else f'more records: {len(bad)} FAILED')
 sys.exit(1 if bad else 0)
