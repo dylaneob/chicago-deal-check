@@ -262,7 +262,7 @@ def calc(S, o=None):
     ins = S['ins']
     hold_tax = now if now is not None else P * S['tax'] / 100
     hold = S['hold'] * ((P + R) * S['hm'] / 1200 + (hold_tax + ins) / 12 + F['holdUtil'])
-    priv = (cc + hold) * (S.get('pts') or 0) / 100       # a flat fee on the private money, the same at 5 months or 12
+    priv = (cc + hold) * (S.get('pts') or 0) / 100       # a set percent of the private money, not a yearly rate. Its base holds holding costs, so it still rises with the months
     all_in = P + cc + R + hold + priv
     rr = [r * o.get('rentF', 1) for r in S['rents']]
     gm = sum(rr)
@@ -458,7 +458,7 @@ TEAM_KEYS = {
     'basis': 'rent table: s8 (Section 8 voucher) or mkt (market)', 'beds': 'bedrooms per unit when the listing does not say',
     'carry': 'seller terms: % of the price the seller is paid later (0 = no seller terms)',
     'carry_years': 'seller terms: years until the later part is due', 'carry_rate': 'seller terms: yearly interest % on the later part',
-    'pts': 'private lender fee: flat % of the money lent for buying and holding costs, whatever the months (0 = none)',
+    'pts': 'private lender fee: a set % of the buying and holding costs, not a yearly rate (0 = none)',
     'sell': 'selling costs % of the sale price, for the sell-it view',
 }
 # Inputs the web page does not have, so their defaults live here and not in data/facts.json. carry and pts are off until set.
@@ -591,6 +591,7 @@ def build_inputs(a, units, sf, area, arv, sub=None):
             v = T[k]['value']
             used[k] = team_who(T[k])
         S[k] = EXTRA[k] if v is None else v
+    S['typed'] = [k for k in EXTRA if getattr(a, k, None) is not None]
     if not S['carry']:
         used.pop('carry_years', None)
         used.pop('carry_rate', None)
@@ -754,7 +755,10 @@ def lookup(address=None, zipc=None, pin=None):
         notes.append(f"This parcel is in {title(u.get('cook_municipality_name'))}, not the City of Chicago. The sales data, "
                      'the tax rate and the city records in this tool cover Chicago only.')
     if not c:
-        notes.append('The Assessor has no residential-characteristics record for this parcel (class '
+        kind = LAND.get(re.sub(r'\D', '', str(u.get('class') or '')))
+        notes.append((f"The county classes this parcel as {kind} (class {u.get('class')}), not a building. If the building is on the "
+                      'parcel next door, run its PIN. ' if kind else '') +
+                     'The Assessor has no residential-characteristics record for this parcel (class '
                      f"{u.get('class', '?')}): it may not be a 2-6 unit residential building. Enter units and sq ft by hand.")
     elif not units:
         notes.append(f"The Assessor lists apartments as \"{c.get('char_apts')}\": check the unit count by hand.")
@@ -1724,8 +1728,8 @@ def report(S, e, sub=None):
     tn = (f"today's tax {usd(y['hold_tax'])}/yr" if S.get('tax_now') is not None else 'taxes')
     w(f"| Holding costs ({S['hold']:g} months: {S['hm']:g}% short-term loan, {tn}, insurance, utilities) | {usd(y['holding'])} | {TG(['hm', 'hold'], E())} |")
     if y['private_fee']:
-        w(f"| Private lender fee ({S['pts']:g}% flat on the {usd(y['buy_closing'] + y['holding'])} of buying and holding costs, the same "
-          f"whether it takes 5 months or 12) | {usd(y['private_fee'])} | {TG(['pts'], U('entered'))} |")
+        w(f"| Private lender fee ({S['pts']:g}% of the {usd(y['buy_closing'] + y['holding'])} of buying and holding costs: a set percent, "
+          f"not a yearly rate) | {usd(y['private_fee'])} | {TG(['pts'], U('entered'))} |")
     w(f"| **All in** | **{usd(y['all_in'])}** | {E()} |")
     rp = load('facts.json')['DEF'].get('rehab_permits')
     if rp:
@@ -1803,7 +1807,7 @@ def report(S, e, sub=None):
     w('|---|---:|---|')
     w(f"| Sale price (the worth after rehab) | {usd(fs['sale_price'])} | {arv_tag} |")
     w(f"| Selling costs ({fs['selling_pct']:g}%: agent, transfer taxes, title, attorney) | {usd(fs['selling_costs'])} | "
-      f"{TG(['sell'], E('an allowance: set yours with --sell') if S.get('sell') == EXTRA['sell'] else U('entered'))} |")
+      f"{TG(['sell'], U('entered') if 'sell' in S.get('typed', ()) else E('an allowance: set yours with --sell'))} |")
     w(f"| {fs['months']} more months of holding while it is listed and closed | {usd(fs['extra_holding'])} | {E()} |")
     w(f"| All in (from Money in) | {usd(fs['all_in'])} | {E()} |")
     w(f"| **{'Left after the sale' if fs['left'] >= 0 else 'Lost on the sale'}** | **{usd(abs(fs['left']))}** | {E()} |")
@@ -2414,7 +2418,7 @@ def main(argv=None):
                      ('carry_years', 'seller terms: years until the later part is due'),
                      ('carry_rate', 'seller terms: yearly interest % on the later part (default 0)'),
                      ('loan', 'seller terms: the loan taken at closing, in dollars (default: sized like the refinance)'),
-                     ('pts', 'private lender fee: flat % of the money lent for buying and holding costs'),
+                     ('pts', 'private lender fee: a set % of the buying and holding costs, not a yearly rate'),
                      ('sell', 'selling costs % of the sale price, for the sell-it view (default 7)')):
             p.add_argument('--' + k.replace('_', '-'), dest=k, type=float, help=h.replace('%', '%%'))
         p.add_argument('--drop-comps', dest='drop_comps',

@@ -130,7 +130,17 @@ def main():
     ok('no --pts: no fee', y['private_fee'] == 0)
     ok('--pts 20: fee = 20% of buying and holding costs', near(yp['private_fee'], fee), (yp['private_fee'], fee))
     ok('--pts 20: all in rises by exactly the fee', near(yp['all_in'], y['all_in'] + fee), (yp['all_in'], y['all_in'] + fee))
-    ok('--pts 20: the fee row is in Money in', 'Private lender fee (20% flat' in run(RUN + ['--price', '120000', '--pts', '20'])[1])
+    ok('--pts 20: the fee row is in Money in, and does not claim the fee ignores the months',
+       'Private lender fee (20% of the' in run(RUN + ['--price', '120000', '--pts', '20'])[1]
+       and '5 months or 12' not in run(RUN + ['--price', '120000', '--pts', '20'])[1])
+    f5, f12 = (js(RUN + ['--price', '120000', '--pts', '3', '--hold', h])['result'] for h in ('5', '12'))
+    ok('--pts: the fee is the same percent at 5 and 12 months, of a base that grows with the months',
+       near(f5['private_fee'], (f5['buy_closing'] + f5['holding']) * .03) and near(f12['private_fee'], (f12['buy_closing'] + f12['holding']) * .03)
+       and f12['private_fee'] > f5['private_fee'], (f5['private_fee'], f12['private_fee']))
+    r7 = run(RUN + ['--price', '120000', '--sell', '7'])[1]
+    ok('selling costs: the default is labelled an allowance, a typed 7 is labelled entered',
+       'an allowance: set yours with --sell' in ra and 'an allowance: set yours with --sell' not in r7
+       and [l for l in r7.split('\n') if l.startswith('| Selling costs (7%')][0].count('entered') == 1)
     mp = p['max_price_all_cash_back']
     z = js(RUN + ['--price', str(round(mp, 2)), '--pts', '20'])
     ok('--pts 20: at the "most we could pay" price the refinance returns every dollar', abs(z['result']['cash']) < 5, z['result']['cash'])

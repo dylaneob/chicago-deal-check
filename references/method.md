@@ -180,7 +180,7 @@ A building and its side lot or garage can sit on two parcel numbers (PINs). A li
 
 Measured Dec 11, 2026: it found the side lot on 3 of 3 two-flats picked because the county shows a class 241 parcel beside them (1840 N Mobile Ave, 5604 W Wabansia Ave, 5304 W Bloomingdale Ave), and nothing at 3527 W Jackson Blvd. Limits: it misses a lot billed to a different name or mailing address (a spouse, an LLC), and a lot on the next block. No line means none was found on these terms, not that there is none. A failed lookup prints "lookup failed". Reports built from a lookup saved before Dec 11, 2026 do not have this check and print nothing.
 
-When the PIN typed in is itself land or a garage, the tool stops and says so: "Assessor class 241: vacant land held with the house next door, not a building".
+When the PIN typed in is itself land or a garage, a note at the top of the report says the county classes it as that and not as a building. If no unit count and size are typed, the tool stops and says so: "Assessor class 241: vacant land held with the house next door, not a building".
 
 ## 2. Kept each month
 
@@ -231,7 +231,7 @@ All inputs have defaults in `data/facts.json`, each with its source in `referenc
 
 None of these changes the check result. Each is the same building and the same costs, paid for or ended another way.
 
-**If it is sold when the work is done.** Left after the sale = worth after rehab, less selling costs, less all in, less 2 more months of holding (the monthly holding cost from "Money in", for the time it is listed and closed). Selling costs default to 7% of the sale price (`--sell N` or `deal.py team set sell N`): an allowance for about 5% agent commission, which is negotiable, 0.45% in seller transfer taxes (Illinois $0.50, Cook County $0.25 and the seller's $1.50 part of Chicago's tax, each per $500 of price), and the rest title and attorney. It is before income tax. It leans on the worth number more than keeping does, and the worth number's tested miss is 11.2%.
+**If it is sold when the work is done.** Left after the sale = worth after rehab, less selling costs, less all in, less 2 more months of holding (the monthly holding cost from "Money in", for the time it is listed and closed). Selling costs default to 7% of the sale price (`--sell N` or `deal.py team set sell N`): an allowance for about 5% agent commission, which is negotiable, 0.45% in seller transfer taxes (Illinois $0.50, Cook County $0.25 and the seller's $1.50 part of Chicago's tax, each per $500 of price; read Dec 11, 2026 from 35 ILCS 200/31-10, 55 ILCS 5/5-1031 and the City of Chicago's Real Property Transfer Tax page), and the rest title and attorney. It is before income tax. It leans on the worth number more than keeping does, and the worth number's tested miss is 11.2%.
 
 **Seller terms** (`--carry PCT --carry-years N`, optional `--carry-rate N` and `--loan N`). The seller is paid part of the price at closing and the rest N years later.
 - Paid at closing = price × (100 − PCT)%. Paid later = price × PCT%, grown at the yearly rate if there is one (compounded once a year).
@@ -244,7 +244,7 @@ None of these changes the check result. Each is the same building and the same c
 
 Flags print when cash is needed at closing, the rent does not cover the loan, the rent covers the loan but not the savings, more is owed on day one than the worth, or the lender's income test fails at that loan size. When the rehab is under 5% of the worth, a line says the worth number assumes a renovated building. "Could this seller wait" reads the record: who the tax bill goes to, and the years since the last recorded sale (under 7 is called recent). What the seller still owes is not in open data. Whether a lender allows a second debt to the seller, and how that debt is secured, are legal questions the tool only lists.
 
-**A private lender's flat fee** (`--pts N`). The tool already charges the short-term rate (`--hm`) on the price and the rehab for the months held. `--pts` adds N% of the buying and holding costs, the part that loan does not cover, as a fee that is the same at 5 months or 12. It goes into all in, so it changes value created and the cash at the refinance. Off unless typed or saved as a team number.
+**A private lender's flat fee** (`--pts N`). The tool already charges the short-term rate (`--hm`) on the price and the rehab for the months held. `--pts` adds N% of the buying and holding costs, the part that loan does not cover, as a fee. The percent is set and is not a yearly rate. The dollars still move with the months, because holding costs are part of what it is charged on: at 3% the fee on one test building was $625 at 5 months and $1,311 at 12. It goes into all in, so it changes value created and the cash at the refinance. Off unless typed or saved as a team number.
 
 Tested in `tests/terms.py` against sums done by hand.
 

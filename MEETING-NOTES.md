@@ -36,7 +36,7 @@ python3 scripts/deal.py team clear rate # go back to the public default
 | Bedrooms per unit you plan for after rehab | `beds` | 3 |
 | Seller terms, if the team buys that way: the share of the price paid later, and in how many years | `carry`, `carry_years` | off |
 | Interest on the part paid later | `carry_rate` | 0% |
-| Private lenders: a flat fee, whatever the months? What percent? | `pts` | off |
+| Private lenders: a set percent and not a yearly rate? What percent, and of what amount? | `pts` | off |
 | Selling costs when a finished building is sold | `sell` | 7% |
 
 ## The buy box (fill in as you learn it)
