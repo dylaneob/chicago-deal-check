@@ -12,7 +12,7 @@ Everything here can be re-run. Python 3.9+, standard library only.
 | `team_numbers.py` | Checks that a saved team number changes the result, is named in the report, loses to a typed flag, and leaves no trace when cleared | `python3 tests/team_numbers.py` |
 | `docs_match_tool.py` | Checks that the figures quoted in `HOMEWORK.md`, `references/teach.md` and the homework write-up are the tool's figures today | `python3 tests/docs_match_tool.py` |
 | `more_records.py` | Checks the smaller records (hearing fines, scofflaw list, historic rating, who the tax bill goes to, a side lot or garage on its own parcel number): a fine counted once per case, street type matched, no person's name kept or printed, a failed lookup reported, no number changed | `python3 tests/more_records.py` |
-| `terms.py` | Checks seller terms, the sell-it view and the flat private-lender fee against sums done by hand, and that none of them changes the check result unless switched on | `python3 tests/terms.py` |
+| `terms.py` | Checks seller terms, the sell-it view and the flat private-lender fee against sums done by hand, and that none of them moves a number unless switched on | `python3 tests/terms.py` |
 | `story_note.py` | Checks the story-count note: printed only where the measured lean is 5% or more on 15+ flips, never changes the worth number | `python3 tests/story_note.py` |
 | `page_matches_cli.py` (+ `.js`) | Checks that the web calculator and `deal.py` give the same numbers on the page's starting inputs (needs Node; optional) | `python3 tests/page_matches_cli.py` |
 

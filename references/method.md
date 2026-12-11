@@ -229,7 +229,7 @@ All inputs have defaults in `data/facts.json`, each with its source in `referenc
 
 ## 2a-1. Three more ways to read the same deal
 
-None of these changes the check result. Each is the same building and the same costs, paid for or ended another way.
+The sell-it view and seller terms never change the check result: each is the same building and the same costs, ended or paid for another way. The private lender fee is off unless typed or saved, and when it is on it does change the result, because it is a real cost that goes into all in.
 
 **If it is sold when the work is done.** Left after the sale = worth after rehab, less selling costs, less all in, less 2 more months of holding (the monthly holding cost from "Money in", for the time it is listed and closed). Selling costs default to 7% of the sale price (`--sell N` or `deal.py team set sell N`): an allowance for about 5% agent commission, which is negotiable, 0.45% in seller transfer taxes (Illinois $0.50, Cook County $0.25 and the seller's $1.50 part of Chicago's tax, each per $500 of price; read Dec 11, 2026 from 35 ILCS 200/31-10, 55 ILCS 5/5-1031 and the City of Chicago's Real Property Transfer Tax page), and the rest title and attorney. It is before income tax. It leans on the worth number more than keeping does, and the worth number's tested miss is 11.2%.
 
@@ -244,7 +244,7 @@ None of these changes the check result. Each is the same building and the same c
 
 Flags print when cash is needed at closing, the rent does not cover the loan, the rent covers the loan but not the savings, more is owed on day one than the worth, or the lender's income test fails at that loan size. When the rehab is under 5% of the worth, a line says the worth number assumes a renovated building. "Could this seller wait" reads the record: who the tax bill goes to, and the years since the last recorded sale (under 7 is called recent). What the seller still owes is not in open data. Whether a lender allows a second debt to the seller, and how that debt is secured, are legal questions the tool only lists.
 
-**A private lender's flat fee** (`--pts N`). The tool already charges the short-term rate (`--hm`) on the price and the rehab for the months held. `--pts` adds N% of the buying and holding costs, the part that loan does not cover, as a fee. The percent is set and is not a yearly rate. The dollars still move with the months, because holding costs are part of what it is charged on: at 3% the fee on one test building was $625 at 5 months and $1,311 at 12. It goes into all in, so it changes value created and the cash at the refinance. Off unless typed or saved as a team number.
+**A private lender's flat fee** (`--pts N`). The tool already charges the short-term rate (`--hm`) on the price and the rehab for the months held. `--pts` adds N% of the buying and holding costs, the part that loan does not cover, as a fee. The percent is set and is not a yearly rate. The dollars still move with the months, because holding costs are part of what it is charged on: at 3% the fee was $625 at 5 months and $1,311 at 12 on a made-up case (`run --zip 60624 --units 2 --sf 2400 --price 150000 --pts 3`, with `--hold 5` and `--hold 12`). It goes into all in, so it changes value created and the cash at the refinance. Off unless typed or saved as a team number.
 
 Tested in `tests/terms.py` against sums done by hand.
 

@@ -1831,7 +1831,8 @@ def report(S, e, sub=None):
         w(f"| Loan at closing | {usd(st['loan'])} | "
           + (U('entered') if st['loan_entered'] else E(f"{S['ltv']:g}% of the lower of price and worth, cut to what the rent carries: get a quote")) + ' |')
         w(f"| {'Cash left at closing' if st['cash_at_closing'] >= 0 else 'Cash needed at closing'} (loan, less loan costs, the first part, "
-          f"buying costs, rehab and holding) | {usd(abs(st['cash_at_closing']))} | {E()} |")
+          f"buying costs, rehab{', holding and the private lender fee' if y['private_fee'] else ' and holding'}) | "
+          f"{usd(abs(st['cash_at_closing']))} | {E()} |")
         share = f"{st['owed_day_one'] / y['price'] * 100:.0f}% of the price, {st['owed_day_one'] / y['arv'] * 100:.0f}% of the worth used here"
         w(f"| Owed on day one (loan + later part) | {usd(st['owed_day_one'])} | {E(share)} |")
         w(f"| Kept each month after the loan payment | {usd(st['keep'])} | {E()} |")

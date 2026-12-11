@@ -95,7 +95,7 @@ Teach these only after the ten, and only when the team uses them. Same format.
 - **Ask them:** "Which answer depends more on the worth number being right?" (Selling. A sale has to reach that price with a real buyer.)
 
 ### 13. What the money costs
-- **Plain:** borrowed money for the purchase and the rehab is paid for by the month, by a flat fee, or both. A flat fee is a set percent of the money lent. Finishing early does not shrink the percent, and running late does not raise it.
+- **Plain:** borrowed money for the purchase and the rehab is paid for by the month, by a flat fee, or both. A flat fee is a set percent of the costs it covers (in this tool, the buying and holding costs). Finishing early does not shrink the percent, and running late does not raise it.
 - **Show:** "Holding costs" in "Money in" (a yearly rate times the months), and the "Private lender fee" row when `--pts` is set.
 - **Ask them:** "The job runs 4 months late. What happens to each cost?" (The monthly one grows with every month. The flat percent stays the same, but in this tool it is charged on the buying and holding costs, and holding costs grew, so the fee grows a little too.)
 

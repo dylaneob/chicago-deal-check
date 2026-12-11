@@ -133,6 +133,10 @@ def main():
     ok('--pts 20: the fee row is in Money in, and does not claim the fee ignores the months',
        'Private lender fee (20% of the' in run(RUN + ['--price', '120000', '--pts', '20'])[1]
        and '5 months or 12' not in run(RUN + ['--price', '120000', '--pts', '20'])[1])
+    grades = [js(RUN + ['--price', '200000', '--pts', v])['check']['result'] for v in ('0', '60')]
+    ok('--pts is a real cost: a large fee can lower the check result (the docs say so)', grades[0] != grades[1], grades)
+    both = run(RUN + ['--price', '120000', '--pts', '20', '--carry', '30', '--carry-years', '6'])[1]
+    ok('seller terms with a lender fee: the cash row names the fee', 'rehab, holding and the private lender fee)' in both)
     f5, f12 = (js(RUN + ['--price', '120000', '--pts', '3', '--hold', h])['result'] for h in ('5', '12'))
     ok('--pts: the fee is the same percent at 5 and 12 months, of a base that grows with the months',
        near(f5['private_fee'], (f5['buy_closing'] + f5['holding']) * .03) and near(f12['private_fee'], (f12['buy_closing'] + f12['holding']) * .03)
