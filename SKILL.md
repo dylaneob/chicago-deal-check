@@ -141,11 +141,29 @@ python3 scripts/taxdeeds.py                       # Chicago: companies with 2+ t
 python3 scripts/taxdeeds.py --zip 60624 --since 2025
 python3 scripts/taxdeeds.py --type 2-6            # only 2 to 6 unit buildings
 python3 scripts/taxdeeds.py --name "seem group"   # one company, property by property
+python3 scripts/taxdeeds.py --call-first --csv call-first.csv   # the operators to call first, and a file for a skip-trace upload
 ```
 It lists the companies that took Chicago property by tax deed and the ones that sold it after, with how many, how fast, at what price, and whether they still buy and sell (about 2 minutes). Read section 6 of `references/deal-sources.md` first: where each number comes from, why it is a floor, and why 2026 looks thin.
 - Open with what it is: companies that take houses through tax sales; close to half of what they take is sold again within a year. Calling them is a way to hear about houses before they are listed.
 - Give the limits it prints: a floor, recent years from the Clerk's index, 2026 thin.
+- When the user asks who to call first, for the wholesalers who sell tax-deed houses, or how to get their phone numbers: run `--call-first`. Give the rule it prints and the count, then the three steps in "Call first" in section 6 of `references/deal-sources.md`: who runs it (the Secretary of State, by hand), their phone (a skip-trace tool under the user's own account, with the CSV), and the calling rules. Say plainly that all of it can be had: the companies now, the people in about 2 hours, the phones with one paid tool.
 - Companies only. Never give a person's name or phone number and never look one up, the people behind a company included. Point to the Illinois Secretary of State's business search for who runs a company.
+
+### 7d. Wholesalers, lenders and contractors: the rest of the team's pipeline
+When the user asks for wholesalers to call, private lenders or money for deals, or contractors to bid a rehab (or what a rehab really costs):
+```bash
+python3 scripts/wholesalers.py                    # companies that bought a Chicago 2-6 flat and sold it again within 90 days (about 1 minute)
+python3 scripts/wholesalers.py --zip 60624,60644 --min 1
+python3 scripts/lenders.py                        # private lenders and funds on Chicago flips: loans, size against the price paid, where
+python3 scripts/lenders.py --kind all --name "kiavi"
+python3 scripts/contractors.py                    # general contractors on permits for flips that resold (about 1 minute)
+python3 scripts/contractors.py --trade all --zip 60621
+```
+Read section 7 of `references/deal-sources.md` first: where each list comes from and what it misses.
+- Wholesalers: only the ones who close twice show (an assigned contract never reaches title). Say it is a floor.
+- Lenders: read once from the County Clerk's recordings into `data/lenders-clerk.json`; say the date it was read. A person who lends, or lends from a retirement account, is counted and never named. Sizes are what was recorded, not the terms: ask the lender for rate and points.
+- Contractors: the amounts are what the owner declared on the permit. They run low: a floor, never a rehab budget. Say "ask the contractor what it cost", which is how the team uses this list.
+- Companies only on all three. Never give a person's name or phone number and never look one up, the people behind a company included. Point to the Illinois Secretary of State's business search for who runs a company.
 
 ### 8. When the user is learning
 If the user asks to have something explained, asks why, wants to be quizzed, or is preparing to present to a boss, read `references/teach.md` and follow it: answer first, one idea at a time, this building's numbers, have them say it back. "Quiz me" or "be Arpan" starts the mock review in that file.
@@ -177,6 +195,7 @@ When the user comes back with notes from their boss or team, follow "After a mee
 ## Files
 - `scripts/deal.py`: the tool. `check`, `lookup`, `run`, `comps`, `areas`, `screen` (rank many listings), `leads` (which owners might sell), `team` (the team's own numbers).
 - `scripts/taxdeeds.py`: who takes Chicago property by tax deed and who sells it after (`--zip`, `--type`, `--since`, `--name`); `--import-clerk` rebuilds `data/taxdeeds-clerk.json`, the Clerk's tax deeds since 2021.
+- `scripts/wholesalers.py`, `scripts/lenders.py`, `scripts/contractors.py`: who buys and resells fast, who lends on flips, who builds them (`--zip`, `--name`, `--json`); `lenders.py --import-clerk` rebuilds `data/lenders-clerk.json`.
 - `scripts/refresh_data.py`: rebuilds `data/comps.json` from Cook County open data and `data/repair_costs.json` from city permits (about 5 minutes). Run it if the sales window printed in the report is more than two months old.
 - `scripts/backtest.py`: tests the worth method on real flips: a held-out test by date, and leave-one-out.
 - `scripts/studies.py`: the measurements behind the property-tax and building-size defaults, the story-count lean, and the points on the lead list.

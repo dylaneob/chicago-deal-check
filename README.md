@@ -56,6 +56,12 @@ python3 scripts/deal.py leads --zip 60624 --top 25
 
 # the companies that take Chicago houses through tax sales and sell them on (who to call; about 2 minutes)
 python3 scripts/taxdeeds.py --zip 60624 --since 2025
+python3 scripts/taxdeeds.py --call-first --csv call-first.csv   # the ones to call first, and a file for a skip-trace tool
+
+# wholesalers, lenders and contractors on Chicago flips (who to call for deals, money and bids)
+python3 scripts/wholesalers.py --zip 60624
+python3 scripts/lenders.py
+python3 scripts/contractors.py --trade all
 
 # save a number your team gave you; every run uses it from then on and the report names who gave it
 python3 scripts/deal.py team set rehab_full 85 --who "Arpan" --note "his GC's average on 2-flats"
@@ -75,12 +81,16 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 | `SKILL.md` | Instructions Claude follows |
 | `scripts/deal.py` | The tool: `check`, `lookup`, `run`, `comps`, `areas`, `screen` (rank many listings), `leads` (which owners might sell), `team` (your team's numbers) |
 | `scripts/taxdeeds.py` | The companies that take Chicago property by tax deed and sell it on: how many, how fast, at what price, still active or not |
+| `scripts/wholesalers.py` | Companies that bought a Chicago 2-6 flat and sold it again within 90 days: how often, how fast, how much they added |
+| `scripts/lenders.py` | Who lent on Chicago flips (County Clerk recordings): private lenders and funds, banks, loan size against the price paid |
+| `scripts/contractors.py` | The contractors on City permits for flips that resold, by trade, with what the owner declared the work at |
 | `scripts/refresh_data.py` | Rebuilds the sales data from Cook County open data (about 5 minutes) |
 | `scripts/backtest.py` | Tests the worth method on real flips: held-out by date, and leave-one-out |
 | `scripts/studies.py` | The measurements behind the property-tax and building-size defaults, and how the worth number leans by story count |
 | `scripts/build_page.py` | Builds the web calculator |
 | `data/comps.json` | 6,000+ recorded sales and 500 flips of Chicago 2-4 flats |
 | `data/taxdeeds-clerk.json` | 7,388 tax deeds the County Clerk recorded from 2021 to Nov 2026 (companies and public bodies named; people never) |
+| `data/lenders-clerk.json` | The first mortgage on 470 renovated flips, read at the County Clerk Dec 12, 2026 (lenders that are organizations named; people never) |
 | `data/facts.json` | Every default (rents, rates, taxes, costs) with its source |
 | `data/repair_costs.json` | What common repair jobs cost on City of Chicago permits since 2024 |
 | `CONNECT.md` | Free, safe things to connect Claude to (Chrome, a data token) |

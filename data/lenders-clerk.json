@@ -1,0 +1,3641 @@
+{
+ "source": "crs.cookcountyclerkil.gov: each flip's parcel page, then the first MORTGAGE recorded from the purchase to the resale (or a year after the purchase)",
+ "parcels": 470,
+ "loans": [
+  {
+   "pin": "09364260650000",
+   "doc": "2505120399",
+   "rec": "2025-02-20",
+   "amount": 205000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "retirement",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "11313180020000",
+   "doc": "2531118116",
+   "rec": "2025-11-07",
+   "amount": 464050.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 114062",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "12252050140000",
+   "doc": "2419420103",
+   "rec": "2024-07-12",
+   "amount": 300000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13011000340000",
+   "doc": "2526031007",
+   "rec": "2025-09-17",
+   "amount": 348750.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "AS 312 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13082240120000",
+   "doc": "2406707276",
+   "rec": "2024-03-07",
+   "amount": 262500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "COMMERCIAL LENDER LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13091000040000",
+   "doc": "2503830152",
+   "rec": "2025-02-07",
+   "amount": 320000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13131240180000",
+   "doc": "2311513055",
+   "rec": "2023-04-25",
+   "amount": 608973.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "PROSPERITY HOME MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13161100390000",
+   "doc": "2412423074",
+   "rec": "2024-05-03",
+   "amount": 200000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "MIDLAND PORTFOLIO SERVICING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13233240230000",
+   "doc": "2426724113",
+   "rec": "2024-09-23",
+   "amount": 670000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BUDMAN BUILDING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13241250280000",
+   "doc": "2500802024",
+   "rec": "2025-01-08",
+   "amount": 300000.0,
+   "borrower": "person",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13251220020000",
+   "doc": "2500730312",
+   "rec": "2025-01-07",
+   "amount": 412000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LENDLINK FIN INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13261140050000",
+   "doc": "2606226022",
+   "rec": "2026-03-03",
+   "amount": 400500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13261160370000",
+   "doc": "2317245056",
+   "rec": "2023-06-21",
+   "amount": 437500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 53917",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13261290140000",
+   "doc": "2533618174",
+   "rec": "2025-12-02",
+   "amount": 864170.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "CV3 FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13262000140000",
+   "doc": "2519524202",
+   "rec": "2025-07-14",
+   "amount": 498750.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13264200070000",
+   "doc": "2500818132",
+   "rec": "2025-01-08",
+   "amount": 1012950.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13283210250000",
+   "doc": "2530718191",
+   "rec": "2025-11-03",
+   "amount": 315933.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "CROSSCOUNTRY MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13331030080000",
+   "doc": "2607820358",
+   "rec": "2026-03-19",
+   "amount": 264100.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "NEIGHBORHOOD LOANS INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13332250140000",
+   "doc": "2519930031",
+   "rec": "2025-07-18",
+   "amount": 247425.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "ROCKET MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13333050020000",
+   "doc": "2433120117",
+   "rec": "2024-11-26",
+   "amount": 212500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 87323",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13333120130000",
+   "doc": "2335533285",
+   "rec": "2023-12-21",
+   "amount": 301000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "C3 IMPACT FUND B LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13333130200000",
+   "doc": "2431718001",
+   "rec": "2024-11-12",
+   "amount": 377450.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "COMMERCIAL LENDER LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13334120020000",
+   "doc": "2603709011",
+   "rec": "2026-02-06",
+   "amount": 235000.0,
+   "borrower": "person",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "FIFTH THIRD BK NATL ASSN",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13344040090000",
+   "doc": "2425318002",
+   "rec": "2024-09-09",
+   "amount": 322000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "CV3 FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13344130240000",
+   "doc": "2329133131",
+   "rec": "2023-10-18",
+   "amount": 273600.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13352110280000",
+   "doc": "2508318083",
+   "rec": "2025-03-24",
+   "amount": 1214850.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 7 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13352220150000",
+   "doc": "2610623088",
+   "rec": "2026-04-16",
+   "amount": 600000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13354080290000",
+   "doc": "2403306356",
+   "rec": "2024-02-02",
+   "amount": 235000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13361130350000",
+   "doc": "2507918166",
+   "rec": "2025-03-20",
+   "amount": 697500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13362330030000",
+   "doc": "2505018169",
+   "rec": "2025-02-19",
+   "amount": 940000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "TOWER REAL ESTATE FUND I LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13363140290000",
+   "doc": "2430218060",
+   "rec": "2024-10-28",
+   "amount": 387000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "NEW AMER FUNDING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "13364320020000",
+   "doc": "2429916020",
+   "rec": "2024-10-25",
+   "amount": 731500.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOANDEPOTCOM LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14053170280000",
+   "doc": "2517810050",
+   "rec": "2025-06-27",
+   "amount": 675000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 105575",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14072150090000",
+   "doc": "2530419062",
+   "rec": "2025-10-31",
+   "amount": 757500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14074140060000",
+   "doc": "2410820181",
+   "rec": "2024-04-17",
+   "amount": 448000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "C & R MTG CORPORATION",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14083080310000",
+   "doc": "2511810001",
+   "rec": "2025-04-28",
+   "amount": 1045000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14184140010000",
+   "doc": "2407302193",
+   "rec": "2024-03-13",
+   "amount": 1196240.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "AS 312 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14193120360000",
+   "doc": "2517830124",
+   "rec": "2025-06-27",
+   "amount": 1183500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14201180320000",
+   "doc": "2504220020",
+   "rec": "2025-02-11",
+   "amount": 520000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14203120350000",
+   "doc": "2514330055",
+   "rec": "2025-05-23",
+   "amount": 862500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14203170050000",
+   "doc": "2505630268",
+   "rec": "2025-02-25",
+   "amount": 705000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14311010340000",
+   "doc": "2421424259",
+   "rec": "2024-08-01",
+   "amount": 716250.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "NEW AMER FUNDING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14311050100000",
+   "doc": "2436523132",
+   "rec": "2024-12-30",
+   "amount": 1381250.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14314030070000",
+   "doc": "2423902110",
+   "rec": "2024-08-26",
+   "amount": 712719.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "AMERICAN HERITAGE LENDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14322160330000",
+   "doc": "2502321020",
+   "rec": "2025-01-23",
+   "amount": 1502210.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14324070580000",
+   "doc": "2510607021",
+   "rec": "2025-04-16",
+   "amount": 703500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 98510",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "14324100440000",
+   "doc": "2523418036",
+   "rec": "2025-08-22",
+   "amount": 927500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "FIRST NATL BK OF BROOKFIELD",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16012050210000",
+   "doc": "2425502281",
+   "rec": "2024-09-11",
+   "amount": 594250.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 82036",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16014090040000",
+   "doc": "2503630286",
+   "rec": "2025-02-05",
+   "amount": 940000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16023090260000",
+   "doc": "2524820151",
+   "rec": "2025-09-05",
+   "amount": 322700.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16023100170000",
+   "doc": "2431222134",
+   "rec": "2024-11-07",
+   "amount": 315000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 85331",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16023260230000",
+   "doc": "2411525011",
+   "rec": "2024-04-24",
+   "amount": 280000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "FEDERAL SAV BANK",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16032140340000",
+   "doc": "2323006055",
+   "rec": "2023-08-18",
+   "amount": 234400.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "TROPHY POINT INV GRP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16032230190000",
+   "doc": "2411424374",
+   "rec": "2024-04-23",
+   "amount": 224925.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "MERCHANTS NE LLC ISAOA",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16032350090000",
+   "doc": "2405833218",
+   "rec": "2024-02-27",
+   "amount": 278951.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "NEIGHBORHOOD LOANS INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16034030630000",
+   "doc": "2332141211",
+   "rec": "2023-11-17",
+   "amount": 276250.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "LIMA ONE CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16034170110000",
+   "doc": "2507123156",
+   "rec": "2025-03-12",
+   "amount": 1000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16041140190000",
+   "doc": "2402441306",
+   "rec": "2024-01-24",
+   "amount": 204700.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 67333",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16041190300000",
+   "doc": "2428502043",
+   "rec": "2024-10-11",
+   "amount": 258875.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "ROCKET MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16041270030000",
+   "doc": "2519622073",
+   "rec": "2025-07-15",
+   "amount": 224250.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "CROSS COUNTRY MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16042210050000",
+   "doc": "2508720235",
+   "rec": "2025-03-28",
+   "amount": 175400.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16044080140000",
+   "doc": "2527920145",
+   "rec": "2025-10-06",
+   "amount": 326300.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16052130140000",
+   "doc": "2415820465",
+   "rec": "2024-06-06",
+   "amount": 266000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "NEIGHBORHOOD LOANS INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16054310030000",
+   "doc": "2613827054",
+   "rec": "2026-05-18",
+   "amount": 226400.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16091000230000",
+   "doc": "2608223040",
+   "rec": "2026-03-23",
+   "amount": 40000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16091000240000",
+   "doc": "2608223040",
+   "rec": "2026-03-23",
+   "amount": 40000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16092260040000",
+   "doc": "2431230073",
+   "rec": "2024-11-07",
+   "amount": 189000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "AMERICAN PACIFIC MTG CORP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16104130030000",
+   "doc": "2521930299",
+   "rec": "2025-08-07",
+   "amount": 209000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 108052",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16114100060000",
+   "doc": "2510027005",
+   "rec": "2025-04-10",
+   "amount": 296000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 97274",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16131100470000",
+   "doc": "2420420228",
+   "rec": "2024-07-22",
+   "amount": 364000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "OAKTREE FUNDG CORP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16131240030000",
+   "doc": "2508718145",
+   "rec": "2025-03-28",
+   "amount": 179801.11,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RESIDENTIAL CAP PARTNERS SECURED LOAN FUND V LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16132080490000",
+   "doc": "2505630159",
+   "rec": "2025-02-25",
+   "amount": 1000000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BARNETT REI FIN 2 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16143140310000",
+   "doc": "2417724230",
+   "rec": "2024-06-25",
+   "amount": 318750.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "IL LENDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16143170380000",
+   "doc": "2423310016",
+   "rec": "2024-08-20",
+   "amount": 225800.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "LENDINGONE LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16151000320000",
+   "doc": "2516802078",
+   "rec": "2025-06-17",
+   "amount": 197000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "UNITAS FUNDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16151000380000",
+   "doc": "2428120529",
+   "rec": "2024-10-07",
+   "amount": 283500.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "AMERICAN PACIFIC MTG CORPORATION",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16151010230000",
+   "doc": "2519811007",
+   "rec": "2025-07-17",
+   "amount": 248650.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 103107",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16151120170000",
+   "doc": "2415530005",
+   "rec": "2024-06-03",
+   "amount": 314750.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "COMMERCIAL LENDER LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16152040320000",
+   "doc": "2527223158",
+   "rec": "2025-09-29",
+   "amount": 1000000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BARNETT REI FIN 2 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16152080170000",
+   "doc": "2520623003",
+   "rec": "2025-07-25",
+   "amount": 262500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 105244",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16152170070000",
+   "doc": "2403333284",
+   "rec": "2024-02-02",
+   "amount": 252000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "COMMERCIAL LENDER LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16153180050000",
+   "doc": "2432630139",
+   "rec": "2024-11-21",
+   "amount": 100000.0,
+   "borrower": "person",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "PREMIER FIN GRP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16154110500000",
+   "doc": "2514922148",
+   "rec": "2025-05-29",
+   "amount": 222250.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "COLOSSEUM INVESTMENTS",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16154120250000",
+   "doc": "2517810013",
+   "rec": "2025-06-27",
+   "amount": 85000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DIAMOND EQUITY HOLDING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16161010470000",
+   "doc": "2422819002",
+   "rec": "2024-08-15",
+   "amount": 338644.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "GROUNDFLOOR CREDIT 1 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16161040680000",
+   "doc": "2403706348",
+   "rec": "2024-02-06",
+   "amount": 214500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16161130170000",
+   "doc": "2517431008",
+   "rec": "2025-06-23",
+   "amount": 287063.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16161130440000",
+   "doc": "2433118128",
+   "rec": "2024-11-26",
+   "amount": 350000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RCN CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16161170370000",
+   "doc": "2430620145",
+   "rec": "2024-11-01",
+   "amount": 233000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOUBLE BACKFLIP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16161180310000",
+   "doc": "2517702232",
+   "rec": "2025-06-26",
+   "amount": 246700.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "F ST INVESTMENTS LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16161190030000",
+   "doc": "2433928044",
+   "rec": "2024-12-04",
+   "amount": 700000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "C3 IMPACT FUND LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16161210220000",
+   "doc": "2433130189",
+   "rec": "2024-11-26",
+   "amount": 306360.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "C3 IMPACT FUND LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16162210620000",
+   "doc": "2520419152",
+   "rec": "2025-07-23",
+   "amount": 331560.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "C3 IMPACT FUND B LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16172040360000",
+   "doc": "2600823112",
+   "rec": "2026-01-08",
+   "amount": 0.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "C3 IMPACT FUND B LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16222090010000",
+   "doc": "2426924033",
+   "rec": "2024-09-25",
+   "amount": 150000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RJ VENTURES GRP SERIES C LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16222160020000",
+   "doc": "2325725019",
+   "rec": "2023-09-14",
+   "amount": 234940.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "FAIRWAY IND MTG CORP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16222210470000",
+   "doc": "2335613084",
+   "rec": "2023-12-22",
+   "amount": 303146.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "FAIRWAY IND MORTGAGE CORP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16222230030000",
+   "doc": "2416920196",
+   "rec": "2024-06-17",
+   "amount": 239500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "AW VENTURE HOLDINGS LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16222260030000",
+   "doc": "2400928035",
+   "rec": "2024-01-09",
+   "amount": 238500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 64813",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16222280480000",
+   "doc": "2531023093",
+   "rec": "2025-11-06",
+   "amount": 354900.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16224040330000",
+   "doc": "2406828252",
+   "rec": "2024-03-08",
+   "amount": 140000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BUDMAN BUILDING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16231110200000",
+   "doc": "2435518267",
+   "rec": "2024-12-20",
+   "amount": 290000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "CONTINUUM CAP FUNDING II LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16231230120000",
+   "doc": "2422023017",
+   "rec": "2024-08-07",
+   "amount": 405000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "ACCELERANT PROP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16231260280000",
+   "doc": "2513422087",
+   "rec": "2025-05-14",
+   "amount": 293250.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "HOUSEMAX FUNDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16232180060000",
+   "doc": "2431118107",
+   "rec": "2024-11-06",
+   "amount": 340000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "EMC CAP FUND LLC - SERIES XXXX",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16233140180000",
+   "doc": "2409220278",
+   "rec": "2024-04-01",
+   "amount": 277750.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BPL MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16233210330000",
+   "doc": "2433920426",
+   "rec": "2024-12-04",
+   "amount": 255000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RJ VENTURES GRP SERIES C LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16234160420000",
+   "doc": "2519120040",
+   "rec": "2025-07-10",
+   "amount": 275000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOMINION FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16234170270000",
+   "doc": "2414214342",
+   "rec": "2024-05-21",
+   "amount": 444265.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "FAIRWAY IND MORTGAGE CORPORATION",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16262110180000",
+   "doc": "2333141066",
+   "rec": "2023-11-27",
+   "amount": 202000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 62635",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16262180310000",
+   "doc": "2521702298",
+   "rec": "2025-08-05",
+   "amount": 206074.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "LENDINGONE LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16354120480000",
+   "doc": "2522631062",
+   "rec": "2025-08-14",
+   "amount": 716503.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "16363180140000",
+   "doc": "2332133006",
+   "rec": "2023-11-17",
+   "amount": 70000.0,
+   "borrower": "person",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17051100230000",
+   "doc": "2407514175",
+   "rec": "2024-03-15",
+   "amount": 1350000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "ALBANY BK AND TRUST COMPANY N A",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17063040330000",
+   "doc": "2401246115",
+   "rec": "2024-01-12",
+   "amount": 1087500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "land trust",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17063060300000",
+   "doc": "2510602048",
+   "rec": "2025-04-16",
+   "amount": 525000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17072000330000",
+   "doc": "2432720091",
+   "rec": "2024-11-22",
+   "amount": 1010250.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 88533",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17072090430000",
+   "doc": "2405833030",
+   "rec": "2024-02-27",
+   "amount": 375000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17174260220000",
+   "doc": "2503023091",
+   "rec": "2025-01-30",
+   "amount": 568000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "OLD SECOND NATL BK",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17183280320000",
+   "doc": "2313108134",
+   "rec": "2023-05-11",
+   "amount": 618750.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "ALOHA CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17193170210000",
+   "doc": "2420711029",
+   "rec": "2024-07-25",
+   "amount": 438000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "MORTGAGE FUNDG 04 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17301180080000",
+   "doc": "2424330015",
+   "rec": "2024-08-30",
+   "amount": 406076.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "FAIRWAY IND MORTGAGE CORPORATION",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17314120060000",
+   "doc": "2512830242",
+   "rec": "2025-05-08",
+   "amount": 300000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17314310330000",
+   "doc": "2417924262",
+   "rec": "2024-06-27",
+   "amount": 272865.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 76919",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "17322170970000",
+   "doc": "2518918167",
+   "rec": "2025-07-08",
+   "amount": 343000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RBI PRIVATE LENDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "19011020140000",
+   "doc": "2509230101",
+   "rec": "2025-04-02",
+   "amount": 100000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "CITIBANK NA",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "19014160480000",
+   "doc": "2335545035",
+   "rec": "2023-12-21",
+   "amount": 300000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "OCMBC INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "19132220180000",
+   "doc": "2616902027",
+   "rec": "2026-06-18",
+   "amount": 68628.55,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "FIGURE LENDG LLC",
+     "kind": "organization",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "19242210320000",
+   "doc": "2434522151",
+   "rec": "2024-12-10",
+   "amount": 1000000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BARNETT REI FIN 2 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "19244270260000",
+   "doc": "2521320051",
+   "rec": "2025-08-01",
+   "amount": 284335.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RCN CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "19251000130000",
+   "doc": "2532911015",
+   "rec": "2025-11-25",
+   "amount": 200000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BUDMAN BUILDING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "19252020380000",
+   "doc": "2520402248",
+   "rec": "2025-07-23",
+   "amount": 114900.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "LENDVENT SPV 1 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20021070550000",
+   "doc": "2520318222",
+   "rec": "2025-07-22",
+   "amount": 25366.03,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20074230510000",
+   "doc": "2431320507",
+   "rec": "2024-11-08",
+   "amount": 261000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20081130370000",
+   "doc": "2500920239",
+   "rec": "2025-01-09",
+   "amount": 112500.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "BANK OF AMER NA",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20083110360000",
+   "doc": "2511408013",
+   "rec": "2025-04-24",
+   "amount": 253300.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "CHICAGO COMM LOAN FUND",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20084040100000",
+   "doc": "2417024289",
+   "rec": "2024-06-18",
+   "amount": 212900.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "PLANET MANAGEMENT GRP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20084170400000",
+   "doc": "2433220147",
+   "rec": "2024-11-27",
+   "amount": 164000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "A&D MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20153040070000",
+   "doc": "2316712002",
+   "rec": "2023-06-16",
+   "amount": 323072.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "NEXTRES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20162020920000",
+   "doc": "2425618055",
+   "rec": "2024-09-12",
+   "amount": 130000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20171010050000",
+   "doc": "2426320248",
+   "rec": "2024-09-19",
+   "amount": 142450.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "OAKTREE FUNDG CORP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20172160070000",
+   "doc": "2525502048",
+   "rec": "2025-09-12",
+   "amount": 234900.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOMINION FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20172200260000",
+   "doc": "2506630124",
+   "rec": "2025-03-07",
+   "amount": 20000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20173010180000",
+   "doc": "2428120592",
+   "rec": "2024-10-07",
+   "amount": 252805.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": true
+    }
+   ]
+  },
+  {
+   "pin": "20173120400000",
+   "doc": "2411002245",
+   "rec": "2024-04-19",
+   "amount": 71500.0,
+   "borrower": "land trust",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DNA TRADING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20173290240000",
+   "doc": "2430918025",
+   "rec": "2024-11-04",
+   "amount": 223100.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BPL MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20174040350000",
+   "doc": "2421920578",
+   "rec": "2024-08-06",
+   "amount": 195075.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 79681",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20174050120000",
+   "doc": "2434420011",
+   "rec": "2024-12-09",
+   "amount": 201400.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20174120290000",
+   "doc": "2624621007",
+   "rec": "2026-09-03",
+   "amount": 210500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOMINION FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20174200150000",
+   "doc": "2507918257",
+   "rec": "2025-03-20",
+   "amount": 190800.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 96580",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20174220270000",
+   "doc": "2532816025",
+   "rec": "2025-11-24",
+   "amount": 190000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BUDMAN BUILDING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20174250100000",
+   "doc": "2609810013",
+   "rec": "2026-04-08",
+   "amount": 268000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "EPIM LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20193010360000",
+   "doc": "2507124090",
+   "rec": "2025-03-12",
+   "amount": 89250.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "AMERICAN PACIFIC MTG CORP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20194160200000",
+   "doc": "2500824144",
+   "rec": "2025-01-08",
+   "amount": 179102.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 10022",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20202220060000",
+   "doc": "2418509003",
+   "rec": "2024-07-03",
+   "amount": 266000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 7 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20202250420000",
+   "doc": "2432602157",
+   "rec": "2024-11-21",
+   "amount": 520000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BUDMAN BUILDING LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20202270120000",
+   "doc": "2402606084",
+   "rec": "2024-01-26",
+   "amount": 144000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 62898",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20202280280000",
+   "doc": "2424120324",
+   "rec": "2024-08-28",
+   "amount": 153000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 77297",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20203260120000",
+   "doc": "2423319125",
+   "rec": "2024-08-20",
+   "amount": 152000.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "CROSSCOUNTRY MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20204000200000",
+   "doc": "2509230167",
+   "rec": "2025-04-02",
+   "amount": 332007.36,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DHM IND INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20204030030000",
+   "doc": "2402306576",
+   "rec": "2024-01-23",
+   "amount": 255087.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "IL LENDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20204220130000",
+   "doc": "2434018238",
+   "rec": "2024-12-05",
+   "amount": 279800.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BPL MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20204260290000",
+   "doc": "2403206316",
+   "rec": "2024-02-01",
+   "amount": 150000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "EMC CAP FUND LLC - SERIES MMMM",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20204270150000",
+   "doc": "2408024260",
+   "rec": "2024-03-20",
+   "amount": 232000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "PLANET MANAGEMENT GRP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20204300050000",
+   "doc": "2604118188",
+   "rec": "2026-02-10",
+   "amount": 108000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "SOUTH WESTSIDE PROP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20221050530000",
+   "doc": "2510423046",
+   "rec": "2025-04-14",
+   "amount": 222000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOMINION FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20222010240000",
+   "doc": "2435820306",
+   "rec": "2024-12-23",
+   "amount": 638000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOUBLE BACKFLIP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20222030430000",
+   "doc": "2422825005",
+   "rec": "2024-08-15",
+   "amount": 281250.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "GENESIS CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20222150070000",
+   "doc": "2521322075",
+   "rec": "2025-08-01",
+   "amount": 376550.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "GENESIS CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20222250050000",
+   "doc": "2334133358",
+   "rec": "2023-12-07",
+   "amount": 366393.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20222250100000",
+   "doc": "2605608038",
+   "rec": "2026-02-25",
+   "amount": 318230.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "CV3 FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20223020230000",
+   "doc": "2533822135",
+   "rec": "2025-12-04",
+   "amount": 323800.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20224210080000",
+   "doc": "2322346085",
+   "rec": "2023-08-11",
+   "amount": 281200.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "person",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20224210300000",
+   "doc": "2517414024",
+   "rec": "2025-06-23",
+   "amount": 20000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20231060770000",
+   "doc": "2516024012",
+   "rec": "2025-06-09",
+   "amount": 538000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "CONTINUUM CAP FUNDG II LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20231270050000",
+   "doc": "2334633038",
+   "rec": "2023-12-12",
+   "amount": 374500.0,
+   "borrower": "person",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "C3 IMPACT FUND B LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20232220150000",
+   "doc": "2511502127",
+   "rec": "2025-04-25",
+   "amount": 487500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "GENESIS CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20251120150000",
+   "doc": "2423314093",
+   "rec": "2024-08-20",
+   "amount": 256500.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "NEIGHBORHOOD LOANS INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20251200170000",
+   "doc": "2502923310",
+   "rec": "2025-01-29",
+   "amount": 210000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "retirement",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20253300200000",
+   "doc": "2516820119",
+   "rec": "2025-06-17",
+   "amount": 364700.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20261030140000",
+   "doc": "2409214080",
+   "rec": "2024-04-01",
+   "amount": 156248.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20261220330000",
+   "doc": "2605421017",
+   "rec": "2026-02-23",
+   "amount": 202500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 111156",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20262210380000",
+   "doc": "2329049129",
+   "rec": "2023-10-17",
+   "amount": 99000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BPL MTG TRUST LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20263220370000",
+   "doc": "2329929047",
+   "rec": "2023-10-26",
+   "amount": 196460.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOUBLE BACKFLIP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20271110210000",
+   "doc": "2401040004",
+   "rec": "2024-01-10",
+   "amount": 272808.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "TVC FUNDG II LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20271110280000",
+   "doc": "2525320020",
+   "rec": "2025-09-10",
+   "amount": 125000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "JRT CO LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20272010360000",
+   "doc": "2532925011",
+   "rec": "2025-11-25",
+   "amount": 207000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOMINION FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20272030080000",
+   "doc": "2515418013",
+   "rec": "2025-06-03",
+   "amount": 214500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "COMMERCIAL LENDER LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20272150060000",
+   "doc": "2500702002",
+   "rec": "2025-01-07",
+   "amount": 135200.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "COMPASS MTG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20273150210000",
+   "doc": "2422514394",
+   "rec": "2024-08-12",
+   "amount": 241500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 80798",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20274040340000",
+   "doc": "2524622203",
+   "rec": "2025-09-03",
+   "amount": 290500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 107923",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20274050120000",
+   "doc": "2417924267",
+   "rec": "2024-06-27",
+   "amount": 216000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "TROPHY POINT INV GROUP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20281000220000",
+   "doc": "2413020021",
+   "rec": "2024-05-09",
+   "amount": 262012.97,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "ACCELERANT PROP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20282060030000",
+   "doc": "2308046267",
+   "rec": "2023-03-21",
+   "amount": 189510.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "IL LENDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20282200340000",
+   "doc": "2501320026",
+   "rec": "2025-01-13",
+   "amount": 185000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOUBLE BACKFLIP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20283120040000",
+   "doc": "2524123153",
+   "rec": "2025-08-29",
+   "amount": 253862.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BPL MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20283120220000",
+   "doc": "2519002143",
+   "rec": "2025-07-09",
+   "amount": 182700.0,
+   "borrower": "land trust",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20283210290000",
+   "doc": "2425618068",
+   "rec": "2024-09-12",
+   "amount": 20000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20292060140000",
+   "doc": "2432527326",
+   "rec": "2024-11-20",
+   "amount": 202000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "retirement",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20292210260000",
+   "doc": "2435431007",
+   "rec": "2024-12-19",
+   "amount": 20000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20292210420000",
+   "doc": "2426024049",
+   "rec": "2024-09-16",
+   "amount": 144500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 79251",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20294080310000",
+   "doc": "2529430094",
+   "rec": "2025-10-21",
+   "amount": 272250.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "IMPERIUM LENDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20294280070000",
+   "doc": "2329729171",
+   "rec": "2023-10-24",
+   "amount": 238030.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "COMMERCIAL LENDER LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20321040250000",
+   "doc": "2506418343",
+   "rec": "2025-03-05",
+   "amount": 249000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOMINION FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20322010110000",
+   "doc": "2500224445",
+   "rec": "2025-01-02",
+   "amount": 237140.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "BPL MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20322030090000",
+   "doc": "2427824051",
+   "rec": "2024-10-04",
+   "amount": 124368.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "GUARANTEED RATE INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20322050220000",
+   "doc": "2329129084",
+   "rec": "2023-10-18",
+   "amount": 242900.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20324050420000",
+   "doc": "2323008017",
+   "rec": "2023-08-18",
+   "amount": 225834.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "AMERICAN PORTFOLIO MTG CORP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20324210390000",
+   "doc": "2330433132",
+   "rec": "2023-10-31",
+   "amount": 115200.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "GUARANTEED RATE INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20332060350000",
+   "doc": "2423326037",
+   "rec": "2024-08-20",
+   "amount": 225680.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "GENESIS CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20342010100000",
+   "doc": "2423407030",
+   "rec": "2024-08-21",
+   "amount": 234000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "DOMINION FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "20351070250000",
+   "doc": "2409214004",
+   "rec": "2024-04-01",
+   "amount": 309960.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": true
+    }
+   ]
+  },
+  {
+   "pin": "21302010120000",
+   "doc": "2503602008",
+   "rec": "2025-02-05",
+   "amount": 248000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "TROPHY POINT INV GRP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "21303190110000",
+   "doc": "2528819012",
+   "rec": "2025-10-15",
+   "amount": 455710.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "21303200030000",
+   "doc": "2423202146",
+   "rec": "2024-08-19",
+   "amount": 403000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "21303290010000",
+   "doc": "2418502421",
+   "rec": "2024-07-03",
+   "amount": 304537.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "PLAZA HOME MTG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "21304070140000",
+   "doc": "2520620186",
+   "rec": "2025-07-25",
+   "amount": 164320.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "CV3 FIN SERVICES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "21312310130000",
+   "doc": "2428430156",
+   "rec": "2024-10-10",
+   "amount": 40000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "SERLIN CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "21313220100000",
+   "doc": "2433820517",
+   "rec": "2024-12-03",
+   "amount": 148000.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 87881",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "21313260140000",
+   "doc": "2516423292",
+   "rec": "2025-06-13",
+   "amount": 144500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "OAKTREE FUNDG CORP",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "21314080180000",
+   "doc": "2431020299",
+   "rec": "2024-11-05",
+   "amount": 19000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RTI G ROUP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25014200110000",
+   "doc": "2419322091",
+   "rec": "2024-07-11",
+   "amount": 1000000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "CHICAGO COMM LOAN FUND",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25041110040000",
+   "doc": "2408702178",
+   "rec": "2024-03-27",
+   "amount": 139920.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RBI MORTGAGES LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25041200230000",
+   "doc": "2417618091",
+   "rec": "2024-06-24",
+   "amount": 77500.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RJ VENTURES GRP SERIES E LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25051180150000",
+   "doc": "2322313218",
+   "rec": "2023-08-11",
+   "amount": 211680.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": true
+    }
+   ]
+  },
+  {
+   "pin": "25083080760000",
+   "doc": "2502909022",
+   "rec": "2025-01-29",
+   "amount": 297571.31,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RESIDENTIAL CAP PARTNERS SECURED LOAN FUND XVIII LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25153040010000",
+   "doc": "2522523061",
+   "rec": "2025-08-13",
+   "amount": 186100.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "KIAVI FUNDG INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25154110050000",
+   "doc": "2426730269",
+   "rec": "2024-09-23",
+   "amount": 292107.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOANDEPOTCOM LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25154110160000",
+   "doc": "2416223070",
+   "rec": "2024-06-10",
+   "amount": 156500.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 76285",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25201050270000",
+   "doc": "2318429107",
+   "rec": "2023-07-03",
+   "amount": 176000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "RFLF 4 LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25212150200000",
+   "doc": "2429918004",
+   "rec": "2024-10-25",
+   "amount": 233750.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "LOAN FUNDER LLC SERIES 85053",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25212210300000",
+   "doc": "2327633074",
+   "rec": "2023-10-03",
+   "amount": 219020.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "COMMERCIAL LENDER LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25214040510000",
+   "doc": "2526620003",
+   "rec": "2025-09-23",
+   "amount": 183000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "MONTEREY CAP LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25214130050000",
+   "doc": "2421330007",
+   "rec": "2024-07-31",
+   "amount": 20000.0,
+   "borrower": "person",
+   "mers": false,
+   "lenders": [
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    },
+    {
+     "name": null,
+     "kind": "government",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25221150270000",
+   "doc": "2500626131",
+   "rec": "2025-01-06",
+   "amount": 169100.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "IL LENDG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25271030310000",
+   "doc": "2517423234",
+   "rec": "2025-06-23",
+   "amount": 127375.0,
+   "borrower": "organization",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "COLOSSEUM INVESTMENTS",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "25281080370000",
+   "doc": "2505724073",
+   "rec": "2025-02-26",
+   "amount": 150000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "SGR REAL ESTATE FLORIDA LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "26061070030000",
+   "doc": "2403713048",
+   "rec": "2024-02-06",
+   "amount": 150000.0,
+   "borrower": "organization",
+   "mers": false,
+   "lenders": [
+    {
+     "name": "JMS HOMES INC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  },
+  {
+   "pin": "26081040010000",
+   "doc": "2312919217",
+   "rec": "2023-05-09",
+   "amount": 128250.0,
+   "borrower": "person",
+   "mers": true,
+   "lenders": [
+    {
+     "name": "CROSSCOUNTRY MTG LLC",
+     "kind": "organization",
+     "seller": false
+    }
+   ]
+  }
+ ]
+}

@@ -101,5 +101,32 @@ t = T.narrow([o], None, '2-6')[0]
 ok('a type recounts the company on that type only', (t['n'], t['sold'], t['median_months']) == (1, 1, 9), (t['n'], t['sold'], t['median_months']))
 ok('a company with nothing in the ZIP drops out', T.narrow([o], '60612') == [])
 
+# call first: who sells what it takes, and the file for a skip-trace tool
+def P(pin, deed, took=True, sale=None, mine=True, addr='1 N Test St', z='60624'):
+    return dict(pin=pin, address=addr, city='CHICAGO', zip=z, type='house', deed_date=deed, took=took, sale_date=sale,
+                months=3 if sale else None, price=90000 if sale else None, parcels=None,
+                sold_by=('this company' if mine else 'a person') if sale else None, buyer='a person' if sale else None)
+def O(name, ps, recent=None):
+    mine = [p for p in ps if p['sold_by'] == 'this company']
+    return dict(name=name, properties=ps, median_months=3 if mine else None, median_price=90000 if mine else None, recent=recent)
+seller = O('FAST SELLER LLC', [P(f'1{i:013d}', '2024-01-01', sale='2025-02-01') for i in range(5)] + [P('20000000000009', '2025-06-01', addr='9 S Held Ave')])
+older = O('OLD SELLER LLC', [P(f'3{i:013d}', '2019-01-01', sale='2020-01-01') for i in range(6)])
+keeper = O('KEEPER LLC', [P(f'4{i:013d}', '2025-01-01', sale='2025-05-01') for i in range(5)] + [P(f'5{i:013d}', '2025-01-01') for i in range(6)])
+few = O('FEW LLC', [P(f'6{i:013d}', '2025-01-01', sale='2025-05-01') for i in range(4)])
+busy = O('BUSY LLC', [P(f'7{i:013d}', '2023-01-01', sale='2025-03-01') for i in range(8)])
+R = T.call_first([seller, older, keeper, few, busy])
+names = [r['name'] for r in R]
+ok('call first keeps a company that sold 5+ of its tax-deed properties, half or more, and is active since 2025',
+   names == ['BUSY LLC', 'FAST SELLER LLC'], names)
+ok('call first drops one that sold under half, one under 5, and one not active since 2025', not {'KEEPER LLC', 'FEW LLC', 'OLD SELLER LLC'} & set(names))
+ok('a company with an old record but a recorded sale in 2025 counts as active',
+   'OLD SELLER LLC' in [r['name'] for r in T.call_first([O('OLD SELLER LLC', older['properties'], recent=dict(last='2025-03-01'))])])
+rows = list(T.call_first_rows(R))
+ok('the file has one row per company, ranked, with a property it still holds (or none) and its parcel number',
+   rows[1][:2] == [2, 'FAST SELLER LLC'] and rows[1][9] == '9 S Held Ave' and rows[1][13] == '20000000000009' and rows[0][9] == ''
+   and len(rows[0]) == len(T.CSV_HEAD), rows)
+ok('the file names companies only: no person, no phone', all(T.kind(r[1]) == 'organization' for r in rows)
+   and not any('PHONE' in h.upper() for h in T.CSV_HEAD))
+
 print('taxdeeds: ' + ('all pass' if not bad else f'{len(bad)} FAILED: ' + '; '.join(bad)))
 sys.exit(1 if bad else 0)

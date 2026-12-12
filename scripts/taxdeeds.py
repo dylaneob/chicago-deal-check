@@ -18,6 +18,7 @@ Only organization names are shown. No people, owners of companies or phone numbe
 Reads only datacatalog.cookcountyil.gov. Python standard library only.
 """
 import argparse
+import csv
 import datetime as dt
 import json
 import re
@@ -28,6 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import deal  # noqa: E402
 
@@ -364,6 +366,43 @@ def narrow(orgs, zip_code=None, kind_word=None):
     return out
 
 
+SOS = 'https://apps.ilsos.gov/businessentitysearch/'
+CSV_HEAD = ['Rank', 'Company', 'Took by tax deed', 'Sold after the deed', 'Sold since 2024', 'Typical months, deed to sale', 'Typical resale price',
+            'Last active', 'Main ZIP codes', 'Property it still holds', 'City', 'State', 'Zip', 'PIN', 'Its documents at the County Clerk',
+            'Who runs it (Illinois Secretary of State search)']
+
+
+def call_first(orgs, min_sold=5, since='2025-01-01'):
+    """The operators to call first: took at least `min_sold` properties by tax deed and sold at least that many again itself,
+    sold at least half of what it took, and bought or sold anything since `since`. Ranked by its own sales since 2024."""
+    out = []
+    for o in orgs:
+        ps = o['properties']
+        took = [p for p in ps if p['took']]
+        mine = [p for p in ps if p['sold_by'] == 'this company']
+        last = max([p['deed_date'] for p in took] + [p['sale_date'] for p in mine] + [(o.get('recent') or {}).get('last') or ''], default='')
+        if len(mine) < min_sold or 2 * len(mine) < len(took) or last < since:
+            continue
+        held = sorted((p for p in took if not p['sale_date'] and p['address']), key=lambda p: p['deed_date'], reverse=True)
+        zips = Counter(p['zip'] for p in ps if p['zip'])
+        out.append(dict(name=o['name'], took=len(took), sold=len(mine), since_2024=sum(1 for p in mine if p['sale_date'] >= '2024-01-01'),
+                        median_months=o['median_months'], median_price=o['median_price'], last=last,
+                        zips=[z for z, _ in zips.most_common(3)], held=held[0] if held else None))
+    out.sort(key=lambda r: (-r['since_2024'], -r['sold'], -r['took'], r['name']))
+    return out
+
+
+def call_first_rows(rows):
+    """One CSV row per company for a skip-trace upload: a property it still holds (address, parcel) and links to its records.
+    Company names only: no person, no phone."""
+    for i, r in enumerate(rows, 1):
+        h = r['held'] or {}
+        yield [i, r['name'], r['took'], r['sold'], r['since_2024'], '' if r['median_months'] is None else f"{r['median_months']:g}",
+               '' if not r['median_price'] else round(r['median_price']), r['last'], ' '.join(r['zips']), h.get('address') or '',
+               'Chicago' if h else '', 'IL' if h else '', h.get('zip') or '', h.get('pin') or '',
+               f"https://crs.cookcountyclerkil.gov/Search/ResultByPin?id1={h['pin']}" if h else '', SOS]
+
+
 def money(n):
     return '' if n is None else '$' + format(round(n), ',')
 
@@ -379,6 +418,8 @@ def main():
     ap.add_argument('--since', help='only companies with a tax deed or a sale since this year, e.g. 2025')
     ap.add_argument('--no-clerk', action='store_true', help='leave out the saved clerk index (sales file only)')
     ap.add_argument('--json', help='write everything to this file')
+    ap.add_argument('--call-first', action='store_true', help='the operators to call first: 5+ sold after a tax deed, half or more of what they took, active since 2025')
+    ap.add_argument('--csv', help='with --call-first: write the list for a skip-trace upload to this file (inside this folder)')
     ap.add_argument('--import-clerk', metavar='ROWS.json', help='rebuild data/taxdeeds-clerk.json from rows copied from the Clerk\'s search, then stop')
     a = ap.parse_args()
     if a.import_clerk:
@@ -402,6 +443,30 @@ def main():
                       f"{money(p['price']) or (str(p['parcels']) + ' parcels together' if p['parcels'] else '')} | {p['sold_by'] or ''} | {p['buyer'] or ''} |")
         return
     activity(keep)
+    if a.call_first:
+        rows = call_first(keep)
+        print(f"# Call first: {len(rows)} operators who sell what they take ({R['area']}, read {R['read']})\n")
+        print('Every company that took at least 5 properties by tax deed, sold at least half of them again itself, and bought or sold '
+              'anything in 2025 or later. Ranked by its own sales since 2024.\n')
+        print('| # | Company | Took by tax deed | Sold after | Sold since 2024 | Months, deed to sale | Typical price | Last active | Main ZIPs | A property it still holds |')
+        print('|---|---|---|---|---|---|---|---|---|---|')
+        for row in call_first_rows(rows):
+            print(f"| {row[0]} | {row[1]} | {row[2]} | {row[3]} | {row[4]} | {row[5]} | {money(row[6]) if row[6] else ''} | {row[7]} | {row[8]} | "
+                  f"{(row[9] + ' ' + row[12]) if row[9] else 'sold every one'} |")
+        if a.csv:
+            out = Path(a.csv).resolve()
+            if ROOT not in out.parents:
+                sys.exit(f'--csv must be a file inside {ROOT}')
+            with open(out, 'w', newline='') as f:
+                w = csv.writer(f)
+                w.writerow(CSV_HEAD)
+                w.writerows(call_first_rows(rows))
+            print(f"\nwrote {out}: one row per company, ready to upload to a skip-trace tool", file=sys.stderr)
+        print("\nTo get the person and the phone: the Illinois Secretary of State's business search (" + SOS + ") shows each LLC's "
+              "registered agent and the managers it filed, one search at a time (no bulk copying); a skip-trace tool (PropStream, DealMachine, "
+              "BatchData) takes the CSV and returns phones under the user's own account. Section 6 of references/deal-sources.md has costs "
+              "and the calling rules. This script looks up no people and no phone numbers.")
+        return
     if a.since:
         keep = [o for o in keep if max(o['last_deed'] or '', o['last_sale'] or '', (o.get('recent') or {}).get('last') or '') >= a.since]
     if a.json:
