@@ -66,7 +66,7 @@ def is_deed(r):
 
 def core(name):
     """A company's name without punctuation and without LLC, INC and the like."""
-    n = (name or '').upper().replace('&AMP;', '&')
+    n = clean(name)
     n = re.sub(r'[.,"\']', ' ', n)
     n = re.sub(r'\s*&\s*', '&', ' '.join(n.split()))
     n = re.sub(r'\s*-?\s*\b\d+\s+SERIES\b|\s*-?\s*\bSERIES\b\s*[\w-]*', '', n).strip(' -')   # one series LLC is one company
@@ -89,8 +89,49 @@ STEM = re.compile(r'\b(FINANCIAL|CAPITAL|DEVELOPMENTS?|CONSTRUCTION|ENTERPRISES?
 CUT = re.compile(r'\b(FINANC|CAPITA|DEVELOP|CONSTRU|ENTERPR|SERVIC|INVESTM|PROPERT|HOLDIN|ACQUIS|MANAGEM|PARTNE|ASSOCIA|RESTORA)[A-Z]*$')
 
 
+def clean(name):
+    """A company's name with any person's name cut out. Records sometimes add who signed ("X LLC, SIGNED BY <name>, MANAGER"),
+    name the manager first ("<name> AS MANAGER OF X LLC"), or list a person beside the company ("<name> AND X LLC"; "X LLC; <name> AND Y LLC")."""
+    n = ' '.join((name or '').upper().replace('&AMP;', '&').split())
+    n = re.sub(r',?\s*\b(SIGNED|EXECUTED|ACTING)\s+BY\b.*$', '', n).strip(' ,;')
+    n = re.sub(r'^.*?\bAS\s+(SOLE\s+)?(MANAGER|MEMBER|MANAGING MEMBER|AGENT|PRESIDENT|OFFICER|NOMINEE)\b[^,;]*?\bOF\s+(?=\S)', '', n)
+    if ';' in n:
+        parts = [x.strip(' ,') for x in n.split(';')]
+        n = next((x for x in parts if _org_part(x)), parts[0])
+    m = re.match(r'^(.+?)\s+(?:AND|&)\s+(.+)$', n)
+    if m and _person_part(m.group(1)) and _named_org(m.group(2)):
+        n = m.group(2)
+    return n
+
+
+_BIZWORD = re.compile(r'\b(LLC|L L C|INC|CORP|CORPORATION|CO|COMPANY|LTD|LP|LLP|AN|A|ILLINOIS|DELAWARE|NOT FOR PROFIT|NOT-FOR-PROFIT|LIMITED|LIABILITY)\b|[.,]')
+_NOTPERSON = re.compile(r'\b(BK|BANK|TRUST|DESIGN|CONST\w*|REMDL|BUILD\w*|HOMES?|GROUP|SOLUTIONS|REHAB|RENOVAT\w*|PLUMBING|ELECTRIC\w*|HEATING|'
+                        r'MASONRY|ROOFING|INVEST\w*|PROPERT\w*|HOLDINGS?|CAPITAL|REALTY|EQUITY|FUND|MINISTR\w*|CHURCH|ACQUISITIONS?|DEVELOP\w*)\b')
+
+
+def _org_part(x):
+    return _kind_raw(x) == 'organization'
+
+
+def _person_part(x):
+    x = x.strip(' ,')
+    return 2 <= len(x.split()) <= 3 and not _NOTPERSON.search(x) and not re.search(r'[\d&]', x) and _kind_raw(x) == 'person'
+
+
+def _named_org(x):
+    """A company in its own right: two or more words besides LLC and the like, at least one of them not a business word."""
+    words = _BIZWORD.sub(' ', x).split()
+    own = [w for w in words if not (ORGWORD.search(w) or STEM.search(w) or _NOTPERSON.search(w))]
+    return len(words) >= 2 and bool(own) and _org_part(x)
+
+
 def kind(name):
     """organization, person, land trust, government or unknown. Only an organization's name is ever shown."""
+    return _kind_raw(clean(name))
+
+
+def _kind_raw(name):
+    """kind() on a name as written."""
     n = ' '.join((name or '').upper().replace('&AMP;', '&').split())
     if not n or n in ('A PERSON', 'PERSON'):
         return 'unknown' if not n else 'person'
@@ -116,9 +157,10 @@ def kind(name):
 
 def shown(name):
     """A name as it may be shown: an organization's, or a kind."""
-    k = kind(name)
+    name = clean(name)
+    k = _kind_raw(name)
     if k == 'organization':
-        return ' '.join(name.upper().replace('&AMP;', '&').split())
+        return name
     return {'person': 'a person', 'land trust': 'a land trust', 'government': 'a public body'}.get(k, 'not recorded')
 
 
@@ -293,9 +335,9 @@ def build(all_cook=False, clerk_path=CLERK_FILE, log=print):
         mine = [p for p in ps if p['sold_by'] == 'this company']
         # the name to show: the full spelling from the sales file when there is one
         sp = sorted(spell[k].items(), key=lambda kv: (kv[0][1] != 'sales', len(kv[0][0]) == 25, -kv[1], -len(kv[0][0])))
-        name = re.sub(r',?\s+(A|AN)\s+[A-Z ]*(LIMITED LIABILITY COMPANY|CORPORATION|SERIES).*$', '', sp[0][0][0]).strip(' ,')
+        name = re.sub(r',?\s+(A|AN)\s+[A-Z ]*(LIMITED LIABILITY COMPANY|CORPORATION|SERIES).*$', '', clean(sp[0][0][0])).strip(' ,')
         prices = [p['price'] for p in mine if p['price']]
-        orgs.append(dict(name=name, key=k, spellings=sorted({n for (n, _src) in spell[k]}), n=len(ps), took=sum(p['took'] for p in ps),
+        orgs.append(dict(name=name, key=k, spellings=sorted({clean(n) for (n, _src) in spell[k]}), n=len(ps), took=sum(p['took'] for p in ps),
                          took_2021=sum(1 for p in ps if p['took'] and p['deed_date'] >= '2021'),
                          last_deed=max((p['deed_date'] for p in ps if p['took']), default=None),
                          sold=len(mine), median_months=statistics.median([p['months'] for p in mine]) if mine else None,
@@ -369,24 +411,27 @@ def narrow(orgs, zip_code=None, kind_word=None):
 SOS = 'https://apps.ilsos.gov/businessentitysearch/'
 CSV_HEAD = ['Rank', 'Company', 'Took by tax deed', 'Sold after the deed', 'Sold since 2024', 'Typical months, deed to sale', 'Typical resale price',
             'Last active', 'Main ZIP codes', 'Property it still holds', 'City', 'State', 'Zip', 'PIN', 'Its documents at the County Clerk',
-            'Who runs it (Illinois Secretary of State search)']
+            'Who runs it (Illinois Secretary of State search)', 'Manager name (fill in from the Secretary of State)',
+            'Manager address (fill in from the Secretary of State)']
 
 
 def call_first(orgs, min_sold=5, since='2025-01-01'):
-    """The operators to call first: took at least `min_sold` properties by tax deed and sold at least that many again itself,
-    sold at least half of what it took, and bought or sold anything since `since`. Ranked by its own sales since 2024."""
+    """The operators to call first: sold at least `min_sold` of the properties it took by tax deed again itself (so it took at least
+    that many), and at least half of all it took, and bought or sold anything since `since`. Ranked by those sales since 2024."""
     out = []
     for o in orgs:
         ps = o['properties']
         took = [p for p in ps if p['took']]
         mine = [p for p in ps if p['sold_by'] == 'this company']
+        ts = [p for p in mine if p['took']]
         last = max([p['deed_date'] for p in took] + [p['sale_date'] for p in mine] + [(o.get('recent') or {}).get('last') or ''], default='')
-        if len(mine) < min_sold or 2 * len(mine) < len(took) or last < since:
+        if len(ts) < min_sold or 2 * len(ts) < len(took) or last < since:
             continue
         held = sorted((p for p in took if not p['sale_date'] and p['address']), key=lambda p: p['deed_date'], reverse=True)
         zips = Counter(p['zip'] for p in ps if p['zip'])
-        out.append(dict(name=o['name'], took=len(took), sold=len(mine), since_2024=sum(1 for p in mine if p['sale_date'] >= '2024-01-01'),
-                        median_months=o['median_months'], median_price=o['median_price'], last=last,
+        prices = [p['price'] for p in ts if p['price']]
+        out.append(dict(name=o['name'], took=len(took), sold=len(ts), since_2024=sum(1 for p in ts if p['sale_date'] >= '2024-01-01'),
+                        median_months=statistics.median([p['months'] for p in ts]), median_price=statistics.median(prices) if prices else None, last=last,
                         zips=[z for z, _ in zips.most_common(3)], held=held[0] if held else None))
     out.sort(key=lambda r: (-r['since_2024'], -r['sold'], -r['took'], r['name']))
     return out
@@ -400,7 +445,7 @@ def call_first_rows(rows):
         yield [i, r['name'], r['took'], r['sold'], r['since_2024'], '' if r['median_months'] is None else f"{r['median_months']:g}",
                '' if not r['median_price'] else round(r['median_price']), r['last'], ' '.join(r['zips']), h.get('address') or '',
                'Chicago' if h else '', 'IL' if h else '', h.get('zip') or '', h.get('pin') or '',
-               f"https://crs.cookcountyclerkil.gov/Search/ResultByPin?id1={h['pin']}" if h else '', SOS]
+               f"https://crs.cookcountyclerkil.gov/Search/ResultByPin?id1={h['pin']}" if h else '', SOS, '', '']
 
 
 def money(n):
@@ -446,8 +491,8 @@ def main():
     if a.call_first:
         rows = call_first(keep)
         print(f"# Call first: {len(rows)} operators who sell what they take ({R['area']}, read {R['read']})\n")
-        print('Every company that took at least 5 properties by tax deed, sold at least half of them again itself, and bought or sold '
-              'anything in 2025 or later. Ranked by its own sales since 2024.\n')
+        print('Every company that took at least 5 properties by tax deed, sold at least 5 of those again itself and at least half of all '
+              'it took, and bought or sold anything in 2025 or later. Ranked by those sales since 2024.\n')
         print('| # | Company | Took by tax deed | Sold after | Sold since 2024 | Months, deed to sale | Typical price | Last active | Main ZIPs | A property it still holds |')
         print('|---|---|---|---|---|---|---|---|---|---|')
         for row in call_first_rows(rows):
@@ -463,8 +508,8 @@ def main():
                 w.writerows(call_first_rows(rows))
             print(f"\nwrote {out}: one row per company, ready to upload to a skip-trace tool", file=sys.stderr)
         print("\nTo get the person and the phone: the Illinois Secretary of State's business search (" + SOS + ") shows each LLC's "
-              "registered agent and the managers it filed, one search at a time (no bulk copying); a skip-trace tool (PropStream, DealMachine, "
-              "BatchData) takes the CSV and returns phones under the user's own account. Section 6 of references/deal-sources.md has costs "
+              "registered agent and the managers it filed, one search at a time (no bulk copying); fill the two manager columns in the CSV from it; a skip-trace tool (PropStream, DealMachine, "
+              "BatchData) then takes the CSV and returns phones under the user's own account. Section 6 of references/deal-sources.md has costs "
               "and the calling rules. This script looks up no people and no phone numbers.")
         return
     if a.since:

@@ -121,6 +121,17 @@ ok('call first keeps a company that sold 5+ of its tax-deed properties, half or 
 ok('call first drops one that sold under half, one under 5, and one not active since 2025', not {'KEEPER LLC', 'FEW LLC', 'OLD SELLER LLC'} & set(names))
 ok('a company with an old record but a recorded sale in 2025 counts as active',
    'OLD SELLER LLC' in [r['name'] for r in T.call_first([O('OLD SELLER LLC', older['properties'], recent=dict(last='2025-03-01'))])])
+ok('call first counts only properties the company both took and sold (not ones a sister company took)',
+   T.call_first([O('SISTER SELLER LLC', [P(f'8{i:013d}', '2025-01-01', took=False, sale='2025-05-01') for i in range(6)] + [P(f'9{i:013d}', '2025-01-01') for i in range(2)])]) == [])
+# a person's name inside a company's name is cut out
+mixed = {'DISCOVERY INVESTMENTS AND ACQUISITIONS LLC., SIGNED BY PAT Q EXAMPLE, SOLE MANAGER-MEMBER': 'DISCOVERY INVESTMENTS AND ACQUISITIONS LLC.',
+         'PAT Q EXAMPLE AS MANAGER OF EXAMPLE EQUITY, LLC': 'EXAMPLE EQUITY, LLC',
+         'PAT EXAMPLE AND HELPING HANDS GLOBAL MINISTRY, INC.': 'HELPING HANDS GLOBAL MINISTRY, INC.',
+         'VENTURE FOUR LLC; PAT Q EXAMPLE AND LARA LEGACY INVESTMENTS LLC': 'VENTURE FOUR LLC'}
+ok("a person's name inside a company's name is cut out (signed by, as manager of, a person and a company, several grantees)",
+   all(T.shown(k) == v for k, v in mixed.items()), {k: T.shown(k) for k in mixed})
+keep = ['URBAN DESIGN AND CONSTRUCTION LLC', 'IDEAL DESIGN & RENOVATION LLC', 'A & A INVESTMENT GROUP LLC', 'ALBANY BK AND TRUST COMPANY N A']
+ok('a company name with AND or & in it is left whole', all(T.shown(k) == k for k in keep), {k: T.shown(k) for k in keep})
 rows = list(T.call_first_rows(R))
 ok('the file has one row per company, ranked, with a property it still holds (or none) and its parcel number',
    rows[1][:2] == [2, 'FAST SELLER LLC'] and rows[1][9] == '9 S Held Ave' and rows[1][13] == '20000000000009' and rows[0][9] == ''

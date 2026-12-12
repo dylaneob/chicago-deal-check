@@ -75,7 +75,7 @@ def build(since='2024-01-01', zips=None, days=DAYS):
             one = all(str(x.get('num_parcels_sale') or '1').split('.')[0] in ('1', '') for x in (a, b))
             p1, p2 = float(a.get('sale_price') or 0), float(b.get('sale_price') or 0)
             ok = one and p1 >= 1000 and p2 >= 1000
-            ev.append(dict(pin=pin, name=' '.join(mid.upper().replace('&AMP;', '&').split()), key=ka, bought=a['sale_date'][:10],
+            ev.append(dict(pin=pin, name=taxdeeds.clean(mid), key=ka, bought=a['sale_date'][:10],
                            sold=b['sale_date'][:10], days=d, buy_price=round(p1) if ok else None, price=round(p2) if ok else None,
                            cls=a.get('class')))
     pins = sorted({e['pin'] for e in ev})

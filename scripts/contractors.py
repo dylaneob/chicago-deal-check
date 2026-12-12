@@ -118,7 +118,7 @@ def build(zips=None, trades=('general',)):
                     row['contractors'].append(dict(name='a person', trade=t))
                     continue
                 c = co.setdefault((k, t), dict(names=Counter(), trade=t, flips=[]))
-                c['names'][' '.join(n.upper().replace('&AMP;', '&').split())] += 1
+                c['names'][taxdeeds.clean(n)] += 1
                 c['flips'].append(row)
                 row['contractors'].append(dict(name=k, trade=t))
         done.append(row)
@@ -133,7 +133,7 @@ def build(zips=None, trades=('general',)):
                                           work=r['work'], pin=r['pin']) for r in fl]))
     rows.sort(key=lambda r: (-r['flips'], ''.join(chr(255 - ord(ch)) for ch in r['last'])))
     dec = [r['declared'] / r['sf'] for r in done if r['declared'] > 0 and r.get('sf')]
-    read = dict(flips=len(flips), with_permit=len(done), people=dict(people), companies=len(rows),
+    read = dict(flips=len(flips), with_permit=len(done), people=dict(people), companies=len({r['name'] for r in rows}), listings=len(rows),
                 declared_psf=dict(n=len(dec), p25=round(statistics.quantiles(dec, n=4)[0]), med=round(statistics.median(dec)),
                                   p75=round(statistics.quantiles(dec, n=4)[2])) if len(dec) >= 8 else None,
                 resales=dict(first=min(f['date'] for f in flips), last=max(f['date'] for f in flips)) if flips else None)
