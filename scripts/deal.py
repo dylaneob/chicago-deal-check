@@ -1492,6 +1492,33 @@ def story_text(sl):
     return t + f". {sl['n']} buildings is a small sample, so the number itself is not changed. Estimate (measured: scripts/studies.py stories)"
 
 
+def split_info(e):
+    """When the 1-mile number and the community-area number differ by 20% or more of their average, the worth number is
+    much less sure (scripts/backtest.py split). Returns what to show, or None. Added Dec 12, 2026 after 4452 S Shields Ave."""
+    m, a = ((e or {}).get('mile') or {}), ((e or {}).get('area') or {})
+    if not (e and e.get('arv') and m.get('value') and a.get('value')):
+        return None
+    gap = abs(m['value'] - a['value']) / ((m['value'] + a['value']) / 2)
+    if gap < .2:
+        return None
+    return dict(gap=gap, mile=m, area=a, test=load('comps.json')['meta'].get('backtest', {}).get('split'))
+
+
+def split_text(sp):
+    t = (f"**The two sets of sales disagree:** the {sp['mile']['n_sales']} sales within 1 mile say {usd(sp['mile']['value'])}; "
+         f"the {sp['area']['n_sales']} sales in the community area say {usd(sp['area']['value'])}, {sp['gap']:.0%} apart. The worth number is their average")
+    b = sp.get('test')
+    if b:
+        mi, ar = b['apart_mile']['med_abs'], b['apart_area']['med_abs']
+        better = (f"the community-area number alone came closer (typical miss {ar:g}%, against {mi:g}% for 1 mile)" if ar < mi else
+                  f"the 1-mile number alone came closer (typical miss {mi:g}%, against {ar:g}% for the community area)")
+        t += (f". On {b['apart']['n']} real flips where the two disagreed this much (each hidden in turn), the average missed by a typical "
+              f"{b['apart']['med_abs']:g}% ({b['apart']['in25']}% within 25%), against {b['agree']['med_abs']:g}% ({b['agree']['in25']}%) when they agree; "
+              + better)
+    return t + ('. Open the closest sales below and decide which ones match this building: then re-run with --arv, '
+                'or leave out the ones that do not match with --drop-comps. Estimate (scripts/backtest.py split)')
+
+
 def accuracy_text(e):
     """The tested accuracy line. Uses the held-out test when the sales file has one."""
     bt = load('comps.json')['meta'].get('backtest', {})
@@ -1576,7 +1603,11 @@ def report(S, e, sub=None):
           f"This price is {y['price'] / ib['median']:.1f}x theirs | {V('county sales')} |")
     else:
         w(f"| This price vs what investors paid for the comps | fewer than 3 renovated flips nearby, no comparison | {U('too few flips')} |")
-    w(f"| Worth after rehab | {usd(y['arv'])} (likely {usd(round(y['arv'] * .85, -3))} to {usd(round(y['arv'] * 1.15, -3))}) | {arv_tag} |")
+    sp = None if S.get('arv_manual') else split_info(e)
+    if sp:
+        w(f"| Worth after rehab | {usd(y['arv'])} (less sure than usual: the two sets of sales behind it disagree, see below) | {arv_tag} |")
+    else:
+        w(f"| Worth after rehab | {usd(y['arv'])} (likely {usd(round(y['arv'] * .85, -3))} to {usd(round(y['arv'] * 1.15, -3))}) | {arv_tag} |")
     w(f"| Kept each month after the mortgage | {usd(y['keep'])} | {E()} |")
     w(f"| {'Cash back out at the refinance' if y['cash'] >= 0 else 'Cash left in the deal after the refinance'} | {usd(abs(y['cash']))} | {E()} |")
     w('')
@@ -1608,6 +1639,11 @@ def report(S, e, sub=None):
     if acc:
         w('')
         w(acc)
+    if sp:
+        w('')
+        w(split_text(sp))
+        S['unverified'].append(f"Worth: the sales within 1 mile ({usd(sp['mile']['value'])}) and in the community area ({usd(sp['area']['value'])}) "
+                               f"disagree by {sp['gap']:.0%}. Walk the closest comps and decide which match this building.")
     slt = story_text(story_lean(sub, S.get('units'), y.get('arv'))) if e else ''
     if slt:
         w('')

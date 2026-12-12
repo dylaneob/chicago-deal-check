@@ -142,6 +142,7 @@ def main():
     ap.add_argument('--cut', help='first sale date counted as a comp (default: 24 months back)')
     ap.add_argument('--history', help='first sale date pulled, to catch flip purchases (default: 30 months before --cut)')
     ap.add_argument('--repairs-only', action='store_true', help='only rebuild data/repair_costs.json from city permits')
+    ap.add_argument('--sales-only', action='store_true', help='rebuild data/comps.json and the backtest, keep data/repair_costs.json')
     ap.add_argument('--recompute', action='store_true', help='keep the sales, recompute the price trend and the backtest')
     a = ap.parse_args()
     if a.repairs_only:
@@ -208,7 +209,7 @@ def main():
             deed=s.get('mydec_deed_type') or s.get('deed_type'), dt=s.get('deed_type'),
             clean=(not s.get('sale_filter_same_sale_within_365') and not s.get('sale_filter_less_than_10k')
                    and not s.get('sale_filter_deed_type') and not s.get('is_multisale')
-                   and float(s.get('num_parcels_sale') or 1) == 1),
+                   and float(s.get('num_parcels_sale') or 1) == 1),   # a building sold with its side lot is one of these: tested Dec 12, 2026, counting them changed nothing (references/method.md)
             units=UNITWORD.get(c.get('char_apts')), sf=fl(c.get('char_bldg_sf')),
             yb=int(fl(c.get('char_yrblt'))) if fl(c.get('char_yrblt')) else None,
             ca=u.get('chicago_community_area_name'), zip=u.get('zip_code'),
@@ -279,7 +280,8 @@ def main():
 
     import backtest
     print('backtest', backtest.store()['blend'])
-    repair_costs(today)
+    if not a.sales_only:
+        repair_costs(today)
 
 
 if __name__ == '__main__':

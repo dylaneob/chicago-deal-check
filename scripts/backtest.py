@@ -125,8 +125,33 @@ def experiments(cut=HOLDOUT_CUT, train_from='2025-06-01'):
     return out
 
 
+SPLIT = 0.20   # the 1-mile and community-area numbers differ by this share of their average, or more
+
+
+def split(gap=SPLIT):
+    """Leave-one-out over every renovated flip: how the worth number does when the 1-mile number and the community-area
+    number disagree by `gap` or more, against when they agree. Added Dec 12, 2026 after 4452 S Shields Ave (Fuller Park):
+    1 mile said about $490,000, the community area (11 sales) about $316,000, the appraisal $480,000."""
+    agree, apart, mile, area = [], [], [], []
+    for f in _flips():
+        e = deal.estimate_arv(f['units'], f['lat'], f['lon'], f['ca'], excl_pin=f['pin'], method='blend', sf=f.get('sf'), asof=f['date'])
+        m, a = (e.get('mile') or {}).get('value'), (e.get('area') or {}).get('value')
+        if not (e['arv'] and m and a):
+            continue
+        if abs(m - a) / ((m + a) / 2) >= gap:
+            apart.append((f['price'], e['arv']))
+            mile.append((f['price'], m))
+            area.append((f['price'], a))
+        else:
+            agree.append((f['price'], e['arv']))
+    if len(apart) < 8:
+        return None
+    return dict(gap=gap, agree=_score(agree)[0], apart=_score(apart)[0], apart_mile=_score(mile)[0], apart_area=_score(area)[0])
+
+
 def store():
     res = {m: run(m) for m in ('blend', 'mile', 'area')}
+    res['split'] = split()
     res['plain'] = run('blend', plain=True)
     res['holdout'] = holdout()
     res['holdout_area'] = holdout(method='area')

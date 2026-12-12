@@ -54,6 +54,9 @@ python3 scripts/deal.py screen examples/extra-credit/listings-2026-12-10.txt --t
 # which owners in a ZIP have a reason to sell (not listings; about 2 minutes)
 python3 scripts/deal.py leads --zip 60624 --top 25
 
+# the companies that take Chicago houses through tax sales and sell them on (who to call; about 2 minutes)
+python3 scripts/taxdeeds.py --zip 60624 --since 2025
+
 # save a number your team gave you; every run uses it from then on and the report names who gave it
 python3 scripts/deal.py team set rehab_full 85 --who "Arpan" --note "his GC's average on 2-flats"
 
@@ -71,11 +74,13 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 | `HOMEWORK.md` | The trial-run task, the five steps, what to ask and what to expect |
 | `SKILL.md` | Instructions Claude follows |
 | `scripts/deal.py` | The tool: `check`, `lookup`, `run`, `comps`, `areas`, `screen` (rank many listings), `leads` (which owners might sell), `team` (your team's numbers) |
+| `scripts/taxdeeds.py` | The companies that take Chicago property by tax deed and sell it on: how many, how fast, at what price, still active or not |
 | `scripts/refresh_data.py` | Rebuilds the sales data from Cook County open data (about 5 minutes) |
 | `scripts/backtest.py` | Tests the worth method on real flips: held-out by date, and leave-one-out |
 | `scripts/studies.py` | The measurements behind the property-tax and building-size defaults, and how the worth number leans by story count |
 | `scripts/build_page.py` | Builds the web calculator |
 | `data/comps.json` | 6,000+ recorded sales and 500 flips of Chicago 2-4 flats |
+| `data/taxdeeds-clerk.json` | 7,388 tax deeds the County Clerk recorded from 2021 to Nov 2026 (companies and public bodies named; people never) |
 | `data/facts.json` | Every default (rents, rates, taxes, costs) with its source |
 | `data/repair_costs.json` | What common repair jobs cost on City of Chicago permits since 2024 |
 | `CONNECT.md` | Free, safe things to connect Claude to (Chrome, a data token) |
@@ -87,7 +92,7 @@ A full sample report is in [`examples/`](examples/). It is a real finished flip,
 | `references/deliverable.md` | How to present a deal to a boss or investor |
 | `references/teach.md` | How Claude teaches the ten ideas behind the numbers, and runs a mock review |
 | `references/roles.md` | What acquisitions, construction, finance, dispositions and management each ask of the numbers |
-| `references/deal-sources.md` | Where deals come from in Chicago: the lead list, foreclosure sales, bank-owned sites, the tax sale, and what each one really sells |
+| `references/deal-sources.md` | Where deals come from in Chicago: the lead list, foreclosure sales, bank-owned sites, the tax sale, who takes and sells tax-deed houses, and what each one really sells |
 | `MEETING-NOTES.md` | What the team has taught so far, the numbers still to get, and the buy box |
 | `examples/extra-credit/` | A screen of current listings and the strongest alternative to the homework building |
 | `docs/index.html` | The web calculator, one self-contained file |

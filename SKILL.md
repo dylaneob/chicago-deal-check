@@ -1,6 +1,6 @@
 ---
 name: chicago-deal-check
-description: Underwrite a Chicago 2-4 unit rental building (two-flat, three-flat, four-flat) for a buy, renovate, rent and refinance plan. Gives the value the work creates (worth after rehab minus everything put in), what the building is worth after the rehab (from recorded Cook County sales and real flips nearby) and how much cash is kept each month after rent, costs and the new mortgage, with every fact tagged Verified, Estimate or Unverified, the building's size and unit count checked across county and city records, open violations priced, a what-if table and the sales behind the number. Use when the user gives a Chicago address, a Redfin or Zillow link, or a Cook County PIN and asks what it is worth after renovation (ARV), what it will cash flow or net per month, whether it is a good deal, what to offer, or asks for comps, a BRRRR or Section 8 analysis, to screen a list of listings for the best one, to find leads (where to find deals, off-market buildings, which owners in a ZIP have a reason to sell) or to check a list of parcel numbers, to be taught or quizzed on how the numbers work, to save what their team told them, or help with acquisitions homework on a Chicago multifamily.
+description: Underwrite a Chicago 2-4 unit rental (two-flat to four-flat) for buy, renovate, rent and refinance: the value the work creates, worth after rehab from recorded Cook County sales and real flips nearby, and cash kept each month after the new mortgage, every fact tagged Verified, Estimate or Unverified, size and units checked across county and city records, violations priced, a what-if table and the sales behind the number. Use when the user gives a Chicago address, a Redfin or Zillow link or a Cook County PIN and asks what it is worth after renovation (ARV), its monthly cash flow, whether it is a good deal or what to offer; asks for comps, a BRRRR or Section 8 analysis; wants listings screened; wants leads (off-market buildings, owners in a ZIP with a reason to sell, the companies that take houses through tax sales and sell them on) or a list of parcel numbers checked; wants to be taught or quizzed on the numbers; saves what their team said; or has acquisitions homework on a Chicago multifamily.
 ---
 
 # Chicago deal check
@@ -134,6 +134,19 @@ How to present a lead list:
 - A "Not read" line means a record could not be reached. Say so. Silence is not a clean record.
 - If the user wants to write to, call or visit owners: tell them what "Before contacting an owner" in `references/deal-sources.md` says, and that the team's attorney reads any letter first. A plain offer to buy is fine to draft. Never draft anything that promises to stop a foreclosure or a tax sale. This is not legal advice.
 
+### 7c. Who sells houses that came through a tax sale
+When the user asks who buys at the tax sale, who ends up with tax-deed houses, for wholesalers or companies to call for off-market deals, or about a company by name:
+```bash
+python3 scripts/taxdeeds.py                       # Chicago: companies with 2+ tax-deed properties, most first
+python3 scripts/taxdeeds.py --zip 60624 --since 2025
+python3 scripts/taxdeeds.py --type 2-6            # only 2 to 6 unit buildings
+python3 scripts/taxdeeds.py --name "seem group"   # one company, property by property
+```
+It lists the companies that took Chicago property by tax deed and the ones that sold it after, with how many, how fast, at what price, and whether they still buy and sell (about 2 minutes). Read section 6 of `references/deal-sources.md` first: where each number comes from, why it is a floor, and why 2026 looks thin.
+- Open with what it is: companies that take houses through tax sales; close to half of what they take is sold again within a year. Calling them is a way to hear about houses before they are listed.
+- Give the limits it prints: a floor, recent years from the Clerk's index, 2026 thin.
+- Companies only. Never give a person's name or phone number and never look one up, the people behind a company included. Point to the Illinois Secretary of State's business search for who runs a company.
+
 ### 8. When the user is learning
 If the user asks to have something explained, asks why, wants to be quizzed, or is preparing to present to a boss, read `references/teach.md` and follow it: answer first, one idea at a time, this building's numbers, have them say it back. "Quiz me" or "be Arpan" starts the mock review in that file.
 
@@ -150,6 +163,7 @@ When the user comes back with notes from their boss or team, follow "After a mee
 - City of Chicago, 2-4 units only. For 5-6 units the tool borrows 4-unit sales and says so. Outside Chicago, say the data does not cover it.
 - First sentence = the check result. Lead with value created, then worth, then monthly cash. Never lead with monthly cash alone.
 - Every number carries where it came from. Keep the report's tags: **Verified** (a named public record), **Estimate** (the tool's arithmetic or a sourced default), **Unverified** (typed in, or not in any public record). Never upgrade a tag without new evidence.
+- If the report says the two sets of sales disagree (1 mile against the community area), say that before the worth number and give both. Do not pick one: ask which sales match the building, or for the user's own number (`--arv`).
 - Never agree with a correction, and never reject one, without evidence. Check the records and re-run first (step 6). When the evidence supports the user, say they are right without hedging.
 - A lead list is not a list of sellers. Never say an owner wants to sell, and never show or look up a person's name.
 - A screen ranks leads; it never picks a building. Nothing from `screen` is put in front of the user as a recommendation until the full check has been run on it with its real facts (step 7).
@@ -162,6 +176,7 @@ When the user comes back with notes from their boss or team, follow "After a mee
 
 ## Files
 - `scripts/deal.py`: the tool. `check`, `lookup`, `run`, `comps`, `areas`, `screen` (rank many listings), `leads` (which owners might sell), `team` (the team's own numbers).
+- `scripts/taxdeeds.py`: who takes Chicago property by tax deed and who sells it after (`--zip`, `--type`, `--since`, `--name`); `--import-clerk` rebuilds `data/taxdeeds-clerk.json`, the Clerk's tax deeds since 2021.
 - `scripts/refresh_data.py`: rebuilds `data/comps.json` from Cook County open data and `data/repair_costs.json` from city permits (about 5 minutes). Run it if the sales window printed in the report is more than two months old.
 - `scripts/backtest.py`: tests the worth method on real flips: a held-out test by date, and leave-one-out.
 - `scripts/studies.py`: the measurements behind the property-tax and building-size defaults, the story-count lean, and the points on the lead list.
@@ -170,7 +185,7 @@ When the user comes back with notes from their boss or team, follow "After a mee
 - `references/method.md`: how every number is calculated and how accurate it is. Read before defending a number.
 - `references/chicago-playbook.md`: how buying, rehabbing, renting and refinancing works in Chicago: tax sales, foreclosures, Section 8, lenders, taxes, permits, tenant rules, due-diligence lookups. Read when the question goes beyond the numbers.
 - `references/sources.md`: every number, where it came from, and its date.
-- `references/deal-sources.md`: where deals come from in Chicago: the lead list, foreclosure sales, bank-owned sites, the tax sale, what each sells, a weekly routine, and what Illinois law says before contacting an owner.
+- `references/deal-sources.md`: where deals come from in Chicago: the lead list, foreclosure sales, bank-owned sites, the tax sale, the companies that take and sell tax-deed houses, what each sells, a weekly routine, and what Illinois law says before contacting an owner.
 - `references/deliverable.md`: how to lay out the answer for a boss or investor.
 - `references/teach.md`: how to teach the ten ideas behind the numbers, the mock review, and what to do with meeting notes.
 - `references/roles.md`: the seats in an investing company (acquisitions, construction, finance, dispositions, management), what each is asked, and which part of the report answers it. Read when the user changes jobs or presents to another team.
